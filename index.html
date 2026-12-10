@@ -5,28 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Muktadir Somio (Khondoker Muktadirul Islam), applied statistics and data science undergraduate at the University of Dhaka.">
   <title>Muktadir Somio</title>
-  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    body {
+      margin: 1rem;
+      line-height: 1.5;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+    }
+
+    .skip-link:focus {
+      position: static;
+    }
+
+    main li + li {
+      margin-top: 0.5rem;
+    }
+
+    main li > p {
+      margin: 0.2rem 0 0;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    pre {
+      overflow-x: auto;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 0.2rem 1rem 0.2rem 0;
+    }
+  </style>
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <main id="main" tabindex="-1">
-    <h1>Muktadir Somio</h1>
+    <h1>Muktadir</h1>
     <p>Khondoker Muktadirul Islam (Institute of Applied Statistics and Data Science, University of Dhaka; Dhaka, Bangladesh; <a href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a>, <a href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>).</p>
 
-    <p>Second-year undergraduate in Applied Statistics and Data Science. Primary work uses Python for statistical modeling and causal simulation, and R for experimental design, coursework, and reproducible reporting. Technical work focuses on stress-testing failure modes, prototyping with synthetic data-generating processes, enforcing time-ordered validation, and documenting model limitations alongside empirical output.</p>
+    <p>I am a second-year undergraduate in Applied Statistics and Data Science, focused on how statistical methods hold up against real-world problems. Alongside coursework, I enjoy studying relevant case studies, competing in datathons, and taking on personal projects that put analytical ideas into practice. For statistical programming and data analysis, I primarily work in R, while turning to Python when developing software and practical tools. Much of my spare time goes into exploring new concepts and shaping early prototypes into structured, testable implementations. Away from statistics and code, I also spend time playing chess.</p>
 
     <h2 id="projects">Projects</h2>
     <ul>
       <li>
-        <a href="projects/supply_route.html">supply_route</a> (<a href="https://github.com/someoww/supply_route" target="_blank" rel="noopener noreferrer">GitHub</a>)
-        <p>A synthetic district-day panel covering 31 districts in Bangladesh (3,000 days, 93,000 rows) generated from an explicit structural causal model, paired with a dispatch-time gradient-boosted model and a causal evaluation suite. Predictors use 42 dispatch-time features validated with expanding windows behind a 30-day buffer to prevent autocorrelated weather leakage, while backdoor g-formula estimates are benchmarked against exact simulator counterfactuals across five interventions.</p>
+        <a href="projects/dhruva.html">Dhruva</a> (<a href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>)
+        <p>My active research initiative (in ideation phase) exploring a live sampling engine that measures fast-changing populations accurately for far less cost by pairing high-volume digital and phone polls with small, verified doorstep checks. Shaped around real conditions in Bangladesh (such as dense high-rise blocks, shifting river islands, shared family phones, and restricted doorways), it treats data collection as an adaptive loop that routes field budgets toward remaining blind spots, adjusts for screen-versus-in-person response differences, and stops spending once additional samples no longer improve accuracy.</p>
       </li>
-      <li>
-        <a href="projects/r.html">R</a> (<a href="https://github.com/someoww/R" target="_blank" rel="noopener noreferrer">GitHub</a>)
-        <p>A collection of 35 self-contained R modules covering experimental design (CRD, RBD, LSD, factorial, split-plot, BIBD, ANCOVA, repeated measures, power), tidyverse data workflows, and statistical simulation (Monte Carlo, variance reduction, resampling, Markov chains, MCMC, queueing, stochastic processes). Every script generates seeded in-memory data and verifies custom implementations with <code>stopifnot()</code> against R built-ins, alongside an OLS student performance report in R Markdown.</p>
-      </li>
+    </ul>
+
+    <p>Currently, I am working on:</p>
+    <ul>
+      <li><strong>Dhruva:</strong> designing the adaptive hybrid sampling framework that pairs low-cost digital polls with verified doorstep truth to correct coverage bias and route field budgets toward missed groups.</li>
+      <li><strong>Studying how food supply chains work together and their bottlenecks</strong></li>
+      <li><strong>Studying AI integration in governance</strong></li>
+      <li><strong>Studying how AI can assist in combating fake news and misinfo campaigns</strong></li>
+      <li><strong>Learning statistical computing in DoE and Demography</strong></li>
+      <li>Oh, I am also actively learning data science workflows in R, have a nice day :))</li>
     </ul>
   </main>
 </body>
