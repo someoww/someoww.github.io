@@ -1,0 +1,40 @@
+body {
+  margin: 1rem;
+  line-height: 1.5;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  position: static;
+}
+
+main li + li {
+  margin-top: 0.5rem;
+}
+
+main li > p {
+  margin: 0.2rem 0 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+pre {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.2rem 1rem 0.2rem 0;
+}

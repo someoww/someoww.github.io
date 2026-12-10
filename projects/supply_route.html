@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="supply_route: synthetic Bangladesh supply-route risk simulator, dispatch-time model, and causal benchmark suite.">
+  <title>supply_route - Muktadir Somio</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" tabindex="-1">
+    <article>
+      <h1>supply_route</h1>
+      <p>Repository: <a href="https://github.com/someoww/supply_route" target="_blank" rel="noopener noreferrer">github.com/someoww/supply_route</a> (Python: numpy, pandas, scipy, scikit-learn).</p>
+      <p>Synthetic 31-district Bangladesh panel (3,000 days, 93,000 rows) built from an explicit structural causal model, a dispatch-time gradient-boosted model, and a causal benchmark suite. All coefficients represent synthetic assumptions rather than measured supply-chain parameters.</p>
+
+      <ul>
+        <li><strong>Pipeline:</strong> <code>data_generator.py</code> (structural causal model with <code>simulate(do=...)</code> counterfactuals), <code>train.py</code> (42 dispatch-time features predicting <code>condition_class</code>, <code>condition_score</code>, or <code>delay_hours</code>), <code>predict.py</code> (CSV/JSON scoring), and <code>causal.py</code> (intervention comparison).</li>
+        <li><strong>Validation:</strong> newest 20% holdout and expanding-window cross-validation separated by a 30-day buffer to block AR(1) weather and shock leakage; evaluated with macro-F1, log loss, per-class recall, MAE, RMSE, and R&sup2;.</li>
+        <li><strong>Limitations:</strong> simulated parameters only, contemporaneous same-day edges without lagged effects, no spatial spillover or route network, and one product/route per district-day row.</li>
+      </ul>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Intervention</th>
+            <th>Outcome</th>
+            <th>Oracle</th>
+            <th>Naive</th>
+            <th>Backdoor</th>
+            <th>All features</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Transport strike on vs off</td><td>score</td><td>-24.2</td><td>-27.2</td><td>-23.4</td><td>-0.2</td></tr>
+          <tr><td>State intervention on vs off</td><td>shortfall</td><td>-0.138</td><td>-0.051</td><td>-0.137</td><td>-0.088</td></tr>
+          <tr><td>Diesel +10 BDT/litre</td><td>score</td><td>-1.6</td><td>-5.8</td><td>-1.9</td><td>-0.3</td></tr>
+          <tr><td>Rain +20 mm</td><td>score</td><td>-6.5</td><td>-7.5</td><td>-6.3</td><td>-0.4</td></tr>
+          <tr><td>Cold chain +0.1</td><td>spoilage %</td><td>-0.58</td><td>-1.76</td><td>-0.51</td><td>-0.55</td></tr>
+        </tbody>
+      </table>
+      <p>Backdoor g-formula over a treatment's causal parents tracks the oracle closely, whereas naive means err by up to 3x and conditioning on all features cancels causal effects via mediators.</p>
+    </article>
+
+    <hr>
+    <p><a href="../index.html">Back to home</a></p>
+  </main>
+</body>
+</html>
