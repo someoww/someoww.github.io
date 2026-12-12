@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Theory: How to Think When Others Are Thinking Too</title>
+<meta name="description" content="A plain language guide to game theory: cooperation, competition, bargaining, auctions, voting, fairness, bluffing, and the rules that shape what people do.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
+<style>
+:root{
+--paper:#fcfcfa; --ink:#1b201d; --muted:#5b6660; --line:#dde3dd;
+--teal:#17655a; --teal-soft:#e8f1ee; --ochre:#a96f14; --ochre-soft:#f7eeda;
+--rust:#9c3d2e; --card:#ffffff; --radius:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.72}
+a{color:var(--teal);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:210px minmax(0,700px);gap:52px;justify-content:center}
+main{min-width:0;padding:56px 0 80px}
+.titleblock{margin-bottom:14px}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;font-weight:600;margin:0 0 18px;letter-spacing:-.02em}
+.dek{font-size:1.22rem;line-height:1.55;color:#33403a;margin:0 0 18px;max-width:38em}
+.byline{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:34px}
+nav.toc{position:sticky;top:28px;align-self:start;padding-top:56px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.88rem;line-height:1.5}
+nav.toc p{margin:0 0 10px;font-weight:700;font-size:.78rem;color:var(--muted)}
+nav.toc a{display:block;color:#3c4742;text-decoration:none;padding:5px 0;border-left:2px solid transparent;padding-left:10px}
+nav.toc a:hover{color:var(--teal);border-left-color:var(--teal)}
+h2{font-size:1.72rem;line-height:1.25;margin:58px 0 14px;font-weight:600;letter-spacing:-.01em}
+h3{font-size:1.18rem;line-height:1.35;margin:32px 0 8px;font-weight:600;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:24px}
+li{margin-bottom:8px}
+small,.src{font-size:.82rem;color:var(--muted)}
+.callout{background:var(--teal-soft);border-left:4px solid var(--teal);padding:16px 20px;margin:24px 0;border-radius:0 var(--radius) var(--radius) 0}
+.callout p:last-child{margin-bottom:0}
+.student{background:var(--ochre-soft);border:1px solid #ead9ae;border-radius:var(--radius);padding:18px 20px;margin:26px 0;font-size:.97rem}
+.student h3{margin-top:0;font-size:1rem}
+.student p:last-child,.student ul:last-child{margin-bottom:0}
+.figure{margin:28px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 12px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.figure h3{margin:0 0 4px;font-size:1rem}
+.figure p{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.canvasbox{height:280px}
+figcaption,.figcap{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.kpi b{display:block;font-size:1.55rem;line-height:1.1;font-weight:700}
+.kpi span{display:block;font-size:.84rem;color:var(--muted);line-height:1.45;margin-top:6px}
+table{width:100%;border-collapse:collapse;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92rem;margin:20px 0 26px}
+th{text-align:left;font-size:.8rem;color:var(--muted);border-bottom:2px solid var(--line);padding:9px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+table.matrix{max-width:520px;margin-left:auto;margin-right:auto;text-align:center}
+table.matrix th{text-align:center}
+table.matrix td{border:1px solid var(--line);font-size:1rem}
+table.matrix td b{font-size:1.08rem}
+.bad{background:#f9e9e5}.good{background:#eef5ef}.mid{background:#f7f3e3}
+.refs{font-size:.9rem;color:#3c4742}
+.refs li{margin-bottom:10px}
+.rule{border:0;border-top:1px solid var(--line);margin:44px 0}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--teal);width:0;z-index:5}
+@media(max-width:860px){
+.wrap{grid-template-columns:minmax(0,700px);gap:0}
+nav.toc{position:static;padding-top:28px}
+main{padding-top:28px}
+.kpis{grid-template-columns:repeat(2,1fr)}
+body{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav.toc,.progress{display:none}.wrap{grid-template-columns:minmax(0,700px)}body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+<p>Contents</p>
+<a href="#what">What it is</a>
+<a href="#dilemma">The dilemma</a>
+<a href="#stable">Stable points</a>
+<a href="#coordination">Working together</a>
+<a href="#escalation">Standing firm</a>
+<a href="#random">Being unpredictable</a>
+<a href="#repeated">Playing again</a>
+<a href="#bargaining">Splitting things</a>
+<a href="#information">Bluffing and signals</a>
+<a href="#auctions">Bidding</a>
+<a href="#voting">Voting together</a>
+<a href="#rules">Designing the rules</a>
+<a href="#nature">Nature plays too</a>
+<a href="#people">Real people</a>
+<a href="#ai">Computers playing</a>
+<a href="#pricing">Rival shops</a>
+<a href="#lemons">Lemons and insurance</a>
+<a href="#assurance">Trust and arms</a>
+<a href="#limits">Limits and traps</a>
+<a href="#playbook">A practical playbook</a>
+<a href="#refs">Sources</a>
+</nav>
+<main>
+<div class="titleblock">
+<h1>Game theory: how to think when others are thinking too</h1>
+<p class="dek">Most hard choices are not hard because you do not know what you want. They are hard because what you get depends on what other people do next. This guide explains, in plain words, how to think clearly in those situations.</p>
+<p class="byline">Written for general readers. Every technical term is explained in ordinary language first. Short boxes for university students appear throughout, especially where group work, shared goals, and deadlines are concerned.</p>
+</div>
+
+<section id="what">
+<h2>What game theory is, in one idea</h2>
+<p>A game, in this subject, is any situation where your result depends on the choices of other people, and their results depend on yours. It does not have to involve cards, boards, or fun. Traffic is a game. Negotiating a price is a game. Deciding whether to study alone or help a group project is a game. So is climate policy, where one country cutting pollution barely helps unless many countries do it too.</p>
+<p>Three questions organise almost everything that follows. First, who is involved, and what choices does each person have? Second, what does each person gain or lose under each combination of choices? Third, what will each person expect the others to do, and how does that expectation change their own choice? Game theory is the disciplined way of asking those three questions and following the logic through, including the awkward places where individually sensible choices lead everyone to a worse result.</p>
+<p>The field became a formal subject in the twentieth century. In 1928 John von Neumann proved a result about two-player zero-sum games, contests where one side gains exactly what the other loses. In 1944 von Neumann and Oskar Morgenstern published a book that set out the modern framework. In 1950 John Nash, then a graduate student, showed that a stable outcome exists in a wide class of games, once random mixing between choices is allowed where no fixed choice will work. That idea, now called a Nash equilibrium, is explained in plain words below: a stable point where nobody can do better by changing only their own choice.</p>
+<div class="kpis" aria-label="Key dates">
+<div class="kpi"><b>1928</b><span>Von Neumann proves his minimax result for two-player zero-sum games</span></div>
+<div class="kpi"><b>1944</b><span>Von Neumann and Morgenstern publish Theory of Games and Economic Behavior</span></div>
+<div class="kpi"><b>1950</b><span>Nash shows a stable point exists in a wide class of games</span></div>
+<div class="kpi"><b>1994</b><span>Nash shares the Nobel Prize in economics with Reinhard Selten and John Harsanyi</span></div>
+</div>
+<p class="src">Dates are publication and prize years. The 1928 result was published in German; the 1944 book made the subject widely known in English.</p>
+<div class="callout"><p><strong>The one sentence to keep.</strong> Do not only ask, what is best for me? Ask: given who else is involved, what they will probably do, and what happens if everyone reasons the same way, what choice leads to a good result?</p></div>
+<div class="student"><h3>For university students</h3><p>Group projects are small games. Your grade depends on effort from others, and theirs depends on yours. Most project trouble is not laziness in the abstract. It is a badly designed game: unclear ownership, no visible progress, and one deadline at the end. Later sections show how to redesign those three things.</p></div>
+</section>
+
+<section id="dilemma">
+<h2>The dilemma at the heart of many problems</h2>
+<p>The most famous example is called the prisoner's dilemma. It was developed at the RAND Corporation around 1950 by Merrill Flood and Melvin Dresher, and later popularised with a prison story by Albert Tucker.</p>
+<p>The story: police arrest two people who likely committed a crime together. They are held apart. Each is offered the same deal. If you confess and your partner stays silent, you go free and your partner gets the longest sentence. If you both confess, you both get a medium sentence. If you both stay silent, the police may only be able to make a shorter charge stick, so you both get a short sentence. If you stay silent and your partner confesses, you get the longest sentence.</p>
+<table class="matrix">
+<thead><tr><th></th><th>Partner stays silent</th><th>Partner confesses</th></tr></thead>
+<tbody>
+<tr><th>You stay silent</th><td class="good"><b>1 year each</b><br>best for both together</td><td class="bad"><b>You: 3 years</b><br>Partner: goes free</td></tr>
+<tr><th>You confess</th><td class="bad"><b>You: go free</b><br>Partner: 3 years</td><td class="mid"><b>2 years each</b><br>both worse off together</td></tr>
+</tbody>
+</table>
+<p>Now reason as one prisoner, alone. If your partner stays silent, confessing gets you out today instead of one year. If your partner confesses, confessing gets you two years instead of three. Either way, confessing beats staying silent for you personally. Your partner, reasoning the same way, confesses too. You both land at two years each, even though one year each was available if you had both stayed silent.</p>
+<p>That gap is the whole point. A choice can be best for each person alone, no matter what the other does, and yet when everyone makes it, everyone does worse than they could have. Game theory calls the first idea a dominant choice: a choice that is better than the alternative regardless of what others do. Confessing is dominant here. The trap is that dominant choices do not guarantee a good joint result.</p>
+<p>Real life repeats this shape constantly. Drivers all taking the shortcut until the road jams. Shops cutting prices until margins vanish. Countries emitting pollution because cutting alone costs them while the benefit is shared by everyone. Students all leaving group work to the last group member who cannot face doing it alone. The dilemma is not that people are selfish monsters. It is that the setup rewards the defensive choice.</p>
+<div class="callout"><p><strong>Plain version to remember.</strong> When doing the trusting thing leaves you exposed, and doing the defensive thing pays either way, expect the defensive choice. Blaming people is less useful than changing the setup.</p></div>
+<div class="student"><h3>For university students</h3><p>In a group project with one shared grade and invisible effort, staying silent (doing your share and trusting others) risks the three-year cell: you carry the work. Confessing (doing the minimum, or the work alone at the end in a panic) is the defensive move. The fix is rarely a lecture about teamwork. It is making effort visible, splitting ownership, and adding small deadlines, which changes the payoffs so the trusting choice stops being the exposed one.</p></div>
+</section>
+<section id="stable">
+<h2>Stable points: when nobody wants to move alone</h2>
+<p>In 1950 John Nash proved something reassuring and strange. In a very wide class of games, there is always at least one combination of choices where each person's choice is the best reply to what the others are doing. Change the others, and the best reply changes. But a stable point exists where everyone is making the best reply to everyone else at the same time. Nobody can gain by unilaterally changing only their own choice. The subject calls this a Nash equilibrium. In plain words: a stable point.</p>
+<p>The prisoner's dilemma has a stable point at both confessing. Neither person wants to switch to silence while the other still confesses, because that would lengthen their own sentence. The stable point is real, and it is also bad. Stability is not the same as goodness. A queue where everyone stays in a slow line is stable. So is a playground where nobody speaks first.</p>
+<p>Stable points explain why patterns persist even when everyone complains about them. If a stable point is where you are, exhortation rarely moves anyone, because each person is responding sensibly to what the others are doing. To move a stable point, you must change what people expect, what they gain, or what choices are available. That sounds abstract. In practice it is concrete: change the deadline structure, the default, the information people see, or the reward for the trusting choice, and the stable point moves.</p>
+<p>There can also be several stable points in one game. Which one appears depends on history, norms, and what people expect each other to expect. That selection problem is real, and this guide returns to it under limits. For now, hold the simple version: a stable point is a pattern that maintains itself.</p>
+<div class="student"><h3>For university students</h3><p>Ask of any stuck group pattern: is this a stable point? If nobody can improve their own outcome alone, stop pushing individuals harder. Change the setup: written ownership of sections, a shared progress document, and a mid-way check-in where quality is judged. You are not motivating people. You are moving the stable point.</p></div>
+</section>
+
+<section id="coordination">
+<h2>Working together: choosing the same thing</h2>
+<p>Many games are not about beating each other. They are about matching. Drive on the left or the right? Either works, as long as everyone does the same thing. Use metric or imperial measurements? Type a document in a shared format, or apps that cannot talk to each other? The lesson of coordination games is that the particular standard matters less than everyone converging on the same one.</p>
+<p>Thomas Schelling, in his 1960 book The Strategy of Conflict, showed how people converge without talking. Ask strangers to meet in New York City on a given day, with no other information, and many independently pick noon under the clock at Grand Central Station. The place is obvious in a shared way. Schelling called such options focal points: choices that stand out to everyone, and that everyone expects everyone else to notice. Coordination often runs on focal points: the obvious meeting place, the default file format, the round number, the person everyone assumes is keeping time.</p>
+<p>Coordination games can also have a good and a bad stable point. Everyone going to the same restaurant is fine. Everyone using a worse keyboard layout because everyone else does is stable and costly. QWERTY keyboards are the usual story, though historians debate how much of that lock-in was merit versus accident. The safer general point stands: early choices, luck, and installed habits can lock a group into an inferior standard, and the cost of switching alone is what keeps it there.</p>
+<p>Setting a focal point is one of the cheapest forms of leadership. Name the meeting place. Pick the template before work starts. Announce which version is canonical. You have not forced anyone. You have made one option the obvious one, and obviousness coordinates.</p>
+<div class="student"><h3>For university students</h3><p>Before a group project starts, spend ten minutes choosing focal points: one shared document, one folder structure, one naming convention for files, one regular meeting slot, one person who sends the agenda. Most coordination failures in student groups are not conflicts. They are five people producing five incompatible formats. Obviousness, agreed early, prevents nearly all of it.</p></div>
+</section>
+
+<section id="escalation">
+<h2>Standing firm: chicken, and refusing to back down</h2>
+<p>Another classic shape is the game of chicken. Two drivers race toward each other. Whoever swerves loses face. Whoever does not swerve loses everything if the other also does not. Both swerving is embarrassing but safe. Both holding firm is catastrophic. The same shape appears in playground dares, price wars, brinkmanship between governments, and arguments where backing down feels like losing.</p>
+<p>Chicken has no single obvious stable point. If you expect the other to swerve, you should hold firm. If you expect the other to hold firm, you should swerve. So the contest becomes about commitment: who can credibly tie their own hands first? Schelling's insight was that removing your own options can be a powerful move. Throwing the steering wheel out of the car, in the famous image, wins the staring contest because backing down becomes impossible. Diplomats do real versions of this: public pledges, deadlines, and audience costs exist precisely to make retreat expensive.</p>
+<p>The danger should be obvious. Commitment tactics win chicken games and can cause disasters when both sides commit. The skill is knowing which game you are in. Many real disputes are not chicken. They are coordination problems wearing a tough costume, where both sides would happily settle if an obvious middle point existed. Pressure for a shared focal settlement (a round number, a split-the-difference norm, a phased plan) can end contests that posturing prolongs.</p>
+<table><thead><tr><th>Situation</th><th>Looks like chicken</th><th>Actually coordination</th></tr></thead><tbody>
+<tr><td>Two shops in a price war</td><td>Neither wants to raise prices first</td><td>Both may accept a shared price floor if visible</td></tr>
+<tr><td>Argument in a flatshare</td><td>Nobody wants to apologise first</td><td>Either apology ends it; order matters little</td></tr>
+<tr><td>Timetable clash in a group</td><td>Everyone holds their preferred slot</td><td>Any single slot works once chosen</td></tr>
+</tbody></table>
+<div class="student"><h3>For university students</h3><p>Deadlock in a group is often chicken in disguise. Diagnose it: if the fight is about which option is best, you need evidence. If the fight is about who yields first, propose a focal resolution: the option listed first, the median preference, or a trial run for one week. Making one outcome obvious and face-saving ends more student arguments than winning them does.</p></div>
+</section>
+
+<section id="random">
+<h2>Being unpredictable on purpose</h2>
+<p>Some contests have no stable point in fixed choices. Matching pennies is the simplest. Two people each show heads or tails. One wins if the coins match, the other wins if they differ. Whatever you picked last time, your opponent wants the opposite this time, and you know it. No fixed choice is safe. The stable point mixes: choose heads and tails with equal probability, so the opponent gains nothing from predicting you. There is no stable point in fixed choices here, only in the mix.</p>
+<p>Rock, paper, scissors makes the same point with three choices. Any fixed habit is exploitable. A player who always opens with rock loses to paper every time. The equilibrium is to play each option one third of the time, making the opponent indifferent. In professional rock-paper-scissors and in poker, unpredictability is not a personality trait. It is the strategy.</p>
+<p>Von Neumann's 1928 minimax result covers this territory. In two-player zero-sum games, there is a way of choosing (possibly randomising) that guarantees you the best worst-case outcome you can secure. Poker bluffing is the famous application. If you only bet strongly with strong hands, opponents fold weak hands against you and you win little. You must sometimes bluff, often enough that opponents cannot safely fold everything. The bluff is not dishonesty for its own sake. It is part of making your strong bets profitable.</p>
+<p>Sports show the same logic with real data. Penalty kick takers and goalkeepers in professional football mix left and right in proportions broadly consistent with the unpredictable solution, because any strong tendency is scouted and exploited. The general rule: when opponents can adapt to your habits, a habit is a liability. Predictability is safe only when nobody is trying to exploit it, or when coordination, not competition, is the point.</p>
+<div class="callout"><p><strong>Two opposite lessons, both true.</strong> In coordination, be obvious so others can match you. In contest, be unpredictable so others cannot read you. Most strategic errors are using one where the other belongs.</p></div>
+<div class="student"><h3>For university students</h3><p>Exam technique has a small version of this. If every answer you produce uses one rigid format, you are not being exploited, because examiners are not opponents adapting to you. But in debating, negotiation role-plays, and any assessed performance against a rubric, predictable openings are weak. Vary approach, order, and examples deliberately. Predictability is a virtue in teamwork and a cost in contest. Know which room you are in.</p></div>
+</section>
+<section id="repeated">
+<h2>Playing again: why the future changes everything</h2>
+<p>The prisoner's dilemma looks hopeless when played once, with no tomorrow. Played repeatedly, with the same partner, it transforms. Now a defensive choice today costs you a cooperative partner tomorrow. Psychologists and economists call the broad result the folk theorem, in plain words: when people expect to meet again, many cooperative outcomes can be sustained, because the future can punish today's betrayal.</p>
+<p>In the early 1980s Robert Axelrod ran computer tournaments in which submitted strategies played the prisoner's dilemma against each other many times. The winner, both times, was a simple strategy submitted by Anatol Rapoport: tit-for-tat. Start by cooperating. Then copy whatever your partner did last round. If they cooperated, cooperate. If they defected, defect once in reply. Tit-for-tat was nice (never first to betray), retaliatory (answered betrayal promptly), forgiving (returned to cooperation when the partner did), and clear (easy for partners to read).</p>
+<p>Later work added cautions. In noisy settings, where a cooperative move can be misread as betrayal, strict tit-for-tat can spiral into alternating revenge. Generous variants, which sometimes overlook a defection, do better when mistakes are common. And tit-for-tat can be exploited by patient opponents in some settings. The durable lessons are the qualitative ones: reciprocate, forgive eventually, and make your behaviour legible so good partners can trust you.</p>
+<figure class="figure"><h3>Why tit-for-tat wins tournaments without beating you</h3><p>Totals over 200 meetings, computed from the standard tournament scores: mutual cooperation 3 points each, mutual defection 1 each, sole defection 5 and 0.</p><div class="canvasbox"><canvas id="chartRepeated"></canvas></div><figcaption>Tit-for-tat cannot outscore a direct opponent: always-defect edges it 204 to 199 over 200 meetings, because tit-for-tat cooperates in the first round. Tit-for-tat wins round-robin tournaments by reaching 600 against cooperators while limiting losses against exploiters. Arithmetic from Axelrod tournament scores (Axelrod, 1984).</figcaption></figure>
+<p>Repetition also supports reputation. If your behaviour is visible to future partners, cheating one person can cost you deals with many. Online marketplaces run on this: ratings turn one-shot strangers into repeat players. The same logic explains why professionals guard small stakes promises. The promise looks minor. The reputation carrying it is not.</p>
+<p>Endings matter in the opposite direction. If both sides know the relationship ends at a fixed date, the reasoning unravels backwards: betray in the last round, so betray in the second-to-last, and so on to the start. Real relationships rarely have a known hard end, which is part of why they stabilise. Beware fixed final rounds in group settings: the last week of a semester project is exactly when defensive behaviour spikes, because the future punishment mechanism has expired.</p>
+<div class="student"><h3>For university students</h3><p>Design group work as a repeated game with a visible future. Weekly deliverables make reciprocity possible: cooperate, see cooperation returned, continue. A single end-of-term product makes defection safe until panic. Also plan for the final-round effect: agree in week one who owns what in the final week, in writing, while the future still disciplines everyone.</p></div>
+</section>
+
+<section id="bargaining">
+<h2>Splitting things: bargaining, fairness, and alternatives</h2>
+<p>When two people divide something they could only use together, the game is about division and disagreement. A couple splitting a household budget, co-founders dividing equity, two countries dividing water rights, or flatmates dividing chores: each has a proposal, each can refuse, and refusal usually leaves both worse off than most agreements.</p>
+<p>John Nash's bargaining result (1950) says, in plain terms, that a solution satisfying a few fairness conditions depends on each side's fallback: what they get if no deal is reached. The side with a better fallback gets more of the surplus, because they can afford to walk away. Example: splitting 100 with fallbacks of 30 and 0, the fairness solution splits the 70 gained over the fallbacks equally, giving 65 and 35. This is the single most useful bargaining idea in ordinary life. Your share often depends less on arguing eloquently and more on improving what happens if talks fail.</p>
+<p>Experiments show people are not pure surplus maximisers. In the ultimatum game, one person proposes a split of a sum of money and the other can accept or reject both getting nothing. A purely money-maximising proposer would offer the smallest amount the responder will accept, often a tiny slice, since accepting something beats nothing. In practice, proposers commonly offer 40 to 50 percent, and responders frequently reject offers below roughly 20 to 30 percent, paying to punish unfairness. In the related dictator game, where the responder cannot reject, average giving is lower, commonly around a fifth to a third of the sum in many samples, with wide cultural variation. Fairness is not decoration on the model. In human bargaining it is a term in the objective.</p>
+<figure class="figure"><h3>What people actually offer when they could offer almost nothing</h3><p>Typical experimental patterns in the ultimatum game, where the responder can reject.</p><div class="canvasbox"><canvas id="chartUltimatum"></canvas></div><figcaption>Meta-analyses find average ultimatum offers of about 40 percent of the sum (Oosterbeek et al., 2004), versus average giving of about 28 percent in dictator games where rejection is impossible (Engel, 2011). Low ultimatum offers are often rejected despite costing the responder money.</figcaption></figure>
+<p>Deadlines shape bargaining as much as arguments do. A side that needs agreement by Friday negotiates against itself as Friday approaches. Experienced negotiators therefore manage clocks, sequence concessions so each costs something, and avoid revealing a hard deadline. Small, reciprocal concessions also signal good faith in repeated relationships, whereas demanding everything at once invites the defensive reply.</p>
+<div class="callout"><p><strong>Plain version.</strong> Before winning the argument, improve your fallback. In most real negotiations your walk-away option sets your share more than your rhetoric does.</p></div>
+<div class="student"><h3>For university students</h3><p>Negotiating roles, topics, or authorship order in a group? Your leverage is your credible fallback: another group, another topic, a documented record of who did what. Fairness norms help you too: groups that divide work by visible contribution keep cooperation, because people punish lopsided splits by withdrawing effort later. Propose the split early, while improving everyone's fallback looks like planning rather than threat.</p></div>
+</section>
+
+<section id="information">
+<h2>Bluffing and signals: what others can learn from you</h2>
+<p>Games differ in what players know. In some, everyone sees everything. In many real ones, each side knows something the other does not: your true budget, your health, whether you will actually leave, how much you liked the flat. Game theory's work on incomplete information, recognised in the 1996 Nobel Prize to John Harsanyi, is about reasoning under that asymmetry.</p>
+<p>A signal is any action that might reveal hidden information. Cheap talk is a signal that costs nothing to fake: saying "this car is a bargain," "I am very interested," "trust me." Rational listeners discount it, because liars say the same words. Costly signals persuade precisely because they are expensive to fake. A degree persuades employers partly by certifying ability and partly, in Michael Spence's 1973 signalling model, because completing it is easier for able candidates than for others, so the credential separates them. Warranties signal confidence because a seller of lemons cannot afford to offer them. Peacocks carry large tails that cut both ways: costly to grow, which is exactly why they advertise fitness.</p>
+<p>Bluffing is signalling run in reverse. In poker, a bet claims strength. The claim is useful only if sometimes true and sometimes false in proportions that keep opponents guessing. If bluffers never bluff, bets always mean strength. If they bluff too often, bets mean nothing and get called. The equilibrium bluffing frequency is the one that makes opponents indifferent between calling and folding.</p>
+<p>Sometimes the right move is to make your hidden information known on purpose: showing a house, publishing audited accounts, letting a buyer inspect. Transparency is a choice with a cost. It removes your bluffing options and your informational advantage, and buys trust. In repeated relationships that trade is usually worth it.</p>
+<div class="student"><h3>For university students</h3><p>Your degree and transcript work partly as a signal to employers who cannot watch you work. That is not a cynical point; it means visible artefacts (a portfolio, a project page, references who can describe your specific contribution) are costly signals that cheap claims in a cover letter cannot match. In group work, the same logic runs hourly: sending the draft early signals reliability more than promising to.</p></div>
+</section>
+
+<section id="auctions">
+<h2>Bidding: paying the right amount without overpaying</h2>
+<p>Auctions allocate things to the person whovalues them most, if the rules are built well. They also create a specific trap. The winner is often the person who most overestimated the value, a pattern called the winner's curse. It bites hardest when the true value is the same for everyone and uncertain, such as bidding for oil rights or a company whose worth depends on foggy estimates: you win exactly when your estimate was the most optimistic.</p>
+<p>Rule design changes behaviour dramatically. In a second-price auction, the highest bidder wins but pays the second-highest bid. When the item has a mainly private value, your own enjoyment rather than an uncertain common resale value, bidding your true value is then your best move: overbidding only risks paying more than something is worth to you, underbidding only risks losing something you would have profitably won at your value. The economist William Vickrey described this in 1961, and the format is now used, in disguised form, in major online advertising systems.</p>
+<p>Open ascending auctions, where price rises until one bidder remains, reveal information as they go and reduce the winner's curse, because rivals dropping out tells you something. Sealed first-price auctions, where you pay your bid, punish honesty and reward shading your bid below your value by however much you think others will bid. All-play-all-pay auctions, where everyone pays their bid win or lose, show up in lobbying and contest-like settings and produce heavy spending.</p>
+<p>Governments learned these lessons expensively. The United States spectrum auctions from 1994, designed by Paul Milgrom, Robert Wilson, and Preston McAfee, sold licences in ascending rounds on all licences at once, letting bidders learn from prices and assemble neighbouring licences. The first such auction in July 1994 sold 10 licences in 47 rounds for 617 million dollars. Before that, licences had often been awarded by lobbying contests or lotteries, handing valuable rights away almost free. Auction theory's practical message is humbling for sellers: the format is worth real money, often more than the asset description.</p>
+<div class="callout"><p><strong>Plain version.</strong> When an object is worth roughly the same to everyone and nobody knows the true value, winning should make you slightly suspicious, not triumphant. Discount for the winner's curse.</p></div>
+<div class="student"><h3>For university students</h3><p>Group bids for equipment, conference places, or how much effort to spend on a graded showcase all carry mini winner's curses. If a task is cheap to grab because its costs are hidden, the grabber often discovers the cost later. Price the hidden work before volunteering: hours, coordination cost, and what failure would look like. Enthusiasm is a bid; check what winning obliges.</p></div>
+</section>
+<section id="voting">
+<h2>Voting together: when groups cannot agree with themselves</h2>
+<p>Individual choices can be perfectly sensible while group choices cycle in circles. Imagine three voters choosing among three options, A, B, and C.</p>
+<ul>
+<li>Voter 1 ranks A first, then B, then C.</li>
+<li>Voter 2 ranks B first, then C, then A.</li>
+<li>Voter 3 ranks C first, then A, then B.</li>
+</ul>
+<p>Compare options in pairs. A beats B, because voters 1 and 3 prefer A to B. B beats C, because voters 1 and 2 prefer B to C. But C beats A, because voters 2 and 3 prefer C to A. The group prefers A to B, B to C, and C to A. There is no overall winner. Whoever sets the order of voting can steer the result by deciding which pair is compared last. This looping pattern is called a Condorcet cycle, after the Marquis de Condorcet who described it in the eighteenth century.</p>
+<p>Kenneth Arrow proved a deeper result in 1951. For three or more options, no voting rule that works for any possible rankings and produces a complete, non-looping group ranking can also satisfy all of a short list of seemingly basic fairness conditions at once: respect unanimous agreement, treat voters equally rather than making one person a dictator, and ignore irrelevant changes (the group ranking of two options depends only on how voters rank those two, not on a third option). Something must give. Every real voting system chooses which condition to relax.</p>
+<p>This is liberating once understood. Arguments about voting systems are usually arguments about which fairness condition to sacrifice, whether or not participants know it. Plurality voting, ranked ballots, approval ballots, and runoffs each fail differently. None is the neutral truth machine. Strategic voting, where you support a lesser choice to block a worse one, is not corruption of the system. It is the predictable response to the rules, and different rules produce different amounts of it.</p>
+<div class="student"><h3>For university students</h3><p>Choosing a group topic, a meeting slot, or a design by vote can cycle exactly like the example. If discussion keeps returning to the same three options, suspect a cycle rather than stubbornness. Change the procedure, not the people: pairwise votes in a fixed order announced in advance, ranked choices, or simply picking the median preference. Announcing the procedure before seeing preferences protects it from suspicion.</p></div>
+</section>
+
+<section id="rules">
+<h2>Designing the rules so good outcomes happen on their own</h2>
+<p>So far the rules were given and people responded. Mechanism design runs the logic backwards: start from the outcome you want, then design the rules so that sensible people, pursuing their own interests, produce it. Economists sometimes call this reverse game theory. In plain words: build a game whose stable point is the result you want.</p>
+<p>The second-price auction is the cleanest example. By paying the runner-up price, the rule makes honesty the best reply, as shown in the bidding section. Kidney exchange is a human example. A patient with a willing but incompatible donor cannot swap directly, but two such pairs can swap kidneys with each other. Alvin Roth and colleagues designed matching systems, and cleared markets built on them, that pair patients and donors efficiently and fairly, work recognised by the 2012 Nobel Prize. School assignment systems use a related matching method, originating with Gale and Shapley in 1962, in which students rank schools and schools rank students, and the algorithm produces assignments that no student-school pair both would rather overturn. Nobody is forced to be honest. In the student-proposing version, the matching rule makes truthful ranking by students the sensible move.</p>
+<p>Well-designed rules share traits. They make the information needed easy to reveal. They make cheating expensive or impossible. They give participants a fallback they can accept, so agreement is voluntary. They are hard to rig for insiders. Poorly designed rules fail in the opposite ways, and the failure looks like human greed while actually being architecture. A procurement process that rewards the lowest first bid invites corner-cutting later. A grading curve that pits classmates against each other discourages sharing notes. The people are responding to the game they were handed.</p>
+<div class="callout"><p><strong>Plain version.</strong> If a system keeps producing a bad outcome from many different people, suspect the rules before suspecting the people. Redesign the game and the same people often behave differently.</p></div>
+<div class="student"><h3>For university students</h3><p>When you run a group, you are a mechanism designer whether you like it or not. Default rules (one shared doc, named owners, mid-way review, credit tied to visible contributions) will shape behaviour more than any speech about commitment. Choose rules you would be happy to live under if you drew the short straw. That test catches most unfair designs early.</p></div>
+</section>
+
+<section id="nature">
+<h2>Nature plays too: animals, commons, and restraint</h2>
+<p>Game theory is not only about humans deciding things. John Maynard Smith and George Price showed in 1973 that animal contests can be analysed the same way, because evolution keeps strategies that do well against the strategies already common. A strategy that cannot be invaded by a rare alternative, once common, was named an evolutionarily stable strategy. In plain words: a habit that resists invasion.</p>
+<p>The hawk-dove example makes it concrete. Two animals contest food worth some benefit. Hawks fight until somebody is hurt. Doves display, and retreat if the other fights. If everyone is a hawk, hawks keep injuring each other, so doves invade by avoiding harm. If everyone is a dove, a hawk invades by taking everything unopposed. The stable mix depends on the numbers: when injury costs more than the prize is worth, the stable population contains a proportion of hawks equal to the value of the prize divided by the cost of injury. Restraint in nature is not kindness. It is what pays when escalation is expensive and the opponent likely holds firm too.</p>
+<p>Human shared resources show the same shape at larger scale. Garrett Hardin argued in 1968 that a pasture open to all herders invites ruin: each herder gains the full benefit of an extra animal and shares the cost of overgrazing with everyone, so each adds animals until the commons collapses. The insight is real, but later work, above all by Elinor Ostrom, showed Hardin had described open access with no rules, not a governed commons. Communities have run irrigation systems, fisheries, and forests for centuries when they could set boundaries, monitor use, sanction rule-breakers gradually, and change rules locally. Collapse is a property of unmanaged access, not of sharing itself.</p>
+<table><thead><tr><th>Part of Ostrom's lesson</th><th>Plain meaning</th></tr></thead><tbody>
+<tr><td>Clear boundaries</td><td>Know who may use the shared thing, and what the limits are</td></tr>
+<tr><td>Proportional costs and benefits</td><td>People who put in more should visibly get at least as much out</td></tr>
+<tr><td>Monitoring by participants</td><td>Use is visible to the users, not only to outsiders</td></tr>
+<tr><td>Graduated sanctions</td><td>First offence gets a warning, not instant expulsion</td></tr>
+<tr><td>Fast local dispute routes</td><td>Conflicts get settled cheaply before they harden</td></tr>
+</tbody></table>
+<div class="student"><h3>For university students</h3><p>A shared group grade, a shared codebase, and a shared flat kitchen are commons. Ostrom's conditions map directly: define who owns what, make contributions visible, keep effort roughly proportional to credit, respond to free-riding first with a small nudge and documented warning rather than explosion, and keep a cheap route to settle disputes. Graduation of sanctions matters. Nuclear responses to first offences destroy the cooperation they were meant to protect.</p></div>
+</section>
+
+<section id="people">
+<h2>Real people: fairness, punishment, and predictable surprises</h2>
+<p>Textbook game theory often assumes each person cares only about their own material gain. Experiments show people also care about fairness, reciprocity, and punishing unfairness, and these motives are systematic enough to model, not noise around the model.</p>
+<p>In public goods experiments, each person can contribute to a common pot that is multiplied and shared, so contributing is socially good but privately costly. In the first round, people typically contribute 40 to 60 percent of their endowment. Without any way to punish free-riders, contributions decay toward zero over about ten rounds, as conditional cooperators ("I will contribute if you do") withdraw. When costly punishment is available, cooperation rises and holds: people pay their own money to penalise free-riders, and punished free-riders raise their contributions. Ernst Fehr and Simon Gächter documented this pattern in 2000 and 2002. The caveats matter too: punishment can be aimed at cooperators in some settings, motives mix fairness norms, reputation, and spite, and amounts vary widely by culture and framing. The safe summary is not "people are saints." It is that conditional cooperation plus a credible way to sanction defection sustains outcomes that pure self-interest cannot.</p>
+<p>Dictator games give the complementary caution. When a recipient cannot reject, average giving is about 28 percent across many studies, and about two-thirds give something. But giving drops sharply when decisions are fully anonymous, when money was earned, or when taking is allowed. Observation and norms do much of the work. Fairness is real, context-sensitive, and partly performed for an audience, which is exactly why visible norms in real groups are powerful tools rather than hypocrisy.</p>
+<p>People also reason in steps rather than solving instantly. In novel games, many players think one or two steps ahead ("she will think that I will...") rather than computing the full stable point. Learning models fit laboratory behaviour better than instant equilibrium play. For practical purposes this means: do not assume others see the whole tree. Make the good option obvious, near, and socially approved, and stepwise reasoners will find it.</p>
+<div class="student"><h3>For university students</h3><p>Expect conditional cooperation in yourself and others. Most students contribute when contribution is visible and matched, and withdraw when exploited. Designing visibility (shared task boards, version history, brief progress updates) is not surveillance theatre. It is how conditional cooperators decide that cooperating is safe.</p></div>
+</section>
+
+<section id="ai">
+<h2>Computers playing: search, self-play, and real equilibrium solvers</h2>
+<p>Chess engines are the public face of game theory in computing. The oldest idea is minimax, from von Neumann's theorem: in a two-player zero-sum game, assume the opponent picks the move worst for you, and pick the move whose worst case is best. Modern engines cannot search chess to the end, because the game is far too large, and chess remains unsolved. Instead they use minimax as the skeleton of a search, pruned by alpha-beta cutting (skipping branches that cannot change the decision), guided by evaluation functions that score positions heuristically. The engine approximates the theory. It does not solve the game by it.</p>
+<p>AlphaZero, reported in Science in 2018, took a different route: it learned from self-play, starting with no human games, using search guided by a neural network trained on its own past play, and reached superhuman strength in chess, shogi, and Go in its reported tests. AlphaStar learned StarCraft II from human replays plus league self-play against past versions and specialised exploiter agents, and by 2019 was rated above 99.8 percent of ranked players on Battle.net under supervised evaluation. OpenAI Five, a five-agent team trained by self-play, beat the reigning Dota 2 world champions 2 to 0 in an exhibition in April 2019 from a restricted hero pool. These are landmark engineering achievements in learning against adaptive opponents. They are not programs that computed the Nash equilibrium of StarCraft. At that scale nobody can.</p>
+<p>Poker is the exception that proves the boundary. Libratus (2017) and Pluribus (2019) computed approximate equilibrium strategies for large poker variants using counterfactual regret minimisation, a learning method that directly targets equilibrium in imperfect-information games. Poker rooms are small enough: hidden cards, a manageable action tree, zero-sum. StarCraft at full scale is not. The honest summary: game theory supplies the target concepts (worst case, best reply, unpredictability, exploiter agents), and modern AI often reaches strong play by self-play and search that is inspired by those concepts without literally solving for equilibrium.</p>
+<p>Multi-agent systems also inherit the human problems. Learning opponents change while you learn, teams must assign credit, and cooperative behaviour does not reliably emerge without shared rewards, communication channels, or population training. Anyone deploying negotiation or bidding agents in a market is designing a mechanism for other agents too, whether acknowledged or not.</p>
+<div class="student"><h3>For university students</h3><p>When you use AI tools for group work, remember you are adding a player whose behaviour others will adapt to. Shared norms about what the tools may draft, check, or decide are mechanism design for your team. Agree them early. Unspoken differences about tool use are a classic source of unfairness disputes later, because the fallback positions were never made explicit.</p></div>
+</section>
+
+<section id="pricing">
+<h2>Rival shops: why prices fall toward cost</h2>
+<p>Competition between firms is a prisoner's dilemma with price tags. If two similar shops both keep prices high, both earn healthy margins. Each shop is tempted to cut price slightly, steal the other's customers, and earn more. The other replies with its own cut. Repeated, the logic drives prices down toward the cost of providing the service, where profits vanish. Everyone may prefer the high-price outcome together, and nobody can hold it alone without trust, rules, or differentiation.</p>
+<p>Two classic models show the same force from different directions. Augustin Cournot modelled firms in 1838 choosing how much to produce. Each firm knows extra output pushes the market price down for everyone, including itself. The outcome sits between a monopoly (one firm restricting supply to keep price high) and perfect competition (many firms producing so much that price falls to cost). Joseph Bertrand modelled firms in 1883 choosing prices directly for identical goods. With an identical product and buyers who simply take the cheaper offer, the logic is harsher: charge a little below your rival and you take the whole market, so prices spiral until both charge cost and earn nothing beyond it. Real markets soften Bertrand's result through capacity limits, product differences, loyal customers, and repeated dealing, which is why real prices rarely collapse fully. The models are lenses, not descriptions of any single shop.</p>
+<p>Repeated dealing changes pricing as it changes everything else. Firms that meet every week can sustain higher prices with a grim understanding: cut price once and rivals retaliate for months. Antitrust law exists partly because that understanding, when made explicit as collusion, transfers wealth from buyers to sellers. The game-theoretic view explains both why cartels form and why they cheat from inside.</p>
+<div class="student"><h3>For university students</h3><p>Group members choosing how much effort to spend can fall into a Bertrand-style race: each matching the visible effort of others, hour for hour, until everyone is exhausted and learning has not improved. Effort races feel competitive and fair. They are often just costly. Agree sufficiency thresholds (what good enough looks like for each part) instead of matching visible hours.</p></div>
+</section>
+
+<section id="lemons">
+<h2>Lemons and insurance: when hidden quality breaks markets</h2>
+<p>Some games are hard because players know different things. George Akerlof showed in 1970, using used cars, how hidden quality can unravel a market. A seller knows whether a car is sound or a lemon. A buyer cannot tell before purchase. So buyers offer a price based on average quality. Owners of good cars, offered less than their cars are worth, withdraw them. Now the average quality of cars still for sale falls, so buyers offer less still, and good cars withdraw further. In the extreme, only lemons remain and trade nearly stops, even though buyers would gladly pay more for a good car if they could tell.</p>
+<p>Warranties, inspections, return policies, and trusted brands are institutional answers. They let good sellers prove quality at a cost bad sellers cannot match, which is the signalling logic from earlier in this guide. A seller offering a long warranty on lemons would pay heavily in repairs. The warranty persuades because it is expensive to fake.</p>
+<p>Insurance shows the mirror problem. People who know they are high risk are the most eager buyers, so an insurer pricing for average risk attracts a worse pool than average, must raise premiums, and drives out lower-risk customers, in a spiral sometimes called adverse selection. Separately, insurance changes behaviour after purchase: a person whose trip is fully covered may take less care to avoid cancelling, because the cost of carelessness now falls on the insurer. Economists call this moral hazard, a plain name for the idea that protection can dull caution. Deductibles, co-payments, and experience-based premiums are design answers: they keep some cost with the insured person, restoring the incentive to take care while still pooling genuine bad luck.</p>
+<div class="callout"><p><strong>Plain version.</strong> Markets fail in two opposite ways. Hidden quality drives good sellers out. Hidden behaviour after a deal dulls care. Good rules attack the specific hidden thing, not trust in general.</p></div>
+<div class="student"><h3>For university students</h3><p>Peer review of each other's work is a lemons problem in miniature. If feedback quality is invisible, everyone discounts everyone else's comments, strong reviewers disengage, and only cursory comments remain. Visible review standards, named reviewers, and checking samples restore quality. The same goes for group references: specific, verifiable claims persuade because they are costly to fake.</p></div>
+</section>
+
+<section id="assurance">
+<h2>Trust and arms: the game where fear does the damage</h2>
+<p>Not every dilemma is about temptation. Some are about fear. Jean-Jacques Rousseau told a story of hunters who could jointly catch a large stag, enough for everyone, or each safely catch a small hare alone. If you wait for the stag while others chase hares, you get nothing. If everyone waits for the stag, everyone eats well. The trusting choice is best when others trust too, and disastrous when they do not. In a common textbook version of the numbers: both choose stag and get 5 each; both choose hare and get 3 each; a lone stag hunter gets 0 while the hare hunter gets 3.</p>
+<p>This assurance game has two stable points. All-stag is better for everyone. All-hare is safer for each person alone. Which one occurs depends on assurance: communication, past cooperation, and confidence that others will not defect from the joint plan. Unlike the prisoner's dilemma, nobody gains by betraying a trusting partner, since the partner trusting you makes the stag even more attractive. People end up on the hare outcome not from greed but from doubt. Security dilemmas between states have this shape: one side arms defensively, the other reads the arms as threat and arms too, until both are poorer and less safe. Verification treaties, shared data, and gradual reciprocal steps work by supplying the missing assurance.</p>
+<p>The practical difference matters. In a temptation game, you fix incentives. In an assurance game, you fix beliefs: show the plan, start small and reciprocal, make each step visible, and let trust compound. Applying temptation remedies, such as punishment for doubt, to an assurance problem can entrench the safe, poor outcome.</p>
+<div class="student"><h3>For university students</h3><p>Many group stalls are assurance failures, not temptation failures. Everyone waits for someone else to start the hard section because starting exposes effort if others do not follow. Break the doubt loop with a small reciprocal first step everyone can see: each person posts a one-paragraph plan by a set time. Once mutual commitment is visible, the stag choice becomes safe, and effort follows.</p></div>
+</section>
+
+<section id="limits">
+<h2>Limits and traps: what game theory cannot do for you</h2>
+<ul>
+<li><strong>It often predicts a set, not one outcome.</strong> Many games have several stable points. Which one occurs depends on history, culture, focal points, and leadership. Anyone claiming the theory predicts the single result is overselling.</li>
+<li><strong>Existence is not reachability.</strong> Proving a stable point exists does not mean people will find it. Learning can cycle, stop at stepwise reasoning, or settle on custom.</li>
+<li><strong>People bring motives the payoff table may omit.</strong> Fairness, spite, identity, and reputation enter real choices. Rational here means consistent with some set of preferences, not selfish. Greed is one possible preference, not the definition.</li>
+<li><strong>Someone chose the game.</strong> Standard analysis takes players, options, payoffs, and information as given. Real politics is often about changing those. Who writes the agenda, controls the fallback, or can exit the game wields power the model usually leaves outside the frame.</li>
+<li><strong>One meeting is not all meetings.</strong> The prisoner's dilemma proves defection in a one-shot anonymous encounter. It proves nothing about repeated, remembered, reputational life, where reciprocity can be the stable point.</li>
+<li><strong>Tit-for-tat is not a life hack.</strong> It won particular noise-free tournaments and cannot outscore a direct opponent head-to-head; it wins by eliciting cooperation from many. In noisy settings, generous variants beat strict mirroring.</li>
+<li><strong>The commons does not always collapse.</strong> Unmanaged open access often does. Governed commons, with monitoring and graduated sanctions, can endure for centuries.</li>
+</ul>
+<p>Used well, game theory is a clarity tool. It forces you to name the players, choices, gains, fallbacks, information, and repetitions honestly, and then to follow the incentives rather than the intentions. Used badly, it becomes a storytelling licence: any outcome can be called an equilibrium after the fact. The test of a good application is whether it tells you, before the fact, which setup change would move behaviour, and by roughly how much.</p>
+<div class="student"><h3>For university students</h3><p>Resist two opposite errors: "everyone is just selfish, so trust nothing" and "goodwill solves everything, so design nothing." The evidence supports conditional cooperation under decent rules. Spend your effort on rules, visibility, and fallbacks, and let goodwill operate inside a game that does not punish it.</p></div>
+</section>
+
+<section id="playbook">
+<h2>A practical playbook for shared goals</h2>
+<p>For a student juggling several courses, a group project, and a part-time job, the following sequence turns the whole guide into action. Each step changes one element of the game.</p>
+<ol>
+<li><strong>Name the game.</strong> Who are the players, what are the choices, what are the fallbacks if talks fail? Write it down. Vague situations cannot be designed.</li>
+<li><strong>Pick focal points early.</strong> One document, one meeting slot, one file convention, one template. Obviousness coordinates for free.</li>
+<li><strong>Make contributions visible and proportional.</strong> Named owners, shared progress log, credit tied to documented work. Conditional cooperators need evidence that cooperation is matched.</li>
+<li><strong>Turn one-shot encounters into repeated ones.</strong> Small weekly deliverables instead of one final product. The future then disciplines the present.</li>
+<li><strong>Agree sanctions before you need them, and graduate them.</strong> Reminder, then written warning, then escalation to the tutor. Proportionality keeps enforcement legitimate.</li>
+<li><strong>Keep a cheap dispute route.</strong> A fifteen-minute meeting with an agenda beats a month of silent resentment, which is a repeated defection spiral.</li>
+<li><strong>Improve fallbacks before bargaining.</strong> Document your work, keep your own copies, and know what you alone could still submit. Fallbacks set your share in every negotiation.</li>
+<li><strong>Design the final round now.</strong> Decide final-week ownership in week one, while reputation and reciprocity still have future to work with.</li>
+<li><strong>Watch for cycles and chicken.</strong> If the same three options loop, change procedure. If nobody will yield first, propose a face-saving focal settlement.</li>
+<li><strong>Be obvious to teammates, unpredictable to opponents.</strong> Coordinate loudly inside the team; vary approach where an evaluator or rival adapts to habits.</li>
+</ol>
+<div class="callout"><p><strong>The one-sentence version.</strong> When outcomes disappoint, do not only ask people to try harder. Ask what game they are playing, and change the game until good behaviour is the stable point.</p></div>
+</section>
+
+<hr class="rule">
+<section id="refs">
+<h2>Sources</h2>
+<p class="src">Selected primary and high-quality sources behind the claims above. Game theory mechanisms are often proved in stylised settings; behavioural claims come from laboratory experiments and field studies.</p>
+<ol class="refs">
+<li>Arrow, K.J. (1951). <em>Social Choice and Individual Values</em>. Wiley.</li>
+<li>Axelrod, R. (1984). <em>The Evolution of Cooperation</em>. Basic Books.</li>
+<li>Axelrod, R. and Hamilton, W.D. (1981). The evolution of cooperation. <em>Science</em>, 211.</li>
+<li>Camerer, C.F. (2003). <em>Behavioral Game Theory</em>. Princeton University Press.</li>
+<li>Engel, C. (2011). Dictator games: a meta study. <em>Experimental Economics</em>, 14.</li>
+<li>Fehr, E. and Gachter, S. (2000). Cooperation and punishment in public goods experiments. <em>American Economic Review</em>, 90.</li>
+<li>Fehr, E. and Gachter, S. (2002). Altruistic punishment in humans. <em>Nature</em>, 415.</li>
+<li>Gale, D. and Shapley, L.S. (1962). College admissions and the stability of married men. <em>American Economic Review</em>, 52.</li>
+<li>Hardin, G. (1968). The tragedy of the commons. <em>Science</em>, 162.</li>
+<li>Maynard Smith, J. and Price, G.R. (1973). The logic of animal conflict. <em>Nature</em>, 246.</li>
+<li>Akerlof, G.A. (1970). The market for lemons: quality uncertainty and the market mechanism. <em>Quarterly Journal of Economics</em>, 84.</li>
+<li>Cournot, A. (1838). <em>Recherches sur les principes mathematiques de la theorie des richesses</em>. Hachette.</li>
+<li>Nash, J. (1950). Equilibrium points in n-person games. <em>Proceedings of the National Academy of Sciences</em>, 36.</li>
+<li>Ostrom, E. (1990). <em>Governing the Commons</em>. Cambridge University Press.</li>
+<li>Schelling, T.C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press.</li>
+<li>Shapley, L.S. (1953). A value for n-person games. In <em>Contributions to the Theory of Games II</em>. Princeton University Press.</li>
+<li>Silver, D. et al. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. <em>Science</em>, 362.</li>
+<li>Spence, M. (1973). Job market signaling. <em>Quarterly Journal of Economics</em>, 87.</li>
+<li>Milgrom, P. (2000). Putting auction theory to work. <em>Journal of Economic Perspectives</em>, 14.</li>
+<li>Roth, A.E., Sonmez, T. and Unver, M.U. (2004). Kidney exchange. <em>Quarterly Journal of Economics</em>, 119.</li>
+<li>Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. <em>Journal of Finance</em>, 16.</li>
+<li>Vinyals, O. et al. (2019). Grandmaster level in StarCraft II using multiagent reinforcement learning. <em>Nature</em>, 575.</li>
+<li>von Neumann, J. and Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>. Princeton University Press.</li>
+</ol>
+</section>
+<script>
+new Chart(document.getElementById('chartRepeated'),{type:'bar',data:{labels:['Tit-for-tat vs cooperator','Tit-for-tat vs always defect','Always defect vs tit-for-tat','Always defect vs always defect'],datasets:[{label:'Total points over 200 meetings',data:[600,199,204,200],backgroundColor:['#17655a','#9c3d2e','#c08a2c','#5b6660'],borderRadius:4}]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{title:{display:true,text:'Points (200 meetings)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+new Chart(document.getElementById('chartUltimatum'),{type:'bar',data:{labels:['Ultimatum game: average offer to responder','Dictator game: average amount kept by giver to give away'],datasets:[{label:'Share of the money (%)',data:[40,28],backgroundColor:['#17655a','#c08a2c'],borderRadius:4}]},
+options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{min:0,max:100,title:{display:true,text:'Percent of the sum (%)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+</script>
+</main>
+</div>
+<script>
+addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.getElementById('progress').style.width=(p*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
