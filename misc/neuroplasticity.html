@@ -3,307 +3,812 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neuroplasticity: How Experience Rewires the Brain</title>
-<meta name="description" content="An evidence-based guide to neuroplasticity, for general readers and for university students carrying many courses, projects, and shared goals at once.">
+<meta name="color-scheme" content="light">
+<title>Rewiring Focus: A Practical Guide for a Data Science Student</title>
+<meta name="description" content="A plain-language, evidence-based guide to building focus, exploring other fields, managing anxiety and pressure, and keeping balance as an applied statistics and data science student in Bangladesh.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
 <style>
 :root{
---paper:#fcfcfa; --ink:#1b201d; --muted:#5b6660; --line:#dde3dd;
---teal:#17655a; --teal-soft:#e8f1ee; --ochre:#a96f14; --ochre-soft:#f7eeda;
---rust:#9c3d2e; --card:#ffffff; --radius:10px;
+--paper:#f4efe5; --card:#fbf8f1; --ink:#22231f; --muted:#66645a; --line:#ddd5c4;
+--pine:#1e3d33; --pine-soft:#e3ebe4; --brick:#a8472b; --brick-deep:#82331d;
+--brick-soft:#f5e4dd; --mustard:#d9a441; --mustard-soft:#fbf1d8; --sand:#ece4d2;
+--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+--serif:Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.72}
-a{color:var(--teal);text-underline-offset:3px}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:210px minmax(0,700px);gap:52px;justify-content:center}
-main{min-width:0;padding:56px 0 80px}
-.titleblock{margin-bottom:14px}
-h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;font-weight:600;margin:0 0 18px;letter-spacing:-.02em}
-.dek{font-size:1.22rem;line-height:1.55;color:#33403a;margin:0 0 18px;max-width:38em}
-.byline{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-bottom:34px}
-nav.toc{position:sticky;top:28px;align-self:start;padding-top:56px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.88rem;line-height:1.5}
-nav.toc p{margin:0 0 10px;font-weight:700;font-size:.78rem;color:var(--muted)}
-nav.toc a{display:block;color:#3c4742;text-decoration:none;padding:5px 0;border-left:2px solid transparent;padding-left:10px}
-nav.toc a:hover{color:var(--teal);border-left-color:var(--teal)}
-h2{font-size:1.72rem;line-height:1.25;margin:58px 0 14px;font-weight:600;letter-spacing:-.01em}
-h3{font-size:1.18rem;line-height:1.35;margin:32px 0 8px;font-weight:600;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
-p{margin:0 0 16px}
-ul,ol{margin:0 0 18px;padding-left:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18.5px;line-height:1.78;-webkit-font-smoothing:antialiased}
+a{color:var(--brick);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--brick-deep)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+::selection{background:#e8cfae}
+
+.hero{background:var(--pine);color:#f3eddd;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.075) 1px,transparent 1px);background-size:16px 16px;pointer-events:none}
+.hero-inner{max-width:980px;margin:0 auto;padding:68px 26px 58px;position:relative}
+.kicker{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mustard);margin:0 0 20px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--mustard);display:block}
+h1{font-family:var(--sans);font-size:clamp(2.7rem,7.5vw,4.6rem);line-height:.98;letter-spacing:-.045em;font-weight:800;margin:0 0 22px;max-width:12ch}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--mustard);letter-spacing:-.02em}
+.dek{font-size:1.16rem;line-height:1.6;color:#d9d3c3;margin:0;max-width:52ch}
+.meta{font-family:var(--sans);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:#a9b7ac;margin:28px 0 0}
+.meta span{margin:0 9px;color:#6f8a78}
+
+.topnav{position:sticky;top:0;z-index:20;background:rgba(244,239,229,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.topnav-inner{max-width:980px;margin:0 auto;padding:0 20px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.topnav-inner::-webkit-scrollbar{display:none}
+.topnav a{flex:0 0 auto;font-family:var(--sans);font-size:.76rem;color:var(--muted);text-decoration:none;padding:14px 9px 12px;border-bottom:2px solid transparent;white-space:nowrap}
+.topnav a span{color:var(--brick);font-size:.62rem;font-weight:700;margin-right:4px;letter-spacing:.04em}
+.topnav a:hover{color:var(--ink);border-bottom-color:var(--brick)}
+.topnav a.active{color:var(--ink);border-bottom-color:var(--brick)}
+.topnav a.active span{color:var(--brick-deep)}
+
+main{counter-reset:sec;max-width:760px;margin:0 auto;padding:26px 26px 84px;min-width:0}
+h2{font-family:var(--sans);font-size:clamp(1.55rem,3.6vw,2.05rem);line-height:1.18;letter-spacing:-.025em;font-weight:750;margin:54px 0 16px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:64px}
+h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);display:block;font-size:.7rem;font-weight:700;letter-spacing:.16em;color:var(--brick);margin-bottom:8px}
+main section:first-of-type h2{margin-top:8px;border-top:0;padding-top:0}
+h3{font-family:var(--sans);font-size:1.06rem;line-height:1.4;font-weight:700;letter-spacing:-.01em;margin:34px 0 8px;scroll-margin-top:64px}
+p{margin:0 0 17px}
+ul,ol{margin:0 0 20px;padding-left:22px}
 li{margin-bottom:8px}
-small,.src{font-size:.82rem;color:var(--muted)}
-.callout{background:var(--teal-soft);border-left:4px solid var(--teal);padding:16px 20px;margin:24px 0;border-radius:0 var(--radius) var(--radius) 0}
+li::marker{color:var(--brick)}
+small,.src{font-size:.8rem;color:var(--muted);line-height:1.55}
+.callout{background:var(--sand);border:1px solid #ded3bd;padding:22px 24px;margin:30px 0;position:relative;box-shadow:5px 5px 0 #e7ddc9}
+.callout::before{content:"";position:absolute;left:0;top:0;width:34px;height:4px;background:var(--brick)}
+.callout p{margin:0;font-size:1.02rem;line-height:1.72}
 .callout p:last-child{margin-bottom:0}
-.student{background:var(--ochre-soft);border:1px solid #ead9ae;border-radius:var(--radius);padding:18px 20px;margin:26px 0;font-size:.97rem}
-.student h3{margin-top:0;font-size:1rem}
-.student p:last-child,.student ul:last-child{margin-bottom:0}
-.figure{margin:28px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 20px 12px;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
-.figure h3{margin:0 0 4px;font-size:1rem}
-.figure p{font-size:.9rem;color:var(--muted);margin-bottom:14px}
-.canvasbox{height:280px}
-figcaption,.figcap{font-size:.86rem;color:var(--muted);margin-top:12px;line-height:1.55}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-.kpi b{display:block;font-size:1.55rem;line-height:1.1;font-weight:700}
-.kpi span{display:block;font-size:.84rem;color:var(--muted);line-height:1.45;margin-top:6px}
-table{width:100%;border-collapse:collapse;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-size:.92rem;margin:20px 0 26px}
-th{text-align:left;font-size:.8rem;color:var(--muted);border-bottom:2px solid var(--line);padding:9px 10px}
-td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
-details{border-top:1px solid var(--line);padding:14px 0}
-summary{cursor:pointer;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;font-weight:600;font-size:.98rem}
-.refs{font-size:.9rem;color:#3c4742}
-.refs li{margin-bottom:10px}
-.rule{border:0;border-top:1px solid var(--line);margin:44px 0}
-.progress{position:fixed;left:0;top:0;height:3px;background:var(--teal);width:0;z-index:5}
+.student{background:var(--mustard-soft);border:1px dashed #d3ae5d;padding:20px 22px;margin:28px 0}
+.student h3,.local h3{font-family:var(--sans);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--brick);margin:0 0 9px;font-weight:800}
+.student p,.student li,.local p,.local li{font-size:.96rem;line-height:1.68}
+.student p:last-child,.student ul:last-child,.student ol:last-child{margin-bottom:0}
+.local{background:var(--brick-soft);border:1px solid #e6c5b8;border-top:4px solid var(--brick);padding:20px 22px;margin:28px 0}
+.local h3{color:var(--brick-deep)}
+.local p:last-child,.local ul:last-child{margin-bottom:0}
+.local a{color:var(--brick-deep)}
+.figure{margin:32px 0;background:var(--card);border:1px solid var(--line);padding:22px 22px 14px;box-shadow:5px 5px 0 #e7ddc9}
+.figure h3{margin:0 0 3px;font-size:.98rem}
+.figure p{font-family:var(--sans);font-size:.85rem;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.canvasbox{height:250px}
+figcaption,.figcap{font-family:var(--sans);font-size:.78rem;color:var(--muted);margin-top:14px;line-height:1.55;border-top:1px solid var(--line);padding-top:10px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);background:var(--pine);color:#f2ecdc;margin:32px 0;font-family:var(--sans)}
+.kpi{padding:22px 18px;border-left:1px solid rgba(243,237,221,.16)}
+.kpi:first-child{border-left:0}
+.kpi b{display:block;font-size:1.75rem;line-height:1.05;font-weight:800;color:var(--mustard);letter-spacing:-.03em}
+.kpi span{display:block;font-size:.76rem;line-height:1.5;margin-top:8px;color:#cfd6c9}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:22px 0 28px;border:1px solid var(--line)}
+.tablewrap table{margin:0;min-width:540px}
+table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:.86rem;line-height:1.5}
+th{background:#e9e0cd;color:#3a382f;text-align:left;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;padding:11px 13px;vertical-align:bottom}
+td{padding:12px 13px;border-top:1px solid #e4dccb;vertical-align:top}
+tbody tr:nth-child(even){background:#faf6ec}
+tbody tr:hover{background:#f2ebda}
+.steps{list-style:none;padding:0;margin:24px 0;font-family:var(--sans);counter-reset:step}
+.steps li{position:relative;padding:0 0 20px 46px;margin:0;counter-increment:step}
+.steps li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:30px;height:30px;background:var(--brick);color:#f7f1e2;font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;border-radius:2px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:14.5px;top:34px;bottom:0;width:1px;border-left:1px dashed #c9bda6}
+.steps b{display:block;font-size:.93rem;margin-bottom:2px;letter-spacing:-.01em}
+.steps span{display:block;color:var(--muted);font-size:.87rem;line-height:1.55}
+.checklist{list-style:none;padding-left:0;font-family:var(--sans);font-size:.93rem}
+.checklist li{padding-left:26px;position:relative;margin-bottom:9px}
+.checklist li::before{content:"";position:absolute;left:0;top:4px;width:13px;height:13px;border:1.5px solid var(--brick);border-radius:1px}
+#myths details{border:1px solid var(--line);background:var(--card);margin:0 0 10px;padding:0}
+#myths summary{list-style:none;cursor:pointer;font-family:var(--sans);font-weight:650;font-size:.94rem;padding:16px 46px 16px 18px;position:relative}
+#myths summary::-webkit-details-marker{display:none}
+#myths summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.25rem;font-weight:400;color:var(--brick);line-height:1}
+#myths details[open] summary::after{content:"–"}
+#myths details[open] summary{border-bottom:1px solid var(--line);background:var(--sand)}
+#myths details p{margin:0;padding:16px 18px 18px;font-size:.95rem;line-height:1.7}
+.refs{font-size:.86rem;color:#3c3a32;line-height:1.6}
+.refs li{margin-bottom:11px}
+.refs li::marker{color:var(--brick);font-weight:700}
+.rule{display:none}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--brick);z-index:2;transition:width .08s linear}
+.footer{background:var(--pine);color:#cfd6c9;font-family:var(--sans);font-size:.78rem;line-height:1.65;padding:36px 26px}
+.footer-inner{max-width:760px;margin:0 auto}
+.footer p{margin:0 0 12px}
+.footer p:last-child{margin:0}
+.footer strong{color:#f2ecdc}
+.footer a{color:var(--mustard)}
 @media(max-width:860px){
-.wrap{grid-template-columns:minmax(0,700px);gap:0}
-nav.toc{position:static;padding-top:28px}
-main{padding-top:28px}
+body{font-size:17.5px}
+.hero-inner{padding:52px 24px 46px}
+main{padding:18px 24px 70px}
 .kpis{grid-template-columns:repeat(2,1fr)}
-body{font-size:17px}
+.kpi:nth-child(odd){border-left:0}
+.kpi:nth-child(n+3){border-top:1px solid rgba(243,237,221,.16)}
+.meta{font-size:.63rem;letter-spacing:.04em;margin-top:24px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{nav.toc,.progress{display:none}.wrap{grid-template-columns:minmax(0,700px)}body{background:#fff}}
+@media(max-width:520px){
+.kpis{grid-template-columns:1fr}
+.kpi{border-left:0;border-top:1px solid rgba(243,237,221,.16)}
+.kpi:first-child{border-top:0}
+.canvasbox{height:290px}
+h1{font-size:2.9rem}
+.topnav a{font-size:.72rem;padding:12px 8px 10px}
+main{padding:14px 20px 60px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress{transition:none}}
+@media print{
+.topnav,.progress{display:none}
+.hero{background:#fff;color:#000;border-bottom:2px solid #000}
+.hero::before{display:none}
+.dek,.meta{color:#333}
+h1 em{color:#000}
+body{background:#fff}
+.figure,.callout{box-shadow:none}
+a{color:#000}
+}
 </style>
 </head>
 <body>
+<header class="hero">
+<div class="hero-inner">
+<p class="kicker">Field guide · Bangladesh</p>
+<h1>Rewiring <em>focus</em></h1>
+<p class="dek">Your brain keeps what you repeat with attention. This guide shows how to build real focus for statistics and data science, explore other fields without scattering yourself, and handle anxiety and pressure as a student in Bangladesh — in plain words, without the hype.</p>
+<p class="meta">11 sections <span>·</span> about 20 minutes <span>·</span> sources included</p>
+</div>
+</header>
+<nav class="topnav" aria-label="Contents">
+<div class="topnav-inner">
+<a href="#what" class="active"><span>01</span>Rewiring</a>
+<a href="#leaks"><span>02</span>Focus leaks</a>
+<a href="#focus"><span>03</span>Focus system</a>
+<a href="#explore"><span>04</span>Exploring</a>
+<a href="#anxiety"><span>05</span>Anxiety</a>
+<a href="#positive"><span>06</span>Positivity</a>
+<a href="#pressure"><span>07</span>Pressure</a>
+<a href="#week"><span>08</span>The week</a>
+<a href="#help"><span>09</span>Get help</a>
+<a href="#myths"><span>10</span>Myths</a>
+<a href="#refs"><span>11</span>Sources</a>
+</div>
 <div class="progress" id="progress"></div>
-<div class="wrap">
-<nav class="toc" aria-label="Contents">
-<p>Contents</p>
-<a href="#what">What it is</a>
-<a href="#mechanisms">Mechanisms</a>
-<a href="#windows">Windows of change</a>
-<a href="#learning">Learning and memory</a>
-<a href="#juggling">Juggling many things</a>
-<a href="#drivers">Exercise, sleep, stress</a>
-<a href="#lifespan">Aging and repair</a>
-<a href="#darkside">When plasticity hurts</a>
-<a href="#myths">Myths and limits</a>
-<a href="#practice">A practical week</a>
-<a href="#refs">Sources</a>
 </nav>
 <main>
-<div class="titleblock">
-<h1>Neuroplasticity: how experience rewires the brain</h1>
-<p class="dek">Your brain is not fixed hardware. Repeated activity changes connections, strengthens useful circuits, and prunes weak ones. That process explains how skills form, why habits are hard to break, and what actually helps when life is demanding.</p>
-<p class="byline">An evidence-based guide for general readers, with a short section in each part for university students carrying several courses, projects, and shared goals at once.</p>
-</div>
 
 <section id="what">
-<h2>What neuroplasticity means</h2>
-<p>Neuroplasticity is the capacity of nervous tissue to change with activity. The change can be brief, as when a synapse strengthens for minutes after use, or durable, as when months of practice alter the wiring that supports a skill. It happens at several scales at once: the strength of a single synapse, the growth or removal of synaptic spines, the insulation of axons by myelin, and the balance of activity across whole networks.</p>
-<p>The older textbook picture, in which the adult brain is largely set after childhood, has been overturned by work in both animals and humans. London taxi drivers showed a larger posterior hippocampus than controls in a cross-sectional study, with posterior volume linked to time spent driving (Maguire et al., 2000). Adults blind from early childhood activate visual cortex during Braille reading (Sadato et al., 1996), consistent with functional recruitment of deprived cortex, though activation alone does not prove wholesale reassignment. Musicians likewise show enlarged cortical representations of trained fingers (Elbert et al., 1995), but much of that evidence is cross-sectional, so predisposition and self-selection cannot be excluded.</p>
-<p>Two points matter for everything that follows. First, plasticity is not automatically good. The brain strengthens what it practices, including anxious rumination, chronic pain signalling, and addiction-related circuits. Second, plasticity needs a signal. Repetition alone is not enough. Attention, feedback, sleep, and motivation decide which changes are kept.</p>
+<h2>What "rewiring" really means</h2>
+<p>Your brain changes with use. Pathways you use often become stronger and faster. Pathways you stop using get weaker. That is the whole idea behind the word neuroplasticity. It is not a switch you flip once. It is a slow result of what you actually do, day after day.</p>
+<p>Three things decide whether a change sticks:</p>
+<ol>
+<li><strong>Attention.</strong> You have to be with the task. Half a brain on the work and half on your phone does not count as practice.</li>
+<li><strong>Effort and feedback.</strong> The work has to be hard enough that you make mistakes, and you have to notice the mistakes and fix them.</li>
+<li><strong>Rest.</strong> Sleep is when much of the change is stored. A tired brain learns less and worries more.</li>
+</ol>
+<p>This is why some popular methods feel productive but do little. Rereading notes while a video plays fails the first condition. Watching a tutorial at double speed fails the second. A brain-training game fails the second for your statistics exam, because it trains the game, not the exam. None of these things are evil. They are just weak tools for this job.</p>
 <div class="kpis" aria-label="Key numbers">
-<div class="kpi"><b data-count>~86 billion</b><span>neurons in the human brain, with on the order of 100 trillion synapses</span></div>
-<div class="kpi"><b>1949</b><span>Hebb proposed activity-dependent strengthening; the fire-together slogan came later</span></div>
-<div class="kpi"><b>1973</b><span>Bliss and Lomo described long-term potentiation in the rabbit hippocampus</span></div>
-<div class="kpi"><b>Lifelong</b><span>plasticity persists into old age, though its speed and range narrow</span></div>
+<div class="kpi"><b>~86 billion</b><span>neurons in the human brain, with trillions of connections that change with use</span></div>
+<div class="kpi"><b>70.3%</b><span>of students in a ten-university Bangladesh survey screened positive for anxiety symptoms</span></div>
+<div class="kpi"><b>47 sec</b><span>average time people now stay on one screen before switching, down from about 2.5 minutes</span></div>
+<div class="kpi"><b>7–9 h</b><span>sleep most adults need. Below this, memory and mood both pay</span></div>
 </div>
-<p class="src">Neuron counts from Azevedo et al. (2009). The synapse figure is an order-of-magnitude estimate, not a precise census.</p>
-<div class="callout"><p><strong>The short version.</strong> Use a circuit with attention and feedback, and it tends to strengthen. Neglect it, and it tends to weaken. Repeat a pattern under stress or reward, and the brain may entrench it just as faithfully. Plasticity is a mechanism, not a promise.</p></div>
-<div class="student"><h3>For university students</h3><p>You are not stuck with the study habits you arrived with. The same mechanism that makes cramming feel productive in the short term also explains why material learned once and never revisited fades. The practical question for a heavy semester is not whether your brain can change, but which patterns you are repeating often enough for it to change for.</p></div>
-</section>
-<section id="mechanisms">
-<h2>How the rewiring actually works</h2>
-<p>In 1949 Donald Hebb proposed that when one cell repeatedly helps fire another, the connection between them grows more effective. The shorthand version, cells that fire together wire together, captures the direction of the idea. Hebb did not know the molecular details. Those came later.</p>
-<h3>Long-term potentiation and depression</h3>
-<p>In 1973 Tim Bliss and Terje Lømo showed that brief high-frequency stimulation of a pathway in the rabbit hippocampus could strengthen transmission for hours, and in awake animals for days (Bliss and Lomo, 1973). The phenomenon was named long-term potentiation, or LTP. Weaker or slower patterns of activity can do the opposite, a weakening called long-term depression, or LTD. Together, LTP and LTD let synapses move in both directions.</p>
-<p>The best understood form needs a coincidence. The NMDA receptor on the receiving cell is gated by coincidence: glutamate must bind, a coagonist such as D-serine must be present, and the receiving cell must be depolarised enough to expel a magnesium block. Calcium entry then triggers insertion of more AMPA receptors, making transmission stronger (Malenka and Bear, 2004). Lower levels of calcium entry favour LTD and removal of AMPA receptors. Timing matters at a finer scale too. If a presynaptic spike precedes a postsynaptic spike by roughly 0 to 20 milliseconds, many synapses strengthen. If the order reverses over a window of tens of milliseconds, they weaken. This spike-timing dependent plasticity refined Hebb's rule (Bi and Poo, 1998).</p>
-<p>Early LTP lasts minutes to hours. Late LTP, which requires new protein synthesis, can persist a day or more, and in some preparations much longer. Spaced induction generally outlasts massed induction in animal work, a point that returns in the learning section. LTP and LTD satisfy many criteria for a memory mechanism, but the claim that synapses are the sole site of memory remains unproven. Changes in intrinsic excitability and other non-synaptic mechanisms also contribute.</p>
-<h3>Building synapses, then pruning them</h3>
-<p>The developing brain overproduces synapses and then removes many of them. In human primary visual cortex, synaptic density peaks in the first year of life and falls toward adult levels by about preschool age. Prefrontal synaptic density peaks later, and its elimination extends through childhood and adolescence (Huttenlocher and Dabholkar, 1997). Spine density in dorsolateral prefrontal cortex follows a still slower course, peaking in childhood and reaching adult-like levels only around age 30 (Petanjek et al., 2011). Pruning is not simple loss. Active synapses are stabilised. Weak ones lose a competition, are tagged by complement proteins, and are engulfed by microglia. The result is a sharper, more selective network.</p>
-<p>In adults most established spines are surprisingly stable. In mouse visual cortex, about 96 percent of spines persisted for a month in adults, compared with about 73 percent during the critical period (Grutzendler et al., 2002). Learning creates new spines, most of which disappear. A subset is stabilised. That balance explains a useful fact about adult life: change is real, but it is incremental and targeted to the circuits you actually use.</p>
-<h3>Myelin is plastic too, and it also closes windows</h3>
-<p>Oligodendrocytes wrap axons in myelin, which speeds conduction and tunes timing between regions. Activity can promote the formation of new oligodendrocytes and the remodelling of sheaths in adult animals. Blocking new oligodendrocyte formation impairs motor learning in rodents (Gibson et al., 2014; McKenzie et al., 2014). Myelin therefore supports learning over days to weeks, not just momentary strengthening.</p>
-<p>The same insulation later acts as a brake. Myelin-associated inhibitors and perineuronal nets, dense structures that surround some neurons, limit further rewiring in adult cortex. Digesting perineuronal nets with chondroitinase in adult rats reopened ocular dominance plasticity in visual cortex (Pizzorusso et al., 2002). That is proof of principle in animals, not a human therapy.</p>
-<h3>New neurons in adults: an honest controversy</h3>
-<p>Rodents generate new neurons throughout life in the hippocampus. In humans the picture is disputed. Carbon-14 birth dating estimated roughly 700 new neurons per day per hippocampus with 1.75 percent annual turnover of a renewing fraction (Spalding et al., 2013). Other groups, using different tissue handling and markers, reported that immature neurons become undetectable in adults (Sorrells et al., 2018), while still others report persistence into old age (Boldrini et al., 2018; Moreno-Jimenez et al., 2019). Reviews through 2025 still call the question open.</p>
-<p>For a general reader the safe statement is this: estimates that report persistence place it well below rates in young adult rodents, and any functional contribution in humans is unproven. Popular claims that jogging simply grows hundreds of new brain cells to fix memory go beyond the human evidence, even though exercise does help cognition by other routes.</p>
-<h3>Stability controls: homeostasis and metaplasticity</h3>
-<p>Unopposed strengthening would saturate every synapse and silence useful contrast. The brain prevents that. In homeostatic scaling, chronic overactivity causes all excitatory synapses to weaken proportionally over hours to days, preserving their relative differences (Turrigiano et al., 1998). Intrinsic excitability and inhibition adjust as well.</p>
-<p>Metaplasticity means prior activity changes the rules for future change. In the Bienenstock-Cooper-Munro framework, sustained high activity raises the threshold for LTP, so new potentiation becomes harder. Sustained low activity lowers it (Bienenstock, Cooper and Munro, 1982). Stress can likewise suppress LTP and favour LTD. These ideas come mainly from animal work, so they should not be read as a literal study timetable. They do offer a plausible reason why overload and interference make new learning harder, and why rest and variety can restore the capacity to learn.</p>
-<div class="student"><h3>For university students</h3><p>Your prefrontal cortex is still being pruned and myelinated into your mid-twenties. Circuits you use are becoming more efficient and selective, not finished. The adult brain also keeps most knowledge stable, which is why revisiting old material can feel surprisingly durable. New learning recruits a small dynamic pool. Expect targeted change from repeated, attentive practice, not wholesale rewiring from passive exposure.</p></div>
+<p class="src">Sources: Azevedo et al. (2009); Muskan et al. (2026); Mark et al.; sleep guidance from major sleep-medicine bodies. The 47-second figure describes screen behaviour, not the limit of human attention.</p>
+<div class="callout"><p><strong>You are always training something.</strong> If you check your phone every four minutes, you are training the check. If you sit with a hard problem for thirty minutes, you are training the sitting. The brain does not care which one you meant to do.</p></div>
+<p>There is one more honest point. Plasticity is not automatically good. If you practise avoiding every difficult problem, your brain gets very good at avoiding difficult problems. The same mechanism that builds a skill can build a habit you do not want. So the useful question is not "can my brain change?" It can. The useful question is "what am I repeating?"</p>
+<div class="student">
+<h3>For your degree</h3>
+<p>Applied statistics and data science is a practice subject, not a reading subject. Nobody becomes good at regression by reading about regression. You become good by fitting models, breaking them, reading the error, and fitting them again. Treat every course as a sport you practise, not a book you finish.</p>
+</div>
 </section>
 
-<section id="windows">
-<h2>Windows of change, and what closing really means</h2>
-<p>David Hubel and Torsten Wiesel showed in the 1960s that depriving one eye of input in newborn cats shifted visual cortex toward the open eye within days. During the peak window, about four to eight weeks of age in cats, three or four days of monocular deprivation could produce a dramatic shift. The same deprivation in adults produced almost no effect (Hubel and Wiesel, 1970). Opening of such windows depends on maturation of fast-spiking inhibitory neurons. Closing depends on brakes such as perineuronal nets and myelin.</p>
-<p>Most human systems are better described by sensitive periods than by a single critical period with a hard end. Plasticity is heightened early, then declines in a graded, circuit-specific way. Basic sensory systems peak earliest. Language, social, and executive systems peak later and close more slowly. Plasticity also exists before and after the peak, which is why adults can learn new skills, recover some function after injury, and adapt to eyeglasses, instruments, or a new language, even if ultimate native-like attainment in pronunciation or grammar becomes statistically less likely with a later start.</p>
-<p>One large study of language learning estimated grammar-learning ability preserved until about 17.4 years, then declining (Hartshorne, Tenenbaum and Pinker, 2018). Reanalyses argue for a more gradual decline and for confounding by schooling and amount of exposure. Delayed first language exposure is far more damaging than later second language learning. There is no single puberty deadline after which the brain stops learning language.</p>
-<div class="callout"><p><strong>Timing in plain terms.</strong> Earlier is often easier. Later is not impossible. Adult speed of learning can be faster because strategies and prior knowledge help, even when the ceiling for native-like performance is lower.</p></div>
-<div class="student"><h3>For university students</h3><p>Do not use sensitive periods as an excuse in either direction. You are past the earliest sensory windows and well inside the long, graded windows for language, reasoning, and professional skill. Starting a language or a technical skill now is worthwhile. Expect effort and exposure to matter more than age panic.</p></div>
-</section>
-<section id="learning">
-<h2>Learning and memory: what strengthens a trace</h2>
-<p>Plasticity is gated. Neuromodulators linked to attention, reward prediction, and arousal bias whether active synapses strengthen or weaken. Mere exposure while distracted produces a weak trace. Active retrieval, feedback, and sleep strongly influence what survives. That gating principle explains why the most reliable study methods are not the ones that feel smoothest.</p>
-<h3>Retrieval practice</h3>
-<p>Testing yourself beats rereading. A meta-analysis of 159 effect sizes from 61 studies found testing superior to restudy with g = 0.50 overall and g = 0.66 in a high-exposure subset defined by feedback or high initial retrieval success (Rowland, 2014). Recall tests generally produced larger benefits than recognition tests in that subset. When initial retrieval often failed and no feedback followed, the testing effect was near zero, so feedback and eventual success matter.</p>
-<h3>Spacing</h3>
-<p>Material revisited across days outlasts material massed into one session at the same total time. A review of 317 experiments found spaced practice superior across retention intervals (Cepeda et al., 2006). The useful rule of thumb: leave a gap of roughly 10 to 20 percent of the interval you need to remember for. To remember something for a week, revisit after about a day. For an end-of-semester final, revisit every few days or weeks, starting soon after first learning and repeating.</p>
-<figure class="figure"><h3>Why cramming feels better than it is: delayed retention</h3><p>Schematic illustration, not plotted measurements from one study. The shape summarises the qualitative finding that massed study can look strong immediately and fade faster.</p><div class="canvasbox"><canvas id="chartRetention"></canvas></div><figcaption>Massed rereading can win an immediate test and lose a delayed one. Spacing plus retrieval slows forgetting. Sources: Cepeda et al. (2006); Dunlosky et al. (2013), which rated practice testing and distributed practice high utility and rereading and highlighting low utility.</figcaption></figure>
-<h3>Interleaving, used correctly</h3>
-<p>Mixing problem types within a subject can improve later selection of the right method. A meta-analysis of 59 studies found an overall benefit of g = 0.42, but with large variation by material (Brunmair and Richter, 2019). Benefits were clear for paintings, natural photos, and mathematics problems. For unrelated words, blocking was better. The likely mechanism is discriminative contrast: mixed practice forces you to decide which category or method applies, not merely to execute a routine you were just told.</p>
-<p>Interleaving is not multitasking. It means, inside one focused block, alternating similar problem types after you have learned the basics of each. Switching minute by minute between unrelated projects is a different activity with different costs, covered below.</p>
-<h3>Sleep consolidates, and sleep loss blocks encoding</h3>
-<p>During sleep, hippocampal traces are reactivated and gradually integrated with neocortical networks. A large synthesis of sleep-versus-wake studies found a memory benefit of g = 0.44, shrinking to about 0.28 after adjustment for publication bias (Berres and Erdfelder, 2021). Total sleep deprivation before learning harms encoding more than deprivation after learning. Sleep loss also raises synaptic saturation in the homeostatic account, leaving less room for new potentiation the next day. The practical sequence is learn, sleep, then retrieve and relearn the next morning.</p>
-<h3>Feedback closes the loop</h3>
-<p>Feedback improves student learning on average (Wisniewski, Zierer and Hattie, 2020, d = 0.48), but about a third of feedback interventions in an older review reduced performance, especially feedback aimed at the person rather than the task (Kluger and DeNisi, 1996). Feedback that works answers three questions: where am I going, how am I going, and what next. It is specific, task-focused, and followed by a new attempt. Reading comments without re-attempting is half a loop.</p>
-<h3>Effort that helps, and effort that harms</h3>
-<p>Spacing, retrieval, and interleaving are called desirable difficulties because they slow apparent progress while improving retention and transfer. They are desirable only when you can eventually succeed with effort and feedback. Without prior knowledge, the same difficulty overloads working memory and teaches little. Learners are poor judges here. Fluent rereading produces a feeling of knowing that decays quickly.</p>
-<div class="student"><h3>For university students</h3><p>Build each course around a short loop: brief first exposure, closed-book retrieval the next day, feedback, then spaced revisits mixed with similar problem types. Start a study block by retrieving the previous block from memory before opening notes. Use practice exams in the format of the real assessment. Rereading and highlighting can locate material. They are weak ways to store it.</p></div>
+<section id="leaks">
+<h2>Why your focus leaks</h2>
+<p>Most students do not have a focus problem. They have a leak problem. The work is fine. The room, the phone, and the open tabs are not.</p>
+
+<h3>The phone does not have to ring</h3>
+<p>A 2023 study in <em>Scientific Reports</em> found that students who kept a phone on the desk — switched off, face down — did worse on attention tests and worked more slowly than students whose phones were in another room. The phone did not buzz. It did not light up. Its simple presence was enough to take up part of the mind.</p>
+<p>Notifications are their own trap. In one experiment, receiving a notification alone, without touching the phone, made people worse at a demanding task. You do not have to reply to lose the thread. The buzz does the damage.</p>
+
+<h3>Switching is not free</h3>
+<p>When you move between two tasks, your brain has to unload the rules of the first and load the rules of the second. That costs time. It also leaves something behind: a tail of thought about the task you just left. Researchers call it attention residue. You have felt it. You open R to fix one line, check a message, and then stare at the code without really seeing it.</p>
+<p>The fix is not to "try harder". The fix is to close loops. Before you switch, spend two minutes writing down where you are and what the next step is. That small note tells your brain the task is parked, not abandoned. It is easier to leave.</p>
+
+<h3>Open loops</h3>
+<p>Seven browser tabs, four half-started projects, three group chats, and a notebook with six plans. None of these is wrong on its own. Together they keep a background process running. Part of your mind is always checking whether you are forgetting something.</p>
+<p>A better system keeps only a few things active. Everything else goes on a list with a clear next action: the file name, the question you were stuck on, and the first thing to do when you return. The list does not have to be pretty. It has to be honest.</p>
+
+<h3>The exploration trap</h3>
+<p>Wanting to explore many fields is healthy. You are at university, your degree touches economics, health, politics, sport, and software, and you have time to look around. The problem is not exploring. The problem is exploring with no container — clicking from a machine-learning video to a philosophy lecture to a startup podcast in one evening, then feeling tired and behind.</p>
+<p>Scattered attention is not exploration. It is sampling. Exploration has a question, a time limit, and a small output. Sampling has only the feeling of movement.</p>
+<figure class="figure">
+<h3>Your brain is practising the switch</h3>
+<p>Average time people stayed on one screen before switching. This measures screen habit, not the size of anyone's attention.</p>
+<div class="canvasbox"><canvas id="chartScreen" aria-label="Bar chart of average screen time before switching"></canvas></div>
+<figcaption>About 2.5 minutes in the early 2000s, roughly 47 seconds in recent studies. Source: Mark et al., summarised in popular and academic reviews. The direction is the point: frequent switching is a habit your brain gets good at.</figcaption>
+</figure>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Leak</th><th>What it does</th><th>What to do instead</th></tr></thead>
+<tbody>
+<tr><td>Phone on the desk</td><td>Uses attention even when silent and off</td><td>Put it in another room during a block</td></tr>
+<tr><td>Notifications on</td><td>Breaks the thread without a reply</td><td>One focus mode. Allow calls from family only</td></tr>
+<tr><td>Switching every few minutes</td><td>Costs time and leaves residue</td><td>One task per block. Write the next step before switching</td></tr>
+<tr><td>Many open projects</td><td>Background worry and repeated restarting</td><td>Two or three active. The rest parked in writing</td></tr>
+<tr><td>Aimless field-hopping</td><td>Feels like progress, builds little</td><td>One-month experiments with a small output</td></tr>
+</tbody>
+</table>
+</div>
+<div class="student">
+<h3>For your degree</h3>
+<p>Your hardest tasks are not "read the chapter". They are "find why the model gives a warning", "explain a p-value to someone who hates maths", and "clean a messy survey file". These need long, unbroken attention. A phone on the desk is not a small distraction for this kind of work; it is a competing job.</p>
+</div>
 </section>
 
-<section id="juggling">
-<h2>Juggling many things at once</h2>
-<p>There are two different kinds of juggling, and the brain treats them oppositely.</p>
-<p>Parallel work across days can exploit spacing. You study statistics on Monday, revisit it Wednesday, and retrieve it again the following week. Each course gets repeated, spaced encounters. Parallel attention within minutes is costly. Task switching leaves residual costs even when you prepare for the switch, and switching away from an unfinished task leaves attention residue, a tendency to keep thinking about the prior task (Leroy, 2009). A two-minute note recording your next action and open questions before switching can reduce that residue.</p>
-<figure class="figure"><h3>The cost of switching during a lecture</h3><p>Comprehension scores when a student multitasks on a laptop, and for a nearby peer who can see the screen.</p><div class="canvasbox"><canvas id="chartSwitch"></canvas></div><figcaption>Sana, Weston and Cepeda (2013): multitaskers scored 55 percent versus 66 percent for single-tasking peers, and nearby peers scored 56 percent versus 73 percent. The acute cost of distraction is robust. The stronger claim that heavy media multitaskers have a permanently damaged filter has replicated weakly (Parry and le Roux, 2021).</figcaption></figure>
-<p>Shared goals change the picture if they are structured well. Teaching a partner, peer testing, joint problem solving, and shared rubrics supply retrieval and feedback. Group rereading without individual retrieval first usually supplies little of either. Let each person retrieve alone, then compare, correct, and re-retrieve together.</p>
-<table><thead><tr><th>Pattern</th><th>What it does to plasticity</th><th>Use instead</th></tr></thead><tbody>
-<tr><td>One focused block per project, work in progress limited</td><td>Attention gates encoding. Closure reduces residue.</td><td>50 to 90 minute blocks. End with a written next step.</td></tr>
-<tr><td>Minute-level switching between unrelated tasks</td><td>Repeated goal reactivation, interference, weak traces.</td><td>Batch messages and admin into set windows.</td></tr>
-<tr><td>Massed cram per deadline</td><td>Immediate fluency, poor delayed retention and method selection.</td><td>Short revisits across the week, retrieval each time.</td></tr>
-<tr><td>Mixed problem types inside one subject</td><td>Forces discrimination of which method applies.</td><td>Interleave after basics of each type are learned.</td></tr>
-</tbody></table>
-<div class="student"><h3>For university students</h3><p>Limit open loops. Keep only a few projects actively moving, park the rest with a written next action, and rotate subjects across days rather than within minutes. In a shared project, agree who retrieves or drafts first alone, then meet to test and correct. That order protects both memory and the group.</p></div>
-</section>
-<section id="drivers">
-<h2>Exercise, sleep, stress, and the rest of lifestyle</h2>
-<h3>Exercise: the strongest lifestyle lever, with modest effects</h3>
-<p>Aerobic exercise raises growth factors such as BDNF in animals, supports blood vessels, and facilitates hippocampal plasticity. In older adults, a meta-analysis of 36 trials found a small benefit for cognition (SMD 0.29), with a signal for 45 to 60 minutes per session at moderate or greater intensity on multiple days per week (Northey et al., 2018). In one one-year trial in 120 older adults, total hippocampal volume rose by about 2 percent with aerobic training while stretching controls fell by about 1.4 percent. The increase was selective for anterior hippocampus, but both groups improved on spatial memory and exercise did not outperform control on that measure (Erickson et al., 2011). Other meta-analyses find smaller or non-significant total hippocampal effects, so prevention of loss is a safer claim than growth. A single bout can improve executive function for an hour or two.</p>
-<h3>Sleep: protect the night before and the night after</h3>
-<p>Restricting sleep to roughly 3 to 6.5 hours impairs memory formation, with effects comparable in size to total deprivation in meta-analytic summaries. Catch-up sleep may not fully rescue encoding lost to restriction. For most adults, 7 to 9 hours on a regular schedule is the defensible target. A short nap of about 20 minutes can restore alertness, though waking from deeper sleep can bring temporary inertia.</p>
-<h3>Stress: timing flips the sign</h3>
-<p>Acute stress before or during encoding or retrieval impairs memory. Stress after encoding can enhance consolidation in laboratory studies (Shields et al., 2017). None of that makes stress a study tool. Chronic uncontrollable stress retracts dendrites in hippocampus and prefrontal cortex, grows amygdala reactivity, suppresses plasticity, and impairs flexible thinking in animals, with much of the change reversing after weeks of rest. The harmful student combination is chronic overload plus sleep loss plus anxious retrieval, sustained for weeks.</p>
-<h3>Food, caffeine, and pills</h3>
-<p>A Mediterranean-style dietary pattern shows small pooled effects in older and higher-risk samples, roughly SMD 0.17 to 0.20 for memory. Omega-3 supplements show no cognitive benefit in Cochrane and later meta-analyses of unimpaired adults. Eating fish is not the same claim as a supplement effect. Fasting effects on human BDNF and cognition are inconsistent, and under-fuelling harms mood and flexibility.</p>
-<p>Caffeine acutely improves attention and reaction time in meta-analysis, in part by reversing withdrawal and sleepiness. Heavy daily dosing late in the day trades that gain for worse sleep. One small crossover study linked 450 mg per day for 10 days to reduced medial temporal grey matter concentration, reversed after abstinence; a follow-up study reported worse working memory performance with heavy daily intake. Neither result is decisive. Neither panic nor enhancement claims are established. Nicotine and non-prescribed stimulants show small, inconsistent acute effects beside dependence and sleep costs, with no convincing evidence of durable learning enhancement in healthy students. Psychedelic-induced dendritic growth in animals has not translated into clear human BDNF or cognitive effects.</p>
-<h3>Meditation, nature, social life, and novelty</h3>
-<p>Mindfulness training shows small effects on attention and executive control, shrinking against active controls, and a well-powered pair of trials found no grey matter change after eight weeks of mindfulness-based stress reduction (Kral et al., 2022). Brief nature exposure shows small, heterogeneous attention benefits peaking around 30 minutes. Loneliness predicts faster cognitive decline observationally, plausibly in part through stress, sleep, activity, and depression pathways. Learning to juggle increases grey matter in motion-sensitive cortex, and it reverts about three months after practice stops (Draganski et al., 2004). Novelty helps mainly as a bundle: active learning, movement, social contact, and sleep.</p>
-<p>Multidomain programmes can do a little better than single components, but synergy is unproven. In FINGER, two years of diet, exercise, cognitive training, and vascular monitoring in at-risk adults aged 60 to 77 gave a small between-group advantage on a cognitive composite (0.022 Z-score units per year; expressed relatively, about 25 percent greater improvement), mainly in executive function and processing speed (Ngandu et al., 2015). Both groups improved, consistent in part with practice effects from repeated testing. Other multidomain trials were null on primary outcomes. Small additive effects are the honest expectation.</p>
-<div class="callout"><p><strong>A defensible hierarchy.</strong> Sleep sufficiency around learning. Regular moderate to vigorous exercise. Direct spaced retrieval of the target material. Breaking chronic stress. Adequate food. Social and active learning. Everything else is optional or overstated.</p></div>
-<div class="student"><h3>For university students</h3><p>Schedule sleep as part of the study plan, not as the remainder after it. A brisk walk before a study block is reasonable. Do not trade sleep for caffeine and call it optimisation. If workload, poor sleep, and anxiety persist together, that combination is itself the problem to treat, because it degrades the machinery every other method depends on.</p></div>
+<section id="focus">
+<h2>A focus system that fits your degree</h2>
+<p>You do not need a complicated productivity system. You need six rules and a clock. Everything below fits around classes, commute, family, and the parts of life that do not care about your study plan.</p>
+
+<h3>1. One block, one output</h3>
+<p>"Study statistics" is not a task. Your brain cannot start it. "Do problems 4 to 9 on sampling distributions, then check the answers" is a task. "Rewrite the cleaning script so it runs from start to finish" is a task. Write the output before you sit down. If you cannot name it in one line, the block is not ready.</p>
+
+<h3>2. Put the phone out of the room</h3>
+<p>Not face down. Not in your bag. Another room, or a drawer you have to stand up to open. This is not a moral test. It is removing a tax you do not need to pay. If you need it for music or a timer, use a laptop or a cheap watch and keep the phone away.</p>
+
+<h3>3. Start with five minutes of recall</h3>
+<p>Before you open your notes, close them. Take a blank page and write what you remember from the last session: the definition, the formula, the steps, the code. Then open the notes and fix the gaps. This is uncomfortable for the first two minutes, which is a sign it is working. Rereading feels smooth because it is easy. Easy is not the same as learned.</p>
+
+<h3>4. Work at the edge</h3>
+<p>Choose work where you get roughly seven or eight out of ten right. If you get everything right, the task is too easy and you are rehearsing. If you get nothing right, the task is too hard and you are guessing. The edge is where you make mistakes you can understand and correct. This is true for proofs, for code, and for presentations.</p>
+
+<h3>5. Close the loop</h3>
+<p>Spend the last two minutes of every block writing three lines: what I finished, what confused me, what I do next. This does two jobs. It gives your next session a running start, and it lets your brain put the task down. Students who skip this spend the first fifteen minutes of every session remembering where they were.</p>
+
+<h3>6. Protect the night</h3>
+<p>Sleep is not the reward for finishing work. It is part of the work. Memory is stored and strengthened during sleep, and one bad night raises next-day anxiety. A study habit that depends on staying awake until 3 a.m. is borrowing from tomorrow at a very high interest rate.</p>
+
+<h3>The 90-minute block</h3>
+<ol class="steps">
+<li><b>0–5 minutes: recall.</b><span>Blank page. Write what you remember from last time. Fix gaps from notes.</span></li>
+<li><b>5–40 minutes: hard task.</b><span>One output. No phone, no tabs, no "quick check". If stuck, write the question and keep going for ten more minutes.</span></li>
+<li><b>40–45 minutes: real break.</b><span>Stand, water, window, walk. Not short videos. Videos refill the same attention you are resting.</span></li>
+<li><b>45–80 minutes: apply.</b><span>New problems, or redo the hard part without looking. This is where the learning sticks.</span></li>
+<li><b>80–90 minutes: log.</b><span>Three lines: done, confused, next. Close the file. Stand up.</span></li>
+</ol>
+<p>Two or three honest blocks a day will do more than eight distracted hours. This is not a motivational line. It is what the evidence on attention and retrieval keeps finding.</p>
+
+<h3>What "practice" looks like in your subjects</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>You are learning</th><th>Weak practice</th><th>Strong practice</th></tr></thead>
+<tbody>
+<tr><td>A formula or proof</td><td>Reading it until it looks familiar</td><td>Close the book and derive it. Explain each step out loud</td></tr>
+<tr><td>R or Python</td><td>Copying code from a tutorial</td><td>Rewrite from a blank file. Break it on purpose. Read the error</td></tr>
+<tr><td>Regression or inference</td><td>Watching a video and nodding</td><td>Fit a model on real data. Explain every coefficient in plain words</td></tr>
+<tr><td>Reading a paper</td><td>Highlighting in five colours</td><td>Summarise in five sentences. Name one weakness in the method</td></tr>
+<tr><td>A presentation</td><td>Reading the slides silently</td><td>Present to one friend with no notes. Time it</td></tr>
+<tr><td>SQL or data cleaning</td><td>Memorising syntax lists</td><td>Take a messy local dataset and answer three questions with it</td></tr>
+</tbody>
+</table>
+</div>
+<div class="student">
+<h3>For your degree</h3>
+<p>Build one small project per month with real data. Bangladesh Bureau of Statistics surveys, World Bank indicators, air-quality feeds, BTRC internet data, crop prices, remittance flows. A finished small project teaches more than three unfinished ambitious ones. It also gives you something to show, which matters more than most students think.</p>
+</div>
 </section>
 
-<section id="lifespan">
-<h2>Aging, injury, and repair</h2>
-<p>Normal aging is not massive neuron loss. The main changes are loss of synapses and spines, decline in myelin and white matter, and vascular and inflammatory burden. A meta-analysis of longitudinal studies estimated mean hippocampal atrophy of 0.85 percent per year across its adult sample and 1.12 percent per year in studies whose mean age was 70 or older, with wide variation by cohort and measurement method (Fraser et al., 2015). Processing speed declines gradually across adulthood. Plasticity persists, but it is slower, more specific, and needs more effortful, error-driven training.</p>
-<p>The taxi driver study remains a classic human demonstration, including its trade-off. Trainees who qualified after learning roughly 25,000 London streets showed posterior hippocampal growth; those who failed to qualify did not, although qualifiers also trained about twice as many hours per week (about 35 versus 17). Qualifiers were also worse at recalling a complex figure after a delay (Woollett and Maguire, 2011). Specialisation has costs. Plasticity is not general enlargement.</p>
-<p>After stroke, many patients recover a large share of their possible upper-limb improvement within about three months, provided corticospinal pathways survive. Intensive task-specific training is most effective early. Constraint-induced movement therapy, which restrains the unaffected arm while intensively practicing with the affected one, counters learned non-use and produced gains retained at 12 months in a large trial (Wolf et al., 2006). It requires some residual movement, and gains are specific to the trained function.</p>
-<p>Sensory loss shows both reach and limits. People blind from early childhood activate visual cortex during Braille reading, and disrupting that cortex impairs Braille performance (Sadato et al., 1996; Cohen et al., 1997). Cross-modal recruitment is strongest when blindness begins before mid-adolescence. Newer work cautions that activation does not prove wholesale reassignment of cortex. MRI grey matter change, in any study, cannot by itself identify the cellular mechanism.</p>
-<div class="student"><h3>For university students</h3><p>Student brains change more slowly than child brains and more selectively, which is an argument for feedback-rich practice rather than passive hours. Expect transfer to be narrow. A skill built for one format stays mostly in that format until you deliberately practice the overlapping operations in another.</p></div>
+<section id="explore">
+<h2>How to explore many fields without losing your path</h2>
+<p>You are studying applied statistics and data science, and you are also curious about other things. That is an advantage, not a defect. The skill is to explore on purpose instead of by accident.</p>
+
+<h3>Use a 70/20/10 split</h3>
+<p>Think of your time in three layers:</p>
+<ul>
+<li><strong>70 percent core.</strong> Your degree, your maths, your programming, your projects. This is the floor. Do not let exploration eat it.</li>
+<li><strong>20 percent adjacent.</strong> Fields that touch your core: economics, public health, climate, finance, psychology, linguistics, sports analytics. These are cheap to explore because your statistics transfers.</li>
+<li><strong>10 percent wildcard.</strong> Something with no obvious link. Music, philosophy, design, history, a language. This is where surprising ideas come from.</li>
+</ul>
+<p>The split does not have to be exact. It is a guard against two failure modes: never exploring, and exploring so widely that nothing gets deep.</p>
+
+<h3>Run one-month experiments</h3>
+<p>Do not ask "is this my career?" Ask "what is this like for four weeks?" Pick a field and give it a small, finishable shape:</p>
+<ol>
+<li>Choose one question. Example: "How is health data used in Bangladesh?"</li>
+<li>Do one small output. A five-page analysis, a small dashboard, a book chapter, a workshop, or three conversations.</li>
+<li>Talk to two or three people who actually do the work.</li>
+<li>Write down your verdict at the end: energy, interest, skill fit, and what surprised you.</li>
+<li>Stop or continue. Both are valid results.</li>
+</ol>
+<p>Four experiments a year is realistic. Four new identities a month is not.</p>
+
+<h3>Ask better questions</h3>
+<p>Most career conversations are too polite to be useful. Ask these instead:</p>
+<ul>
+<li>"What does a normal Tuesday look like for you?"</li>
+<li>"What part of this job do people complain about most?"</li>
+<li>"What did you learn too late?"</li>
+<li>"What would you tell someone who is good at statistics but unsure about this field?"</li>
+<li>"Can I send you one question a month?"</li>
+</ul>
+<p>One honest conversation is worth ten company websites.</p>
+
+<h3>Keep a field log</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Field</th><th>What I did</th><th>Energy after</th><th>Skill built</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Public health</td><td>Cleaned a DHS dataset, read two papers</td><td>High</td><td>Data cleaning, writing</td><td>Explore more</td></tr>
+<tr><td>Finance</td><td>One course, one podcast week</td><td>Medium</td><td>Basic valuation</td><td>Park for now</td></tr>
+<tr><td>Design</td><td>Redesigned one chart, got feedback</td><td>High</td><td>Visual clarity</td><td>Keep as a side skill</td></tr>
+</tbody>
+</table>
+</div>
+<p>The log matters because memory is biased. You will remember the exciting first hour and forget the boring fourth week. Written notes correct that.</p>
+
+<h3>Depth still matters</h3>
+<p>The people who get paid well for being curious are usually good at one hard thing first. Statistics plus programming is a strong stem. Add many shallow branches: communication, a domain, design, writing, a second language. That shape — one deep stem, many branches — travels well across fields. A purely shallow shape does not.</p>
+
+<h3>You do not have to choose forever</h3>
+<p>Most people change direction more than once. A degree is not a life sentence, and a first job is not a final identity. The useful decision rule is not "what is my passion?" It is "can I stand the Tuesday?" Every field looks good in a brochure. The Tuesday version — the meetings, the errors, the waiting, the small tasks — is the real test.</p>
+<p>Passion also tends to follow competence. You rarely fall in love with something you are bad at. Get good enough to see the interesting part, then decide.</p>
+<div class="student">
+<h3>For your degree</h3>
+<p>You can explore four fields a year at three hours a week each and still protect your core. Put the experiments in your calendar as ordinary appointments. If a field survives two months of real contact, give it more time. If it does not, cross it off without drama.</p>
+</div>
 </section>
 
-<section id="darkside">
-<h2>When plasticity hurts</h2>
-<p>Plasticity strengthens what is repeated with attention, emotion, and reward, whether or not that pattern is useful.</p>
-<p>Chronic stress and depression illustrate the pattern. In animals, repeated stress retracts dendrites in hippocampus and medial prefrontal cortex while growing amygdala circuits. In humans, a large imaging consortium found hippocampal volume about 1.24 percent lower in major depression, an effect driven by recurrent and early-onset illness (Schmaal et al., 2016). Rumination, threat monitoring, and avoidance can be understood as learned patterns reinforced by repetition and relief, not character flaws. In rodents, ketamine rapidly increases BDNF signalling and synapse formation in prefrontal cortex following NMDA receptor blockade; how durable and generalisable that mechanism is in human depression remains open.</p>
-<p>Addiction hijacks the same learning machinery. Drugs potentiate reward circuits, then repeated use produces lasting changes in accumbens synapses and prefrontal control, with epigenetic marks persisting months to years (Kauer and Malenka, 2007). Cue-triggered craving can return long after withdrawal because extinction is new competing learning, not erasure of the old trace. Insight alone is usually not sufficient to change it. Repeated counter-learning in the presence of cues is required.</p>
-<p>Chronic pain involves LTP-like potentiation in spinal cord, loss of inhibition, and cortical reorganisation. Phantom limb pain affects roughly 50 to 80 percent of amputees in many series. Mechanisms remain debated, and effective pain treatment has reversed abnormal brain measures alongside relief in small studies. Student versions are quieter but familiar: phone checking reinforced by relief, procrastination reinforced by avoidance, and anxious rehearsal of worst cases. Each repetition is training.</p>
-<div class="student"><h3>For university students</h3><p>Audit what you practice most often, not what you intend. If the most repeated loop is check, scroll, switch, worry, the brain is learning that loop. Replace it with a competing loop practiced under the same cues: phone in another room during a focused block, a written next step before switching, and retrieval practice instead of anxious rereading.</p></div>
+<section id="anxiety">
+<h2>Anxiety, in plain terms</h2>
+<p>Anxiety is your body's alarm. Your heart speeds up, breathing gets shallow, thoughts race, and your mind jumps to the worst case. In short bursts it is useful. It gets you ready for a viva, a deadline, or a hard conversation.</p>
+<p>It becomes a problem when the alarm stays on after the danger is gone. When you cannot sleep because you are rehearsing a conversation from last week. When a normal assignment feels like a threat to your whole future. When your stomach hurts before every class. That is not weakness, and it is not a character flaw. It is a system stuck on.</p>
+<h3>The loop</h3>
+<p>Anxiety usually runs in a circle: a trigger, a scary thought, a body reaction, a small avoidance, relief, and then a stronger alarm next time. You check your results portal ten times and feel relief for two minutes. You skip the tutorial because you feel behind, and feel relief for an evening. Each relief teaches your brain that avoidance works. The circle gets tighter.</p>
+<p>Breaking it does not require becoming fearless. It requires smaller, repeated actions that prove the alarm is wrong.</p>
+
+<figure class="figure">
+<h3>Sleep and the next day's alarm</h3>
+<p>In one laboratory study, a single night without sleep raised next-day anxiety by up to about 30 percent. Deep sleep, especially early in the night, helped reset it.</p>
+<div class="canvasbox"><canvas id="chartSleep" aria-label="Bar chart of anxiety after normal sleep versus no sleep"></canvas></div>
+<figcaption>Index, normal night = 100. Source: Ben Simon et al. (2019), <em>Nature Human Behaviour</em>. Effects vary by person. The practical point is simple: sleep is an anxiety treatment, not a luxury.</figcaption>
+</figure>
+
+<h3>What actually helps</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Tool</th><th>How to use it</th><th>Best for</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Sleep</td><td>Same wake time. 7–9 hours. No all-nighters before exams</td><td>Background anxiety, mood, memory</td><td>Strong</td></tr>
+<tr><td>Brisk walk</td><td>20–30 minutes, most days. Outside if possible</td><td>Restless energy, low mood</td><td>Strong</td></tr>
+<tr><td>Slow breathing</td><td>Double inhale, long exhale, 5 minutes</td><td>Acute panic, before a viva</td><td>Moderate to strong</td></tr>
+<tr><td>Relabel the feeling</td><td>"My body is getting ready", not "I am falling apart"</td><td>Performance anxiety</td><td>Moderate to strong</td></tr>
+<tr><td>Worry window</td><td>15 minutes, same time daily. Write it down, then park it</td><td>Racing thoughts at night</td><td>Moderate</td></tr>
+<tr><td>Small exposure</td><td>Do the feared thing for 10 minutes instead of avoiding it</td><td>Procrastination, social fear</td><td>Strong</td></tr>
+<tr><td>Less caffeine</td><td>Last cup before 2 p.m. Watch energy drinks</td><td>Jitters, poor sleep</td><td>Moderate</td></tr>
+<tr><td>Talking to someone</td><td>One real conversation, not only memes</td><td>Loneliness, shame</td><td>Strong</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>A five-minute reset</h3>
+<ol>
+<li><strong>Breathe.</strong> Two short inhales through the nose, then one long slow exhale through the mouth. Repeat for five minutes. This is called cyclic sighing, and it has good evidence for lowering arousal.</li>
+<li><strong>Name it.</strong> Say quietly: "This is anxiety. It is uncomfortable. It is not dangerous." Naming the state reduces its grip.</li>
+<li><strong>Find one next action.</strong> Not the whole semester. One action you can start in the next ten minutes. Open the file. Write one paragraph. Solve one problem.</li>
+<li><strong>Set a worry time if needed.</strong> If the thought keeps returning, tell it: "I will deal with you at 7 p.m. for fifteen minutes." Then keep that appointment.</li>
+</ol>
+
+<h3>Change the story, not the feeling</h3>
+<p>You cannot order your heart to slow down by arguing with it. But you can change what the fast heart means. Researchers call this arousal reappraisal. In studies, students who were told "this faster heartbeat is your body helping you" performed better than students who were told to calm down. The feeling was the same. The story was different.</p>
+<p>So before a presentation or an exam, try: "My body is giving me energy. I do not need to feel calm to do this." That is not fake positivity. It is accurate. A racing heart is fuel, not a verdict.</p>
+
+<h3>Stop feeding the loop</h3>
+<ul>
+<li><strong>Reassurance checking.</strong> Refreshing the portal, rereading the message, asking five friends if they think you failed. It works for minutes and strengthens the alarm.</li>
+<li><strong>Avoidance.</strong> Skipping the class, the lab, the meeting. Relief now, more fear later.</li>
+<li><strong>Caffeine and energy drinks.</strong> They imitate anxiety symptoms and make sleep worse.</li>
+<li><strong>Doomscrolling.</strong> News and feeds at midnight are a machine for generating threat.</li>
+<li><strong>Alcohol.</strong> It feels calming and then wrecks sleep and raises anxiety the next day.</li>
+</ul>
+
+<h3>Do the thing you are avoiding, in small doses</h3>
+<p>If you are avoiding a course, start with ten minutes. Open the assignment, read one page, write one bad paragraph. Then stop and note that nothing terrible happened. Do it again the next day. The goal is not to finish. The goal is to teach your brain that the task is survivable.</p>
+<div class="student">
+<h3>Exam-day protocol</h3>
+<p>Sleep normal hours. Eat something with protein. Arrive early. Do the breathing reset in the corridor. Read the whole paper once before writing. Start with the question you know best, not the hardest one. If you blank, write the first step you do remember. Blank is a body state, not a memory wipe.</p>
+</div>
+</section>
+
+<section id="positive">
+<h2>Being positive without faking it</h2>
+<p>Positive does not mean smiling through a bad semester. It means two quieter skills: noticing what is still okay, and believing your actions can change the next hour. Both are trainable. Neither requires you to lie to yourself.</p>
+
+<h3>Self-compassion beats self-criticism</h3>
+<p>Students often believe that being hard on themselves is what keeps them going. The evidence says the opposite. A review that combined many studies of self-compassion training in university students found a moderate, reliable effect, and self-compassion is linked to lower burnout. Students who tie their whole worth to marks burn out faster when marks fall.</p>
+<p>Self-compassion is not lowering your standards. It is talking to yourself the way you would talk to a friend who failed a quiz: "That was bad. You are not stupid. Here is what to fix." The first part is honest. The second part is kind. You need both.</p>
+
+<h3>Write the life you want</h3>
+<p>The "best possible self" exercise is simple. Set a timer for ten minutes and write about your life two years from now, assuming things went well. Not a fantasy with no work. A realistic good version: what you do, where you live, what your days look like, what you have learned. In trials, this exercise produces small but reliable improvements in mood and optimism.</p>
+<p>Do it once a month, not every day. The point is to make your future concrete enough to act on.</p>
+
+<h3>Gratitude, kept small and specific</h3>
+<p>Gratitude journals are oversold, but they are not useless. A review of gratitude studies found a small but real effect on wellbeing. The effect is bigger when it is specific and when you actually express it: a message to a friend who helped you, a thank-you to a teacher, a note about one small thing that went right. "I am grateful for everything" does little. "Thanks for covering my shift when my exam moved" does more.</p>
+
+<h3>Reframes that are honest</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Instead of</th><th>Try</th></tr></thead>
+<tbody>
+<tr><td>"I am so behind."</td><td>"I am at step three of ten. The next step is the reading."</td></tr>
+<tr><td>"I am bad at maths."</td><td>"I have not practised this specific topic enough yet."</td></tr>
+<tr><td>"Everyone else has it together."</td><td>"I am comparing my inside to their outside."</td></tr>
+<tr><td>"If I fail this, my life is over."</td><td>"This matters. It is one result, not a verdict on my whole life."</td></tr>
+<tr><td>"I need to feel motivated."</td><td>"I need to start for ten minutes. Motivation usually follows."</td></tr>
+<tr><td>"I wasted the day."</td><td>"I have two hours left. What is the smallest useful thing?"</td></tr>
+</tbody>
+</table>
+</div>
+<p>The test of a reframe is believability. If you do not believe it, it is just a slogan. Make it smaller until it is true.</p>
+
+<h3>What positivity is not</h3>
+<p>It is not pretending the pressure is fine. It is not telling a friend to "just be positive" when they are struggling. It is not forcing a smile while your sleep, food, and support fall apart. If something is actually wrong, the positive move is to fix it or get help — not to decorate it.</p>
+<div class="student">
+<h3>A three-minute evening routine</h3>
+<ol>
+<li>One thing that went okay today, however small.</li>
+<li>One thing you will do tomorrow before noon.</li>
+<li>One person you are glad exists. Send them a short message if you can.</li>
+</ol>
+<p>That is it. Three minutes. Done on most days, it does more than an hour of scrolling "motivation" content.</p>
+</div>
+</section>
+
+<section id="pressure">
+<h2>Pressure, money, family: the Bangladeshi part</h2>
+<p>If you feel anxious, you are not the exception. In a 2026 survey of 952 students across ten Bangladeshi universities, 70.3 percent screened positive for anxiety symptoms, 61.7 percent for insomnia, and 49.1 percent for depressive symptoms. An earlier study of first-year students found similarly high rates: about 69.5 percent for depression and 61 percent for anxiety.</p>
+<p>These numbers are not here to scare you. They are here to say two things. First, this is a shared condition, not a private defect. Second, the causes are mostly outside your head: exams, money, family expectations, uncertain jobs, and a system that does not always run on time.</p>
+<figure class="figure">
+<h3>What the surveys find</h3>
+<p>Share of students screening positive for symptoms across ten universities in Bangladesh.</p>
+<div class="canvasbox"><canvas id="chartBD" aria-label="Horizontal bar chart of anxiety, insomnia and depression symptoms among Bangladeshi university students"></canvas></div>
+<figcaption>Source: Muskan et al. (2026), <em>Health Science Reports</em>, n = 952. Screening positive is not the same as a diagnosis. The point is how common the experience is.</figcaption>
+</figure>
+
+<h3>What is actually pressing on you</h3>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Pressure</th><th>What you can control</th><th>First move</th></tr></thead>
+<tbody>
+<tr><td>CGPA obsession</td><td>Your weekly practice, past papers, sleep</td><td>Three focus blocks a day. One past paper a week</td></tr>
+<tr><td>Family expectations</td><td>What you share, when, and how</td><td>A short weekly update instead of silence or arguments</td></tr>
+<tr><td>Money and tuition</td><td>Spending, tutoring hours, scholarships</td><td>Track every taka for 30 days. Cap tutoring hours</td></tr>
+<tr><td>Session jam and delays</td><td>Your skills while you wait</td><td>Build a portfolio. Do not wait for the system to move</td></tr>
+<tr><td>Job market fear</td><td>Evidence you can show</td><td>One project and one application a month</td></tr>
+<tr><td>Comparison on social media</td><td>Who you follow</td><td>Mute ten accounts this week. Not delete. Mute</td></tr>
+<tr><td>Traffic, load shedding</td><td>How you plan around them</td><td>Offline materials. One backup block. Audio notes</td></tr>
+<tr><td>Health and sleep</td><td>Wake time, food, movement</td><td>Fix the wake time first. Everything else follows</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Money</h3>
+<p>Financial stress is one of the least talked about and most corrosive pressures. Many students tutor to cover costs, which is sensible until it eats the study time that the degree depends on. A few rules help:</p>
+<ul>
+<li><strong>Cap tutoring.</strong> Decide a weekly maximum and keep it. More students is not always more safety if it costs you your degree.</li>
+<li><strong>Track for a month.</strong> Not to judge yourself. To see where the money actually goes. Most people are surprised by small daily spending.</li>
+<li><strong>Use free resources first.</strong> Library databases, university subscriptions, Coursera audit, open textbooks, YouTube courses from universities. You do not need the expensive certificate to learn the skill.</li>
+<li><strong>Ask about scholarships and waivers.</strong> Many students never ask. Go to the office and ask what exists. It is their job.</li>
+<li><strong>Split costs.</strong> Share books, subscriptions, and transport with classmates. This is normal, not shameful.</li>
+</ul>
+
+<h3>Family</h3>
+<p>In many Bangladeshi families, love and worry arrive together. Your parents may ask about results because they are afraid for your future, not because they want to hurt you. That does not make the pressure easier. It does help to stop hearing every question as an attack.</p>
+<p>Two things help more than arguing:</p>
+<ol>
+<li><strong>Give a regular update before they ask.</strong> A short call or message once a week: what you are studying, what is going well, what is hard, what the plan is. Silence makes parents imagine the worst.</li>
+<li><strong>Separate the decision from the discussion.</strong> You can listen to their fear without handing them the steering wheel. "I hear that you are worried. Here is my plan. I will show you the results in three months."</li>
+</ol>
+<p>If a conversation is going in circles, end it kindly and continue later. You are allowed to have a boundary without having a fight.</p>
+
+<h3>CGPA, honestly</h3>
+<p>Marks matter. They open the first door: a first job, a scholarship, a visa interview. But a good CGPA with no skills, no projects, and no ability to explain your work is a weak package. A slightly lower CGPA with real projects and clear communication is often stronger.</p>
+<p>Aim for "good enough to pass the filter, strong enough to be useful". For most students that means a solid but not obsessive CGPA, plus two or three finished projects, plus the ability to talk about them for ten minutes without notes.</p>
+
+<h3>Rest is part of the work</h3>
+<p>You are not a machine with a battery you can keep replacing with tea. Rest is when your brain stores what you learned and when your mood recovers. Schedule one full evening off each week and one lighter day. Protect it like a class. If you cannot rest without guilt, that is a sign the pressure has gone too far, not a sign you are lazy.</p>
+
+<h3>Local support</h3>
+<div class="local">
+<h3>Where to turn in Bangladesh</h3>
+<ul>
+<li><strong>National Mental Health Helpline: 16789.</strong> Free, 24/7, Bengali and English.</li>
+<li><strong>Kaan Pete Roi:</strong> emotional support and suicide prevention. Check <a href="https://kaanpeteroi.org">kaanpeteroi.org</a> for the current number and hours, because they change. It is a listening service, not therapy.</li>
+<li><strong>Emergency: 999.</strong> If you or someone else is in immediate danger.</li>
+<li><strong>Your university counseling centre.</strong> Many public and private universities now have one. Ask the student affairs office. It is usually free and confidential.</li>
+<li><strong>NIMH, Dhaka.</strong> For ongoing care and psychiatric assessment. Government hospital psychiatry departments are another low-cost route.</li>
+</ul>
+<p>Numbers and hours change. Verify before you rely on them. If the first person you speak to is not helpful, try another. Finding the right support can take more than one attempt.</p>
+</div>
+<div class="student">
+<h3>If money is the main stress</h3>
+<p>Talk to your department about hardship options, payment plans, or assistant work. Ask a senior who has been through it. Do not let a fee problem quietly turn into a dropout problem. Most institutions would rather find a plan than lose a student.</p>
+</div>
+</section>
+
+<section id="week">
+<h2>A week that actually works</h2>
+<p>There is no perfect week. There is a repeatable one. The table below is a template, not a rule. Move things around. Keep the shape.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Day</th><th>Main focus</th><th>Small must-do</th></tr></thead>
+<tbody>
+<tr><td>Saturday</td><td>Deep block: hardest course</td><td>Weekly plan, 15 minutes</td></tr>
+<tr><td>Sunday</td><td>Deep block: project or coding</td><td>One past-paper question</td></tr>
+<tr><td>Monday</td><td>Classes and review</td><td>Recall notes from Sunday</td></tr>
+<tr><td>Tuesday</td><td>Deep block: second course</td><td>One field experiment hour</td></tr>
+<tr><td>Wednesday</td><td>Classes and lab</td><td>Fix one error from your log</td></tr>
+<tr><td>Thursday</td><td>Deep block: project</td><td>Message one person in a field you like</td></tr>
+<tr><td>Friday</td><td>Light day and rest</td><td>No study after sunset. Real rest</td></tr>
+</tbody>
+</table>
+</div>
+<p>Three deep blocks a day is the ceiling for most people, not the target. Two is a good day. One is still a day that counts.</p>
+
+<h3>The daily shape</h3>
+<ol>
+<li><strong>Same wake time.</strong> Even on bad days. It anchors sleep and mood.</li>
+<li><strong>Morning: hardest block.</strong> Your brain is freshest before the day's messages arrive.</li>
+<li><strong>Midday: classes, admin, messages.</strong> Batch the small stuff. Do not let it leak into every hour.</li>
+<li><strong>Afternoon: second block or project.</strong> If you are tired, make it lighter: review, clean data, organise notes.</li>
+<li><strong>Evening: stop.</strong> Eat, move, talk to people, pray if you do, sleep. The work will still be there.</li>
+</ol>
+
+<h3>The bad-day minimum</h3>
+<p>Some days you will not have a 90-minute block in you. On those days, do twenty minutes. Open the file, do one problem, write one line. That is enough to keep the habit alive and to stop the "I have ruined everything" spiral. A small honest day beats a perfect plan you abandon.</p>
+
+<h3>The monthly review</h3>
+<p>Once a month, take twenty minutes and answer four questions:</p>
+<ol>
+<li>What did I actually finish this month?</li>
+<li>Where did my time go that I did not plan?</li>
+<li>What is one thing I will stop doing?</li>
+<li>What is one thing I will protect next month?</li>
+</ol>
+<p>Write the answers down. A review you keep in your head is just worry with a clipboard.</p>
+<h3>The one-page checklist</h3>
+<ul class="checklist">
+<li>Phone in another room before the first block.</li>
+<li>One written output for the block.</li>
+<li>Five minutes of recall to start.</li>
+<li>Two or three honest blocks, not eight distracted hours.</li>
+<li>A two-minute log at the end of each block.</li>
+<li>One field-experiment hour this week.</li>
+<li>Twenty minutes of movement today.</li>
+<li>The same wake time tomorrow.</li>
+<li>One real conversation with a person.</li>
+<li>One evening fully off this week.</li>
+</ul>
+<div class="callout"><p><strong>The short version.</strong> One task at a time. Phone in another room. Start by remembering. Work where you make mistakes. Close the loop. Sleep. Move. Talk to people. Explore in small experiments. Ask for help early. Repeat for years, not weeks.</p></div>
+</section>
+
+<section id="help">
+<h2>When to get help</h2>
+<p>Feeling anxious before an exam is normal. Feeling anxious every day for weeks is not something you should just push through. Get help if any of these are true:</p>
+<ul>
+<li>Low mood, worry, or sleep problems for more than two weeks.</li>
+<li>You cannot attend classes, eat, or study at your usual level.</li>
+<li>Panic attacks, or a constant physical feeling of dread.</li>
+<li>You are using alcohol, drugs, or endless scrolling to cope.</li>
+<li>You have thoughts of hurting yourself or ending your life.</li>
+</ul>
+<p>That last one is an emergency. Call 999, go to the nearest hospital, or call the National Mental Health Helpline at 16789. Do not wait to see if it passes. You do not have to be sure it is "serious enough".</p>
+<h3>What to say</h3>
+<p>You do not need a speech. Try: "I am a student. I have been feeling anxious for three weeks. It is affecting my sleep and my classes. I would like help." That is enough to start. A counselor or doctor will ask the rest.</p>
+<h3>What help looks like</h3>
+<p>It might be a few sessions of talking therapy, a sleep plan, a medical check, or medication if a doctor thinks it is needed. It might also be a practical fix: money, a housing problem, a family situation. Getting help is maintenance, not failure. You would not refuse a cast for a broken arm because you should be "strong enough".</p>
+<div class="local">
+<h3>If someone you know is struggling</h3>
+<p>Ask directly: "Are you okay? I have noticed you seem withdrawn." Listen without fixing. Do not promise secrecy if they are in danger. Help them contact a counselor, a helpline, or a trusted adult. Staying with them matters more than saying the perfect thing.</p>
+</div>
 </section>
 
 <section id="myths">
-<h2>Myths, hype, and real limits</h2>
-<ul>
-<li><strong>Brain training makes you generally smarter.</strong> Training improves the trained task and near neighbours. Far transfer to reasoning, intelligence, or academics is near zero once active controls and publication bias are handled (Simons et al., 2016). In 2016 Lumosity agreed to pay the US Federal Trade Commission 2 million dollars to settle charges of deceptive brain-training claims; a 50 million dollar judgment was suspended conditional on that payment.</li>
-<li><strong>Plasticity ends at puberty, or at 25.</strong> Sensitive periods are graded and circuit-specific. Adult learning is slower and more targeted, not absent.</li>
-<li><strong>Every mental workout grows the brain.</strong> MRI signals can reflect blood flow, water, or glia as well as synapses. Juggling gains reverted when practice stopped. Durable structural change usually needs sustained meaningful practice, although a single well-designed learning episode can produce lasting memory.</li>
-<li><strong>Opening a critical period would reset the brain.</strong> Reopening works in animals by digesting perineuronal nets or altering inhibition and neuromodulation. Human evidence is small and specific. Reopening without correct training could destabilise circuits, because heightened plasticity is value-neutral.</li>
-<li><strong>More stimulation is always better.</strong> Homeostatic scaling and metaplasticity impose limits. Saturation and interference are real. Rest is part of the mechanism, not time away from it.</li>
-</ul>
-<p>The limits are also the guidance. Plasticity is specific, gated by attention and reward, constrained by age and prior wiring, and consolidated during sleep. Methods that respect those facts work modestly and reliably. Methods that promise general enhancement from a game, a pill, or a short course do not survive active controls.</p>
-</section>
-
-<section id="practice">
-<h2>A practical week, built from the evidence</h2>
-<p>For a student carrying several courses and a shared project, the following week stacks the effects that each have independent support. It is a schedule, not a trick.</p>
-<ol>
-<li><strong>Limit active threads.</strong> Keep a few commitments moving. Park the rest in writing with the next action, the file, and the open question.</li>
-<li><strong>Study in focused blocks.</strong> One subject per block of roughly 50 to 90 minutes. Phone away. This is where attention gates encoding.</li>
-<li><strong>Start each block with retrieval.</strong> Closed book, blank page, problems from the previous session. Correct errors immediately.</li>
-<li><strong>Space the revisits.</strong> Bring each subject back after a day, then after several days. Short revisits beat one long cram for anything that must last.</li>
-<li><strong>Mix problem types inside a subject once basics are in place.</strong> Practice choosing the method, not only executing it.</li>
-<li><strong>Use shared time for testing.</strong> Each person retrieves alone first. Then teach, question, and correct each other against a rubric.</li>
-<li><strong>End blocks with closure.</strong> Two minutes noting progress and the next step reduces attention residue at the next switch.</li>
-<li><strong>Protect sleep around learning.</strong> New material before a normal night of sleep, retrieval the next morning. Exercise on most days, food regular, caffeine early and modest.</li>
-</ol>
-<div class="callout"><p><strong>The one-sentence version.</strong> Focus attention on one thing, retrieve it with effort, correct it with feedback, revisit it across days with sleep between, and repeat. That sentence is less exciting than most plasticity marketing. It is also what the evidence supports.</p></div>
+<h2>Myths worth dropping</h2>
+<details>
+<summary>"I am good at multitasking."</summary>
+<p>Almost nobody is. What feels like multitasking is fast switching, and switching has a cost. The heaviest media multitaskers often perform worse on tests of attention, not better. Do one thing at a time and let the phone wait.</p>
+</details>
+<details>
+<summary>"I need motivation before I can start."</summary>
+<p>Action usually comes first. Start for ten minutes on the smallest piece. Motivation tends to arrive after you are already moving. Waiting for the right mood is a very expensive habit.</p>
+</details>
+<details>
+<summary>"A supplement or brain game will sharpen my focus."</summary>
+<p>No supplement has good evidence for making healthy students smarter. Brain-training games improve the game and things very close to it. They do not transfer to statistics or writing. Sleep, exercise, and focused practice have far better evidence and cost less.</p>
+</details>
+<details>
+<summary>"Ten thousand hours makes anyone an expert."</summary>
+<p>The number is a popular simplification, not a law. Quality of practice matters more than raw hours. Bad practice for ten thousand hours makes you very good at the wrong thing. Short, focused, feedback-rich sessions beat long distracted ones.</p>
+</details>
+<details>
+<summary>"Anxiety is a weakness."</summary>
+<p>Anxiety is a body response. It becomes a problem when it is too strong or too constant, not because you are weak. Managing it is a skill, and sometimes it needs professional help, like any other health problem.</p>
+</details>
+<details>
+<summary>"I have to find my one true passion now."</summary>
+<p>Most people do not have one fixed passion waiting to be discovered. Interests grow from doing things well and from contact with real work. Explore in small experiments, build skill, and let the direction become clearer. Not knowing yet is normal.</p>
+</details>
+<details>
+<summary>"A gap year or a change of path will ruin me."</summary>
+<p>Timing matters less than what you can do. A year spent building a skill, earning, or recovering from burnout can be more useful than a year spent pretending to study. Have a plan and a reason, not just an escape.</p>
+</details>
+<details>
+<summary>"A phone detox will fix my focus."</summary>
+<p>Removing a distraction helps, but it is only half the job. If you take the phone away and have nothing to do, you will find another distraction. Replace the habit with a specific task, a time limit, and a place to work.</p>
+</details>
+<details>
+<summary>"Positive thinking means ignoring problems."</summary>
+<p>Real positivity is honest. It sees the problem, believes something can be done, and takes the next small step. Pretending everything is fine is not positivity. It is avoidance with a smile.</p>
+</details>
 </section>
 
 <hr class="rule">
 <section id="refs">
-<h2>Sources</h2>
-<p class="src">Selected peer-reviewed sources behind the claims above. Neuroscience mechanisms are drawn largely from animal work; human learning effects from meta-analyses in education and psychology.</p>
+<h2>Sources and further reading</h2>
+<p class="src">Selected sources behind the claims above. Where evidence is mixed, the page says so. This is education, not medical advice.</p>
 <ol class="refs">
-<li>Abraham, W.C. (2008). Metaplasticity: tuning synapses and networks for plasticity. <em>Nature Reviews Neuroscience</em>.</li>
-<li>Adesope, O.O., Trevisan, D.A. and Sundararajan, N. (2017). Rethinking the use of tests: a meta-analysis of practice testing. <em>Review of Educational Research</em>.</li>
 <li>Azevedo, F.A.C. et al. (2009). Equal numbers of neuronal and nonneuronal cells make the human brain an isometrically scaled-up primate brain. <em>Journal of Comparative Neurology</em>.</li>
-<li>Berres, S. and Erdfelder, E. (2021). The sleep benefit in episodic memory: an integrative review and meta-analysis. <em>Psychological Bulletin</em>.</li>
-<li>Bi, G.Q. and Poo, M.M. (1998). Synaptic modifications in cultured hippocampal neurons: dependence on spike timing, synaptic strength, and postsynaptic cell type. <em>Journal of Neuroscience</em>.</li>
-<li>Bienenstock, E.L., Cooper, L.N. and Munro, P.W. (1982). Theory for the development of neuron selectivity. <em>Journal of Neuroscience</em>.</li>
-<li>Bliss, T.V.P. and Lomo, T. (1973). Long-lasting potentiation of synaptic transmission in the dentate area of the anaesthetized rabbit. <em>Journal of Physiology</em>.</li>
-<li>Boldrini, M. et al. (2018). Human hippocampal neurogenesis persists throughout aging. <em>Cell Stem Cell</em>.</li>
-<li>Brunmair, M. and Richter, T. (2019). Similarity matters: a meta-analysis of interleaved learning. <em>Psychological Bulletin</em>.</li>
-<li>Brzosko, Z., Zannone, S., Schultz, W., Clopath, C. and Paulsen, O. (2019). Neuromodulation of spike-timing-dependent plasticity. <em>Neuron</em>.</li>
-<li>Cepeda, N.J. et al. (2006). Distributed practice in verbal recall tasks. <em>Review of General Psychology</em>; and Cepeda, N.J. et al. (2008) optimal lag findings in <em>Psychological Science</em>.</li>
-<li>Cohen, L.G. et al. (1997). Functional relevance of cross-modal plasticity in blind humans. <em>Nature</em>.</li>
-<li>Diekelmann, S. and Born, J. (2010). The memory function of sleep. <em>Nature Reviews Neuroscience</em>.</li>
-<li>Draganski, B. et al. (2004). Neuroplasticity: changes in grey matter induced by training. <em>Nature</em>.</li>
-<li>Dunlosky, J. et al. (2013). Improving students learning with effective learning techniques. <em>Psychological Science in the Public Interest</em>.</li>
-<li>Elbert, T. et al. (1995). Increased cortical representation of the fingers of the left hand in string players. <em>Science</em>.</li>
-<li>Erickson, K.I. et al. (2011). Exercise training increases size of hippocampus and improves memory. <em>Proceedings of the National Academy of Sciences</em>.</li>
-<li>Fraser, M.A., Shaw, M.E. and Cherbuin, N. (2015). A systematic review and meta-analysis of longitudinal hippocampal atrophy in healthy human ageing. <em>NeuroImage</em>.</li>
-<li>Gibson, E.M. et al. (2014). Neuronal activity promotes oligodendrogenesis and adaptive myelination in the mammalian brain. <em>Science</em>.</li>
-<li>McKenzie, I.A. et al. (2014). Motor skill learning requires active central myelination. <em>Science</em>.</li>
-<li>Grutzendler, J., Kasthuri, N. and Gan, W.B. (2002). Long-term dendritic spine stability in the adult cortex. <em>Nature</em>.</li>
-<li>Hartshorne, J.K., Tenenbaum, J.B. and Pinker, S. (2018). A critical period for second language acquisition. <em>Cognition</em>.</li>
-<li>Hebb, D.O. (1949). <em>The Organization of Behavior</em>. Wiley.</li>
-<li>Hubel, D.H. and Wiesel, T.N. (1970). The period for susceptibility to the anatomical effects of monocular deprivation in the kitten. <em>Journal of Physiology</em>.</li>
-<li>Huttenlocher, P.R. and Dabholkar, A.S. (1997). Regional synaptic density in human cerebral cortex. <em>Journal of Comparative Neurology</em>.</li>
-<li>Kauer, J.A. and Malenka, R.C. (2007). Synaptic plasticity and addiction. <em>Nature Reviews Neuroscience</em>.</li>
-<li>Kluger, A.N. and DeNisi, A. (1996). The effects of feedback interventions on performance. <em>Psychological Bulletin</em>.</li>
-<li>Kral, T.R.A. et al. (2022). No evidence that mindfulness-based stress reduction training alters brain structures. <em>Science Advances</em>.</li>
+<li>Muskan, S. et al. (2026). Prevalence and associated risk factors for anxiety, depression, and insomnia among university students in Bangladesh: a cross-sectional study. <em>Health Science Reports</em>.</li>
+<li>Islam, M.A. et al. (2020). Prevalence and factors associated with depression and anxiety among first-year university students in Bangladesh. <em>International Journal of Mental Health and Addiction</em>.</li>
+<li>Mamun, M.A. et al. (2019). Depression and anxiety among university students in Bangladesh. <em>International Journal of Mental Health and Addiction</em>.</li>
+<li>Mark, G., Gudith, D. and Klocke, U. (2008). The cost of interrupted work: more speed and stress. <em>CHI</em>. Also Mark, G. et al. (2021) on screen switching.</li>
+<li>Ward, A.F. et al. (2017). Brain drain: the mere presence of one's own smartphone reduces available cognitive capacity. <em>Journal of the Association for Consumer Research</em>.</li>
+<li>Grinschgl, S. et al. (2023). The mere presence of a smartphone reduces basal attentional performance. <em>Scientific Reports</em>.</li>
+<li>Stothart, C., Mitchum, A. and Yehnert, C. (2015). The attentional cost of receiving a cell phone notification. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</li>
+<li>Rubinstein, J.S., Meyer, D.E. and Evans, J.E. (2001). Executive control of cognitive processes in task switching. <em>Journal of Experimental Psychology: Human Perception and Performance</em>.</li>
 <li>Leroy, S. (2009). Why is it so hard to do my work? The challenge of attention residue. <em>Organizational Behavior and Human Decision Processes</em>.</li>
-<li>Maguire, E.A. et al. (2000). Navigation-related structural change in the hippocampi of taxi drivers. <em>Proceedings of the National Academy of Sciences</em>.</li>
-<li>Malenka, R.C. and Bear, M.F. (2004). LTP and LTD: an embarrassment of riches. <em>Neuron</em>.</li>
-<li>Moreno-Jimenez, E.P. et al. (2019). Adult hippocampal neurogenesis is abundant in neurologically healthy subjects and drops in Alzheimers disease. <em>Nature Medicine</em>.</li>
-<li>Ngandu, T. et al. (2015). A 2 year multidomain intervention to prevent cognitive decline in at-risk elderly people (FINGER). <em>Lancet</em>.</li>
-<li>Northey, J.M. et al. (2018). Exercise interventions for cognition in older adults. <em>British Journal of Sports Medicine</em>.</li>
-<li>Parry, D.A. and le Roux, D.B. (2021). Cognitive control in media multitaskers ten years on: a meta-analysis. <em>Cyberpsychology: Journal of Psychosocial Research on Cyberspace</em>.</li>
-<li>Petanjek, Z. et al. (2011). Extraordinary neoteny of synaptic spines in the human prefrontal cortex. <em>Proceedings of the National Academy of Sciences</em>.</li>
-<li>Pizzorusso, T. et al. (2002). Reactivation of ocular dominance plasticity in the adult visual cortex. <em>Science</em>.</li>
-<li>Rowland, C.A. (2014). The effect of testing versus restudy on retention: a meta-analytic review of the testing effect. <em>Psychological Bulletin</em>.</li>
-<li>Sadato, N. et al. (1996). Activation of the primary visual cortex by Braille reading in blind subjects. <em>Nature</em>.</li>
-<li>Sana, H., Weston, T. and Cepeda, N.J. (2013). Laptop multitasking hinders classroom learning for both users and nearby peers. <em>Computers &amp; Education</em>.</li>
-<li>Schmaal, L. et al. (2016). Subcortical brain alterations in major depressive disorder: ENIGMA consortium findings. <em>Molecular Psychiatry</em>.</li>
-<li>Shields, G.S. et al. (2017). The effects of acute stress on episodic memory. <em>Psychological Bulletin</em>.</li>
-<li>Simons, D.J. et al. (2016). Do brain-training programs work? <em>Psychological Science in the Public Interest</em>.</li>
-<li>Sorrells, S.F. et al. (2018). Human hippocampal neurogenesis drops sharply in children to undetectable levels in adults. <em>Nature</em>.</li>
-<li>Spalding, K.L. et al. (2013). Dynamics of hippocampal neurogenesis in adult humans. <em>Cell</em>.</li>
-<li>Turrigiano, G.G. et al. (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. <em>Nature</em>.</li>
-<li>Wisniewski, B., Zierer, K. and Hattie, J. (2020). The power of feedback revisited. <em>Frontiers in Psychology</em>.</li>
-<li>Wolf, S.L. et al. (2006). Effect of constraint-induced movement therapy on upper extremity function (EXCITE). <em>JAMA</em>.</li>
-<li>Woollett, K. and Maguire, E.A. (2011). Acquiring the knowledge of a London taxi driver. <em>Current Biology</em>.</li>
+<li>Ophir, E., Nass, C. and Wagner, A.D. (2009). Cognitive control in media multitaskers. <em>PNAS</em>.</li>
+<li>Sana, F., Weston, T. and Cepeda, N.J. (2013). Laptop multitasking hinders classroom learning for both users and nearby peers. <em>Computers &amp; Education</em>.</li>
+<li>Rowland, C.A. (2014). The effect of testing versus restudy on retention. <em>Psychological Bulletin</em>.</li>
+<li>Cepeda, N.J. et al. (2006). Distributed practice in verbal recall tasks. <em>Review of General Psychology</em>.</li>
+<li>Dunlosky, J. et al. (2013). Improving students' learning with effective learning techniques. <em>Psychological Science in the Public Interest</em>.</li>
+<li>Ben Simon, E., Rossi, A., Harvey, A.G. and Walker, M.P. (2019). Overanxious and underslept. <em>Nature Human Behaviour</em>.</li>
+<li>Balban, M.Y. et al. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. <em>Cell Reports Medicine</em>.</li>
+<li>Jamieson, J.P. et al. (2010, 2016). Reappraising stress arousal and test performance. <em>Journal of Experimental Psychology: General</em>; <em>Emotion</em>.</li>
+<li>Póka, T., Fodor, L.A., Barta, A. and Mérő, L. (2024). Self-compassion interventions for university students' affect: a meta-analysis. <em>Current Psychology</em>.</li>
+<li>Compassion and self-compassion training programs for healthcare university students: a systematic review and meta-analysis (2026). <em>PMC</em>.</li>
+<li>Cregg, D.R. and Cheavens, J.S. (2021). Gratitude interventions: effective self-help? A meta-analysis. <em>Journal of Happiness Studies</em>.</li>
+<li>Davis, D.E. et al. (2016). Thankful for the little things: a meta-analysis of gratitude interventions. <em>Journal of Counseling Psychology</em>.</li>
+<li>Heekerens, J.B. and Eid, M. (2021). Inducing positive affect with the best possible self: a meta-analysis. <em>PLOS ONE</em>.</li>
+<li>Madigan, D.J. and Curran, T. (2021). Does burnout affect academic achievement? A meta-analysis. <em>Educational Research Review</em>.</li>
+<li>Northey, J.M. et al. (2018). Exercise interventions for cognitive function in adults older than 50. <em>British Journal of Sports Medicine</em>.</li>
+<li>Erickson, K.I. et al. (2011). Exercise training increases size of hippocampus and improves memory. <em>PNAS</em>.</li>
+<li>Gollwitzer, P.M. and Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis. <em>Advances in Experimental Social Psychology</em>.</li>
+<li>Killingsworth, M.A. and Gilbert, D.T. (2010). A wandering mind is an unhappy mind. <em>Science</em>.</li>
+<li>Mrazek, M.D. et al. (2013). Mindfulness training improves working memory capacity and GRE performance. <em>Psychological Science</em>.</li>
+<li>Unemployment anxiety among university students in Bangladesh: a study on students of Development Studies, Hajee Mohammad Danesh Science and Technology University. <em>International Journal of Engineering, Management and Humanities</em>.</li>
+<li>Kaan Pete Roi. Emotional support and suicide prevention helpline, Bangladesh. <a href="https://kaanpeteroi.org">kaanpeteroi.org</a>.</li>
+<li>National Mental Health Helpline, Bangladesh. 16789.</li>
 </ol>
+<p class="src">A note on the numbers: prevalence surveys use screening tools, not clinical interviews. They tell us how common symptoms are, not how many people have a diagnosed disorder. Effects from psychology studies are averages; your own response may differ.</p>
 </section>
-<script>
-new Chart(document.getElementById('chartRetention'),{type:'line',data:{labels:['Day 0','Day 1','Day 3','Day 7','Day 14','Day 30'],datasets:[
-{label:'Spaced retrieval with feedback',data:[100,88,76,66,58,50],borderColor:'#17655a',backgroundColor:'rgba(23,101,90,.10)',fill:true,tension:.3,borderWidth:2,pointRadius:3},
-{label:'Massed rereading',data:[100,72,52,38,29,21],borderColor:'#9c3d2e',backgroundColor:'rgba(156,61,46,.08)',fill:true,tension:.3,borderWidth:2,pointRadius:3}]},
-options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{usePointStyle:true,font:{family:'system-ui',size:12}}}},scales:{y:{min:0,max:100,title:{display:true,text:'Approximate recall (%)'}},x:{grid:{display:false}}}}});
-new Chart(document.getElementById('chartSwitch'),{type:'bar',data:{labels:['Multitasking student','Nearby peer'],datasets:[
-{label:'Single tasking',data:[66,73],backgroundColor:'#17655a',borderRadius:4},
-{label:'Multitasking visible',data:[55,56],backgroundColor:'#c08a2c',borderRadius:4}]},
-options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{usePointStyle:true,font:{family:'system-ui',size:12}}}},scales:{y:{min:0,max:100,title:{display:true,text:'Correct (%)'}},x:{grid:{display:false}}}}});
-</script>
 </main>
+
+<footer class="footer">
+<div class="footer-inner">
+<p><strong>Rewiring your focus</strong> — a plain-language guide for an applied statistics and data science student in Bangladesh. Built as a single HTML file. Charts load from a public CDN; everything else works offline.</p>
+<p>If you are in danger, call 999. For emotional support, call 16789 or Kaan Pete Roi. This page is education, not medical advice.</p>
 </div>
+</footer>
+
 <script>
-addEventListener('scroll',function(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.getElementById('progress').style.width=(p*100)+'%'},{passive:true});
+const chartFont = {family:'-apple-system, Segoe UI, Roboto, sans-serif', size:12};
+
+new Chart(document.getElementById('chartScreen'), {
+  type: 'bar',
+  data: {
+    labels: ['Early 2000s', 'Recent studies'],
+    datasets: [{
+      label: 'Seconds on one screen',
+      data: [150, 47],
+      backgroundColor: ['#1e3d33', '#d9a441'],
+      borderRadius: 4,
+      maxBarThickness: 54
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    animation: false,
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {display: false},
+      tooltip: {callbacks: {label: c => c.parsed.x + ' seconds'}}
+    },
+    scales: {
+      x: {beginAtZero: true, max: 180, ticks: {stepSize: 45}, title: {display: true, text: 'Seconds before switching'}, grid: {color: '#e9e1d0'}},
+      y: {grid: {display: false}, ticks: {font: chartFont}}
+    }
+  }
+});
+
+new Chart(document.getElementById('chartSleep'), {
+  type: 'bar',
+  data: {
+    labels: ['Normal night', 'One night without sleep'],
+    datasets: [{
+      label: 'Next-day anxiety (index)',
+      data: [100, 130],
+      backgroundColor: ['#1e3d33', '#a8472b'],
+      borderRadius: 4,
+      maxBarThickness: 54
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    animation: false,
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {display: false},
+      tooltip: {callbacks: {label: c => 'Index ' + c.parsed.x + ' (normal = 100)'}}
+    },
+    scales: {
+      x: {beginAtZero: true, max: 150, ticks: {stepSize: 30}, title: {display: true, text: 'Anxiety index'}, grid: {color: '#e9e1d0'}},
+      y: {grid: {display: false}, ticks: {font: chartFont}}
+    }
+  }
+});
+
+new Chart(document.getElementById('chartBD'), {
+  type: 'bar',
+  data: {
+    labels: ['Anxiety', 'Insomnia', 'Depression'],
+    datasets: [{
+      label: 'Students screening positive (%)',
+      data: [70.3, 61.7, 49.1],
+      backgroundColor: ['#a8472b', '#d9a441', '#1e3d33'],
+      borderRadius: 4,
+      maxBarThickness: 46
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    animation: false,
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {display: false},
+      tooltip: {callbacks: {label: c => c.parsed.x + '%'}}
+    },
+    scales: {
+      x: {beginAtZero: true, max: 100, ticks: {stepSize: 25}, title: {display: true, text: 'Percent of students'}, grid: {color: '#e9e1d0'}},
+      y: {grid: {display: false}, ticks: {font: chartFont}}
+    }
+  }
+});
+
+addEventListener('scroll', function () {
+  const h = document.documentElement;
+  const p = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+  document.getElementById('progress').style.width = (p * 100) + '%';
+}, {passive: true});
+
+const navLinks = [...document.querySelectorAll('.topnav a')];
+const navSections = navLinks
+  .map(a => document.querySelector(a.getAttribute('href')))
+  .filter(Boolean);
+
+let navTick = false;
+function updateActiveLink() {
+  navTick = false;
+  const mark = window.scrollY + 140;
+  let current = navSections[0];
+  for (const section of navSections) {
+    if (section.offsetTop <= mark) current = section;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+    current = navSections[navSections.length - 1];
+  }
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current.id));
+}
+
+addEventListener('scroll', () => {
+  if (navTick) return;
+  navTick = true;
+  requestAnimationFrame(updateActiveLink);
+}, {passive: true});
+
+updateActiveLink();
 </script>
 </body>
 </html>
