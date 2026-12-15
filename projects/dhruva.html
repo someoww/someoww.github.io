@@ -3,50 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dhruva: research initiative exploring an adaptive hybrid sampling engine pairing digital polls with verified doorstep checks.">
+  <meta name="description" content="Dhruva: mixed-mode survey statistics research in R for measuring fast-changing populations accurately at lower cost.">
   <title>Dhruva - Muktadir Somio</title>
-  <style>
-    body {
-      margin: 1rem;
-      line-height: 1.5;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-    }
-
-    .skip-link:focus {
-      position: static;
-    }
-
-    main li + li {
-      margin-top: 0.5rem;
-    }
-
-    main li > p {
-      margin: 0.2rem 0 0;
-    }
-
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    pre {
-      overflow-x: auto;
-    }
-
-    table {
-      border-collapse: collapse;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 0.2rem 1rem 0.2rem 0;
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
 </head>
 <body>
@@ -55,15 +14,32 @@
   <main id="main" tabindex="-1">
     <article>
       <h1>Dhruva</h1>
-      <p>Repository: <a href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">github.com/someoww/dhruva</a> (active research initiative).</p>
-      <p>Dhruva explores how to measure fast-changing populations accurately for far less money. Traditional doorstep surveys produce reliable numbers but are slow, costly, and dependent on household lists that quickly fall out of date, whereas low-cost online and phone polls gather large volume quickly but omit major groups and introduce bias. Dhruva aims to unite both in a single live system, using small, verified doorstep checks to correct the slant in cheap digital volume.</p>
+      <p>Repository: <a href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">github.com/someoww/dhruva</a></p>
 
+      <h2>The idea</h2>
+      <p>Dhruva is an applied survey-statistics project in R for measuring fast-changing populations accurately on tight budgets. It combines high-volume phone and web polls with small probability doorstep checks inside one adaptive collection loop.</p>
+
+      <h2>What it solves</h2>
       <ul>
-        <li><strong>Hybrid calibration:</strong> combines rapid, low-cost digital and phone polling with targeted, verified doorstep checks to correct coverage gaps and selection bias.</li>
-        <li><strong>Bangladesh field realities:</strong> shaped around real local conditions including dense high-rise city blocks, shifting river islands, shared family phones, and blocked doorways.</li>
-        <li><strong>Adaptive live loop:</strong> treats data collection as a continuous loop rather than a fixed plan, using incoming responses and refusal records to direct field budgets straight toward under-covered groups.</li>
-        <li><strong>Mode adjustment and stopping rule:</strong> accounts for differences between how respondents answer screens versus in-person interviewers, and stops spending once additional field budget no longer improves estimate accuracy.</li>
+        <li><strong>Cost and speed limits of doorstep surveys:</strong> face-to-face probability surveys yield reliable answers, but they are slow, costly, and depend on household lists that decay quickly.</li>
+        <li><strong>Coverage skew in digital polls:</strong> phone and web polls gather thousands of responses in hours, yet miss offline groups and produce slanted estimates.</li>
+        <li><strong>Bangladesh field realities:</strong> tall city blocks, shifting river islands, shared family phones, and blocked apartment doorways break static survey plans.</li>
       </ul>
+
+      <h2>Benefits</h2>
+      <ul>
+        <li><strong>Lower cost per accurate estimate:</strong> uses cheap digital volume for scale while reserving expensive doorstep interviews for correcting bias.</li>
+        <li><strong>Cleaner bias separation:</strong> distinguishes who was left out of digital reach from how people answer screens differently than interviewers in person.</li>
+        <li><strong>Transparent, auditable tooling:</strong> built in open-source R over tested survey packages so weights, error bounds, and stopping choices can be inspected in full.</li>
+      </ul>
+
+      <h2>Steps</h2>
+      <ol>
+        <li>Collect fast, low-cost digital responses across phone or web channels.</li>
+        <li>Run a small probability doorstep anchor, including a shared overlap sample across both modes.</li>
+        <li>Separate coverage skew from mode measurement shift and stabilize weights against small-anchor variance blow-up.</li>
+        <li>Steer field budget toward under-covered groups and stop adding interviews once extra samples no longer improve accuracy.</li>
+      </ol>
     </article>
 
     <hr>

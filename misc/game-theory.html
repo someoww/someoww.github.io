@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Theory: How to Think When Others Are Thinking Too</title>
+<meta name="description" content="A plain-language, mathematically grounded guide to game theory: cooperation, competition, bargaining, auctions, voting, fairness, bluffing, and the rules that shape what people do.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
+<style>
+:root{
+  --bg:#FAFBFC;
+  --surface:#FFFFFF;
+  --tint:#F2F5F8;
+  --ink:#141A21;
+  --muted:#596573;
+  --hairline:#DFE5EC;
+  --accent:#1D5FD6;
+  --accent-soft:#EDF3FD;
+  --accent-2:#C96A09;
+  --accent-2-soft:#FEF4E8;
+  --good-bg:#EAF6EF;
+  --good-ink:#145A36;
+  --bad-bg:#FDEEEC;
+  --bad-ink:#9B271F;
+  --mid-bg:#FEF5E7;
+  --mid-ink:#894805;
+  --shadow:0 1px 2px rgba(20,26,33,.04);
+  --radius:8px;
+  --fs:17.5px;
+  --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --font-sans:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+[data-theme="sepia"]{
+  --bg:#F7F3EA;
+  --surface:#FCF9F2;
+  --tint:#EFE9DC;
+  --ink:#241D16;
+  --muted:#605446;
+  --hairline:#DDD4C3;
+  --accent:#1952B5;
+  --accent-soft:#E7EFFB;
+  --accent-2:#AE5804;
+  --accent-2-soft:#F9ECD8;
+  --good-bg:#E7F2E8;
+  --good-ink:#1A5534;
+  --bad-bg:#F8E7E3;
+  --bad-ink:#8E261E;
+  --mid-bg:#F7EBD5;
+  --mid-ink:#7C4206;
+  --shadow:0 1px 2px rgba(36,29,22,.05);
+}
+[data-theme="dark"]{
+  --bg:#13171D;
+  --surface:#1A2029;
+  --tint:#212935;
+  --ink:#E8EEF5;
+  --muted:#9AA8B8;
+  --hairline:#2D3746;
+  --accent:#6EA2FF;
+  --accent-soft:#1B2B45;
+  --accent-2:#F2A34C;
+  --accent-2-soft:#352616;
+  --good-bg:#162D22;
+  --good-ink:#7AD7A3;
+  --bad-bg:#331D1C;
+  --bad-ink:#F59890;
+  --mid-bg:#332616;
+  --mid-ink:#F4B86E;
+  --shadow:0 1px 3px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-serif);
+  font-size:var(--fs);
+  line-height:1.76;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .18s ease,color .18s ease;
+}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2.5px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* Top reading progress bar */
+.progress{
+  position:fixed;left:0;top:0;height:2px;width:0;
+  background:var(--accent);z-index:100;
+  transition:width .06s linear;
+}
+
+/* Unobtrusive Reading Comfort Bar */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--bg);
+  border-bottom:1px solid var(--hairline);
+  font-family:var(--font-sans);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:8px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;align-items:center;gap:10px;
+  font-size:.86rem;font-weight:600;color:var(--ink);
+}
+.brand-mark{
+  display:inline-grid;place-items:center;
+  width:24px;height:24px;border-radius:6px;
+  background:var(--accent-soft);color:var(--accent);
+  font-family:var(--font-mono);font-size:.76rem;font-weight:600;
+  border:1px solid var(--hairline);
+}
+.comfort-controls{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.seg{
+  display:inline-flex;background:var(--tint);
+  border:1px solid var(--hairline);border-radius:6px;padding:2px;gap:2px;
+}
+.seg button,.icon-btn{
+  border:0;background:transparent;color:var(--muted);
+  font-family:var(--font-sans);font-size:.78rem;font-weight:600;
+  padding:4px 9px;border-radius:4px;cursor:pointer;line-height:1.2;
+}
+.seg button:hover,.icon-btn:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{
+  background:var(--surface);color:var(--ink);
+  box-shadow:var(--shadow);
+}
+.icon-btn{
+  background:var(--tint);border:1px solid var(--hairline);border-radius:6px;
+  padding:5px 9px;color:var(--ink);
+}
+.toc-toggle{display:none}
+
+/* Layout */
+.wrap{
+  max-width:1180px;margin:0 auto;padding:0 22px;
+  display:grid;grid-template-columns:228px minmax(0,66ch);
+  gap:56px;justify-content:center;
+}
+nav.toc{
+  position:sticky;top:58px;align-self:start;
+  max-height:calc(100vh - 76px);overflow-y:auto;
+  padding:32px 0 28px;
+  font-family:var(--font-sans);font-size:.83rem;line-height:1.42;
+}
+nav.toc .toc-head{
+  font-size:.78rem;font-weight:700;color:var(--muted);
+  margin:0 0 10px;padding-left:12px;
+}
+nav.toc a{
+  display:block;color:var(--muted);text-decoration:none;
+  padding:5px 8px 5px 12px;
+  border-left:2px solid var(--hairline);
+  transition:color .12s ease,border-color .12s ease,background-color .12s ease;
+}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--muted)}
+nav.toc a.active{
+  color:var(--accent);font-weight:600;
+  border-left-color:var(--accent);
+  background:var(--accent-soft);
+  border-radius:0 6px 6px 0;
+}
+
+main{min-width:0;padding:42px 0 88px}
+
+/* Typography */
+.titleblock{margin-bottom:28px}
+h1{
+  font-family:var(--font-sans);
+  font-size:clamp(2rem,4.4vw,2.95rem);
+  line-height:1.12;font-weight:700;letter-spacing:-.025em;
+  margin:0 0 16px;color:var(--ink);
+}
+.dek{
+  font-size:1.15rem;line-height:1.62;color:var(--muted);
+  margin:0 0 18px;max-width:58ch;
+}
+.byline{
+  font-family:var(--font-sans);font-size:.84rem;color:var(--muted);
+  border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+  padding:11px 0;margin:0;
+}
+h2{
+  font-family:var(--font-sans);
+  font-size:1.58rem;line-height:1.25;font-weight:700;letter-spacing:-.018em;
+  margin:56px 0 14px;padding-top:14px;
+  border-top:1px solid var(--hairline);
+  color:var(--ink);
+  scroll-margin-top:68px;
+}
+section:first-of-type h2{border-top:0;margin-top:34px;padding-top:0}
+h3{
+  font-family:var(--font-sans);
+  font-size:1.05rem;line-height:1.35;font-weight:700;
+  margin:28px 0 8px;color:var(--ink);
+}
+p{margin:0 0 16px}
+ul,ol{margin:0 0 18px;padding-left:22px}
+li{margin-bottom:8px}
+small,.src{
+  font-family:var(--font-sans);font-size:.8rem;color:var(--muted);line-height:1.5;
+}
+.mono,.eq{
+  font-family:var(--font-mono);font-size:.88em;
+}
+.eq-block{
+  font-family:var(--font-mono);font-size:.86rem;line-height:1.6;
+  background:var(--tint);border:1px solid var(--hairline);
+  border-radius:var(--radius);padding:12px 15px;margin:16px 0 20px;
+  overflow-x:auto;
+}
+
+/* KPI Strip */
+.kpis{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;margin:24px 0 10px;
+  font-family:var(--font-sans);
+}
+.kpi{
+  background:var(--surface);border:1px solid var(--hairline);
+  border-radius:var(--radius);padding:14px 15px;
+  box-shadow:var(--shadow);
+}
+.kpi b{
+  display:block;font-size:1.48rem;line-height:1.12;font-weight:700;
+  font-variant-numeric:tabular-nums;color:var(--accent);
+}
+.kpi.amber b{color:var(--accent-2)}
+.kpi span{
+  display:block;font-size:.8rem;color:var(--muted);line-height:1.42;margin-top:6px;
+}
+
+/* Callouts & Student Notes */
+.callout{
+  background:var(--accent-soft);
+  border-left:3px solid var(--accent);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:15px 18px;margin:22px 0;
+}
+.callout strong{font-family:var(--font-sans);font-size:.94em}
+.callout p:last-child{margin-bottom:0}
+
+.student{
+  background:var(--accent-2-soft);
+  border:1px solid var(--hairline);
+  border-left:3px solid var(--accent-2);
+  border-radius:0 var(--radius) var(--radius) 0;
+  padding:15px 18px;margin:24px 0;font-size:.95rem;
+}
+.student h3{
+  margin:0 0 6px;font-size:.88rem;color:var(--accent-2);
+  display:flex;align-items:center;gap:6px;
+}
+.student p:last-child,.student ul:last-child{margin-bottom:0}
+
+/* Strategic Breakdown Triad (Setup / Equilibrium / Real-world lesson) */
+.breakdown{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin:18px 0 22px;
+  font-family:var(--font-sans);
+}
+.b-card{
+  background:var(--surface);border:1px solid var(--hairline);
+  border-radius:var(--radius);padding:13px 14px;
+}
+.b-card .b-label{
+  display:block;font-size:.75rem;font-weight:700;
+  color:var(--accent);margin-bottom:5px;
+}
+.b-card.lesson .b-label{color:var(--accent-2)}
+.b-card p{margin:0;font-size:.85rem;line-height:1.5;color:var(--ink)}
+
+/* Tables & Matrices */
+.table-wrap{
+  width:100%;overflow-x:auto;margin:20px 0 24px;
+  border:1px solid var(--hairline);border-radius:var(--radius);
+  background:var(--surface);
+}
+table{
+  width:100%;border-collapse:collapse;
+  font-family:var(--font-sans);font-size:.88rem;
+  font-variant-numeric:tabular-nums;
+}
+th{
+  text-align:left;font-size:.78rem;font-weight:700;color:var(--muted);
+  background:var(--tint);border-bottom:1px solid var(--hairline);
+  padding:10px 12px;white-space:nowrap;
+}
+td{
+  border-bottom:1px solid var(--hairline);padding:10px 12px;vertical-align:top;
+  line-height:1.48;
+}
+tbody tr:last-child td{border-bottom:0}
+th.sortable{cursor:pointer;user-select:none}
+th.sortable:hover{color:var(--ink)}
+th.sortable .sort-ind{
+  display:inline-block;margin-left:5px;font-size:.7rem;opacity:.5;
+}
+th.sortable[aria-sort="ascending"] .sort-ind,
+th.sortable[aria-sort="descending"] .sort-ind{opacity:1;color:var(--accent)}
+
+/* Payoff Matrices */
+.matrix-wrap{
+  margin:22px 0;background:var(--surface);
+  border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:16px 18px;overflow-x:auto;
+}
+.matrix-legend{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  font-family:var(--font-sans);font-size:.8rem;color:var(--muted);
+  margin-bottom:12px;
+}
+.dot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+  margin-right:5px;vertical-align:middle;
+}
+.dot-a{background:var(--accent)}
+.dot-b{background:var(--accent-2)}
+table.matrix{
+  max-width:520px;margin:0 auto;text-align:center;
+  border-collapse:separate;border-spacing:4px;
+}
+table.matrix th{
+  background:transparent;border:0;text-align:center;
+  font-size:.82rem;color:var(--ink);padding:6px 10px;
+}
+table.matrix th.pa{color:var(--accent)}
+table.matrix th.pb{color:var(--accent-2)}
+table.matrix td{
+  border:1px solid var(--hairline);border-radius:6px;
+  padding:12px 10px;background:var(--tint);
+  transition:border-color .12s ease,background-color .12s ease;
+}
+table.matrix td .pay{
+  display:block;font-family:var(--font-mono);font-size:1rem;font-weight:600;
+  margin-bottom:4px;
+}
+.pa-txt{color:var(--accent)}
+.pb-txt{color:var(--accent-2)}
+table.matrix td .note{
+  display:block;font-family:var(--font-sans);font-size:.76rem;color:var(--muted);
+}
+table.matrix td.good{background:var(--good-bg);border-color:transparent}
+table.matrix td.good .note{color:var(--good-ink)}
+table.matrix td.bad{background:var(--bad-bg);border-color:transparent}
+table.matrix td.bad .note{color:var(--bad-ink)}
+table.matrix td.mid{background:var(--mid-bg);border-color:transparent}
+table.matrix td.mid .note{color:var(--mid-ink)}
+table.matrix td.eq-cell{
+  border:2px solid var(--accent);
+  box-shadow:0 0 0 2px var(--accent-soft);
+}
+table.matrix td.interactive-cell{cursor:pointer}
+table.matrix td.interactive-cell:hover{border-color:var(--accent)}
+
+/* Figures & Interactive Widgets */
+.figure,.widget{
+  margin:26px 0;background:var(--surface);
+  border:1px solid var(--hairline);border-radius:var(--radius);
+  padding:18px 20px;box-shadow:var(--shadow);
+  font-family:var(--font-sans);
+}
+.figure h3,.widget h3{margin:0 0 4px;font-size:1.02rem}
+.figure .sub,.widget .sub{
+  font-size:.86rem;color:var(--muted);margin:0 0 14px;line-height:1.48;
+}
+.canvasbox{height:285px;position:relative}
+figcaption,.figcap{
+  font-size:.81rem;color:var(--muted);margin-top:12px;line-height:1.52;
+}
+
+.controls-row{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  margin:0 0 14px;padding:10px 12px;
+  background:var(--tint);border-radius:6px;border:1px solid var(--hairline);
+}
+.pill-btn{
+  border:1px solid var(--hairline);background:var(--surface);color:var(--ink);
+  font-family:var(--font-sans);font-size:.8rem;font-weight:600;
+  padding:6px 11px;border-radius:6px;cursor:pointer;
+}
+.pill-btn:hover{border-color:var(--accent)}
+.pill-btn.active{
+  background:var(--accent);color:#FFFFFF;border-color:var(--accent);
+}
+[data-theme="dark"] .pill-btn.active{color:#0E141D}
+
+.slider-group{
+  display:flex;flex-direction:column;gap:4px;min-width:155px;flex:1;
+}
+.slider-group label{
+  display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--ink);
+}
+.slider-group input[type="range"]{
+  width:100%;accent-color:var(--accent);cursor:pointer;
+}
+.slider-group.amber input[type="range"]{accent-color:var(--accent-2)}
+
+.readout{
+  margin-top:12px;padding:12px 14px;
+  background:var(--tint);border:1px solid var(--hairline);
+  border-radius:6px;font-size:.86rem;line-height:1.55;
+}
+.readout b{color:var(--ink)}
+.split-bar{
+  display:flex;height:28px;border-radius:6px;overflow:hidden;
+  margin:12px 0 8px;border:1px solid var(--hairline);
+  font-family:var(--font-mono);font-size:.8rem;font-weight:600;
+}
+.split-a{
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:width .18s ease;white-space:nowrap;overflow:hidden;
+}
+.split-b{
+  background:var(--accent-2);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  transition:width .18s ease;white-space:nowrap;overflow:hidden;
+}
+[data-theme="dark"] .split-a,[data-theme="dark"] .split-b{color:#11161D}
+
+/* Filter bar for reference table */
+.filter-row{
+  display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;
+  font-family:var(--font-sans);
+}
+
+/* References */
+.refs{font-size:.89rem;color:var(--muted);line-height:1.6}
+.refs li{margin-bottom:9px}
+.refs em{color:var(--ink)}
+.rule{border:0;border-top:1px solid var(--hairline);margin:44px 0}
+
+@media(max-width:960px){
+  .wrap{grid-template-columns:minmax(0,66ch);gap:0}
+  .toc-toggle{display:inline-flex;align-items:center;gap:5px}
+  nav.toc{
+    position:static;max-height:none;padding:14px 0 8px;
+    border-bottom:1px solid var(--hairline);
+    display:none;
+  }
+  nav.toc.open{display:block}
+  main{padding-top:26px}
+}
+@media(max-width:680px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .breakdown{grid-template-columns:1fr}
+  .topbar-inner{padding:8px 14px}
+  .wrap{padding:0 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+@media print{
+  .topbar,nav.toc,.progress,.controls-row,.filter-row{display:none!important}
+  .wrap{grid-template-columns:1fr;max-width:100%}
+  body{background:#fff;color:#000;font-size:11pt}
+  .figure,.widget,.kpi,.b-card,.table-wrap{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a href="../index.html" class="home-back-link" style="font:inherit;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;opacity:0.78;margin-right:0.75rem;white-space:nowrap;">&larr; Home</a><span class="brand-mark" aria-hidden="true">G*</span>
+      <span>Game Theory Notebook</span>
+      <button type="button" class="icon-btn toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav">Contents</button>
+    </div>
+    <div class="comfort-controls" aria-label="Reading comfort settings">
+      <div class="seg" role="group" aria-label="Color theme">
+        <button type="button" data-set-theme="light" aria-pressed="true">Light</button>
+        <button type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+        <button type="button" data-set-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="seg" role="group" aria-label="Text size">
+        <button type="button" id="fontDown" aria-label="Decrease text size">A-</button>
+        <button type="button" id="fontUp" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc" id="tocNav" aria-label="Table of contents">
+  <p class="toc-head">Contents</p>
+  <a href="#what">What it is</a>
+  <a href="#dilemma">The dilemma</a>
+  <a href="#stable">Stable points</a>
+  <a href="#coordination">Working together</a>
+  <a href="#escalation">Standing firm</a>
+  <a href="#random">Being unpredictable</a>
+  <a href="#repeated">Playing again</a>
+  <a href="#bargaining">Splitting things</a>
+  <a href="#information">Bluffing and signals</a>
+  <a href="#auctions">Bidding</a>
+  <a href="#voting">Voting together</a>
+  <a href="#rules">Designing the rules</a>
+  <a href="#nature">Nature plays too</a>
+  <a href="#people">Real people</a>
+  <a href="#ai">Computers playing</a>
+  <a href="#pricing">Rival shops</a>
+  <a href="#lemons">Lemons and insurance</a>
+  <a href="#assurance">Trust and arms</a>
+  <a href="#limits">Limits and traps</a>
+  <a href="#playbook">A practical playbook</a>
+  <a href="#refs">Sources</a>
+</nav>
+
+<main>
+<header class="titleblock">
+  <h1>Game theory: how to think when others are thinking too</h1>
+  <p class="dek">Most hard choices are not hard because you do not know what you want. They are hard because what you get depends on what other people do next. This notebook explains how to reason clearly in those situations.</p>
+  <p class="byline">Written for general readers. Every technical concept is introduced in plain words before formal notation. Compact notes for university students appear throughout where group projects, shared grades, and deadlines apply.</p>
+</header>
+
+<div class="kpis" aria-label="Core empirical and historical benchmarks">
+  <div class="kpi"><b>1950</b><span>Nash proves equilibrium exists in finite games (1994 Nobel)</span></div>
+  <div class="kpi amber"><b>~40%</b><span>Mean Ultimatum offer; ~16% rejected (Oosterbeek et al., 2004)</span></div>
+  <div class="kpi"><b>~28%</b><span>Mean Dictator share given without veto power (Engel, 2011)</span></div>
+  <div class="kpi amber"><b>$617M</b><span>First FCC simultaneous spectrum auction, 47 rounds (July 1994)</span></div>
+</div>
+
+<section id="what">
+  <h2>What game theory is, in one idea</h2>
+  <p>In this field, a <strong>game</strong> is any situation where your outcome depends on other people's choices, and their outcomes depend on yours. It does not require cards, boards, or fun. Traffic, salary negotiations, group coursework, and climate treaties are all games.</p>
+  <p>Three questions organise almost everything that follows. Who is involved, and what options do they have? What does each person gain or lose under each combination of choices? And how do people's expectations of one another feed back into their own decisions?</p>
+  <p>Game theory is the disciplined habit of following those three questions to their logical conclusion—even when individually sensible moves lead everyone to a worse collective outcome.</p>
+  <p>The subject crystallised in the twentieth century. In 1928, John von Neumann proved his minimax theorem for two-player zero-sum contests, where one side's gain equals the other's loss. In 1944, von Neumann and Oskar Morgenstern published <em>Theory of Games and Economic Behavior</em>, laying the modern foundation. In 1950, graduate student John Nash proved that a stable equilibrium exists across a far broader class of games once players may randomise between choices—work recognised alongside Reinhard Selten and John Harsanyi with the 1994 Nobel Prize in Economics.</p>
+
+  <div class="kpis" aria-label="Foundational milestones">
+    <div class="kpi"><b>1928</b><span>Von Neumann proves the minimax theorem for zero-sum games</span></div>
+    <div class="kpi"><b>1944</b><span>Von Neumann &amp; Morgenstern publish their foundational book</span></div>
+    <div class="kpi"><b>1950</b><span>Nash proves universal equilibrium existence for finite games</span></div>
+    <div class="kpi"><b>1994</b><span>Nash, Selten &amp; Harsanyi share the Nobel Prize in Economics</span></div>
+  </div>
+  <p class="src">Dates are publication and prize years. Von Neumann's 1928 paper appeared in German (<em>Mathematische Annalen</em>); the 1944 book introduced the framework broadly in English.</p>
+
+  <div class="callout"><p><strong>The one sentence to keep.</strong> Do not only ask what is best for you in isolation. Ask what others will do, how your move changes theirs, and what happens when everyone reasons the same way.</p></div>
+  <div class="student"><h3>For university students</h3><p>Group projects are small games: your grade depends on everyone's effort. Most project breakdowns are not abstract laziness—they come from a poorly designed game with unclear ownership, invisible progress, and a single end-of-term deadline. Later sections show how to fix all three.</p></div>
+</section>
+
+<section id="dilemma">
+  <h2>The dilemma at the heart of many problems</h2>
+  <p>The most famous strategic trap is the <strong>prisoner's dilemma</strong>. Merrill Flood and Melvin Dresher devised the structure at the RAND Corporation around 1950, and Albert Tucker later gave it the memorable prison story.</p>
+  <p>Police arrest two suspects held in separate rooms and offer each the same deal. If you confess while your partner stays silent, you go free and your partner serves three years. If you both confess, you each serve two years. If you both stay silent, police can only prove a minor charge, so you each serve one year.</p>
+
+  <div class="matrix-wrap">
+    <div class="matrix-legend">
+      <span><i class="dot dot-a"></i>You (row player)</span>
+      <span><i class="dot dot-b"></i>Partner (column player)</span>
+    </div>
+    <table class="matrix" aria-label="Prisoner's dilemma payoff matrix in prison years">
+      <thead>
+        <tr>
+          <th></th>
+          <th class="pb">Partner stays silent</th>
+          <th class="pb">Partner confesses</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="pa">You stay silent</th>
+          <td class="good"><span class="pay"><span class="pa-txt">1 yr</span>, <span class="pb-txt">1 yr</span></span><span class="note">Best joint outcome</span></td>
+          <td class="bad"><span class="pay"><span class="pa-txt">3 yrs</span>, <span class="pb-txt">0 yrs</span></span><span class="note">You absorb the hit</span></td>
+        </tr>
+        <tr>
+          <th class="pa">You confess</th>
+          <td class="bad"><span class="pay"><span class="pa-txt">0 yrs</span>, <span class="pb-txt">3 yrs</span></span><span class="note">Partner absorbs the hit</span></td>
+          <td class="mid eq-cell"><span class="pay"><span class="pa-txt">2 yrs</span>, <span class="pb-txt">2 yrs</span></span><span class="note">Nash equilibrium (both worse off)</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Now reason from your cell alone. If your partner stays silent, confessing cuts your sentence from one year to zero. If your partner confesses, confessing cuts your sentence from three years to two. Either way, confessing beats silence.</p>
+  <p>Your partner runs the exact same logic. Both confess, landing at two years each even though one year each was available. Confessing is a <strong>dominant strategy</strong>: a choice that pays better no matter what the other person does. The dilemma is that dominant individual choices can produce a collectively bad result.</p>
+
+  <div class="breakdown">
+    <div class="b-card"><span class="b-label">Setup</span><p>Each player gains by defecting regardless of the other's move, yet mutual cooperation beats mutual defection.</p></div>
+    <div class="b-card"><span class="b-label">Equilibrium</span><p>Unique strict Nash equilibrium at <span class="mono">(Confess, Confess)</span>—both players earn worse outcomes than mutual silence.</p></div>
+    <div class="b-card lesson"><span class="b-label">Real-world lesson</span><p>Traffic shortcuts, price wars, carbon emissions, and free-riding arise from exposed incentives, not necessarily malice.</p></div>
+  </div>
+
+  <div class="callout"><p><strong>Plain version to remember.</strong> When trusting leaves you exposed and defending pays either way, expect defensive moves. Blaming character achieves less than redesigning the payoffs.</p></div>
+  <div class="student"><h3>For university students</h3><p>With one shared grade and invisible effort, doing your share risks the three-year cell: carrying the whole group. Doing the bare minimum is the defensive reply. Skip lectures on teamwork—make progress visible, split ownership, and add interim milestones so trust stops being exposed.</p></div>
+</section>
+
+<section id="stable">
+  <h2>Stable points: when nobody wants to move alone</h2>
+  <p>John Nash's 1950 theorem proved something both reassuring and sobering. Across finite games, there is always at least one combination of choices—allowing probabilistic mixes where needed—where every player's move is a best reply to what everyone else is doing. Nobody can improve their own outcome by switching alone. That self-reinforcing pattern is a <strong>Nash equilibrium</strong>.</p>
+  <p>In the prisoner's dilemma, mutual confession is stable because neither prisoner wants to switch to silence while the other confesses. Stability never guarantees desirability. Everyone waiting in a slow queue is stable; so is a seminar room where nobody speaks first.</p>
+  <p>This explains why bad habits persist even when everyone complains about them. Pep talks rarely shift a Nash equilibrium because each participant is reacting sensibly to everyone else. To move a stable point, you must alter expectations, payoffs, defaults, or available actions.</p>
+  <p>Games can also have multiple stable points. History, norms, and shared expectations pick which one sticks—a selection problem we revisit under limits. Explore how equilibrium shifts across classic 2&times;2 games below.</p>
+
+  <div class="widget" id="gameExplorer">
+    <h3>Interactive 2&times;2 Strategic Form &amp; Nash Equilibrium Explorer</h3>
+    <p class="sub">Pick a classic game, then click any cell to test whether Player A (<span class="pa-txt">Cobalt</span>) or Player B (<span class="pb-txt">Amber</span>) has a profitable unilateral switch. Highlighted borders mark pure Nash equilibria.</p>
+    <div class="controls-row" role="group" aria-label="Select classic 2x2 game">
+      <button type="button" class="pill-btn active" data-game="pd">Prisoner's Dilemma</button>
+      <button type="button" class="pill-btn" data-game="stag">Stag Hunt</button>
+      <button type="button" class="pill-btn" data-game="chicken">Chicken</button>
+      <button type="button" class="pill-btn" data-game="coord">Coordination</button>
+      <button type="button" class="pill-btn" data-game="pennies">Matching Pennies</button>
+    </div>
+    <div class="matrix-legend">
+      <span><i class="dot dot-a"></i>Player A payoff (first number)</span>
+      <span><i class="dot dot-b"></i>Player B payoff (second number)</span>
+    </div>
+    <table class="matrix" id="explorerTable" aria-label="Interactive 2x2 payoff matrix">
+      <thead>
+        <tr><th></th><th class="pb" id="col0Name"></th><th class="pb" id="col1Name"></th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th class="pa" id="row0Name"></th>
+          <td class="interactive-cell" data-r="0" data-c="0" tabindex="0"></td>
+          <td class="interactive-cell" data-r="0" data-c="1" tabindex="0"></td>
+        </tr>
+        <tr>
+          <th class="pa" id="row1Name"></th>
+          <td class="interactive-cell" data-r="1" data-c="0" tabindex="0"></td>
+          <td class="interactive-cell" data-r="1" data-c="1" tabindex="0"></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="readout" id="explorerReadout" aria-live="polite"></div>
+  </div>
+
+  <div class="filter-row" role="group" aria-label="Filter strategic shapes table">
+    <button type="button" class="pill-btn active" data-shape-filter="all">All shapes</button>
+    <button type="button" class="pill-btn" data-shape-filter="unique">Unique equilibrium</button>
+    <button type="button" class="pill-btn" data-shape-filter="multiple">Multiple equilibria</button>
+  </div>
+  <div class="table-wrap">
+    <table id="shapesTable" class="sortable-table" aria-label="Classic 2x2 game structures compared">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0">Game <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="1" data-type="num">Pure NEs <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="2">Mixed NE <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="3">Core Tension <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="4">Everyday Example <span class="sort-ind">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-cat="unique"><td><strong>Prisoner's Dilemma</strong></td><td>1</td><td class="mono">None (strictly dominated)</td><td>Temptation vs. mutual gain</td><td>Price cutting, carbon emissions</td></tr>
+        <tr data-cat="multiple"><td><strong>Stag Hunt</strong></td><td>2</td><td class="mono">p = 0.60, q = 0.60</td><td>Fear of unreciprocated trust</td><td>Arms control, starting a group draft</td></tr>
+        <tr data-cat="multiple"><td><strong>Chicken</strong></td><td>2</td><td class="mono">p = 0.82, q = 0.82 (Swerve)</td><td>Brinkmanship &amp; commitment</td><td>Standoffs, labour lockouts</td></tr>
+        <tr data-cat="multiple"><td><strong>Coordination</strong></td><td>2</td><td class="mono">p = 0.50, q = 0.50</td><td>Matching standards without friction</td><td>Driving side, shared file formats</td></tr>
+        <tr data-cat="unique"><td><strong>Matching Pennies</strong></td><td>0</td><td class="mono">p = 0.50, q = 0.50</td><td>Pure zero-sum outguessing</td><td>Penalty kicks, poker bluffing</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Mixed equilibrium probabilities shown match the payoff matrices in the interactive explorer above. Click any column header to sort.</p>
+
+  <div class="student"><h3>For university students</h3><p>Whenever a team gets stuck, ask whether the pattern is a stable point. If nobody improves their own outcome by acting alone, pushing individuals harder fails. Change the setup—named section owners, a live progress document, and a mid-point review—to move the equilibrium.</p></div>
+</section>
+
+<section id="coordination">
+  <h2>Working together: choosing the same thing</h2>
+  <p>Many games are not about defeating rivals; they are about matching partners. Driving on the left or the right works equally well once everyone agrees. Metric versus imperial units, or choosing a single shared document format, follow the same rule: convergence matters more than which option wins.</p>
+  <p>In <em>The Strategy of Conflict</em> (1960), Thomas Schelling—later awarded the 2005 Nobel Prize—showed how strangers coordinate without speaking. Ask two people to meet in New York City on a set date with no further instructions, and many independently pick noon under the clock at Grand Central Terminal. Schelling called these obvious choices <strong>focal points</strong>: options that stand out to everyone, and that everyone expects everyone else to notice.</p>
+  <p>Coordination games can also trap groups in an inferior standard. The QWERTY keyboard is the classic example, though economic historians debate how much of its survival reflects lock-in versus genuine usability. Regardless, the core mechanism is solid: once a group adopts a standard, the cost of switching alone keeps everyone there.</p>
+  <p>Creating a focal point is one of the cheapest forms of leadership. Name the meeting room, pick the template before drafting begins, and declare which file is canonical. You compel nobody; you simply make one choice obvious.</p>
+  <div class="student"><h3>For university students</h3><p>Spend ten minutes at kickoff setting focal points: one shared folder, one file-naming rule, one weekly meeting slot, and one agenda owner. Most group-project chaos is not personal conflict—it is five people building five incompatible files.</p></div>
+</section>
+
+<section id="escalation">
+  <h2>Standing firm: chicken, and refusing to back down</h2>
+  <p>In the game of <strong>chicken</strong>, two drivers race toward each other. Swerving costs face; holding firm while the other holds firm ends in catastrophe. Both swerving is awkward but safe. The same structure appears in price wars, brinkmanship between governments, and stubborn household standoffs.</p>
+  <p>Chicken has two opposite pure equilibria: if your rival swerves, hold firm; if your rival holds firm, swerve. The contest therefore turns on <strong>credible commitment</strong>—convincing the other side you cannot retreat. Schelling's striking metaphor was tossing your steering wheel out the window: deliberately removing your own options forces a rational opponent to yield. In real life, public pledges, hard deadlines, and political audience costs do the same job.</p>
+  <p>The catch is fatal: if both sides lock in their steering wheels, disaster follows. Skillful strategists ask whether a standoff is genuinely chicken or merely coordination wearing an aggressive mask. Often both sides gladly accept a face-saving focal point—a round number, split-the-difference, or a time-boxed trial—once someone puts it on the table.</p>
+
+  <div class="table-wrap">
+    <table class="sortable-table" aria-label="Distinguishing chicken standoffs from coordination problems">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0">Situation <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="1">Looks like chicken <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="2">Actually coordination <span class="sort-ind">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Two shops in a price war</td><td>Neither wants to raise prices first</td><td>Both may accept a visible sustainable margin</td></tr>
+        <tr><td>Argument in a flatshare</td><td>Nobody wants to apologise first</td><td>Either apology ends it; order barely matters</td></tr>
+        <tr><td>Timetable clash in a group</td><td>Everyone defends their preferred slot</td><td>Any single chosen slot lets work proceed</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="student"><h3>For university students</h3><p>Diagnose group deadlocks before debating. If the clash is over which idea is better, gather evidence. If it is over who yields first, propose a face-saving focal rule—alphabetical order, median preference, or a one-week trial run.</p></div>
+</section>
+
+<section id="random">
+  <h2>Being unpredictable on purpose</h2>
+  <p>Some contests have no stable point in fixed moves. In <strong>matching pennies</strong>, two players simultaneously reveal heads or tails: one wins on a match, the other on a mismatch. Any predictable habit hands victory to your opponent. The only equilibrium is a <strong>mixed strategy</strong>—playing heads and tails with probability <span class="mono">0.5</span> each, leaving your opponent nothing to exploit.</p>
+  <p>Rock, paper, scissors extends the same logic to three moves: play each with probability <span class="mono">1/3</span> so your opponent is indifferent among replies. In tournament rock-paper-scissors and poker, unpredictability is not quirkiness—it is mathematical defence.</p>
+  <p>Von Neumann's 1928 minimax theorem anchors this logic for two-player zero-sum games: an optimal (often randomised) strategy guarantees you the highest worst-case payoff possible. Poker bluffing is the textbook application. If you only bet strongly with premium hands, rivals fold everything weak and you win tiny pots. You must bluff just often enough that opponents cannot safely fold—bluffing is what makes strong hands profitable.</p>
+  <p>Professional sports confirm the math in field data. Studies of football (soccer) penalty kicks show kickers and goalkeepers mix left and right close to equilibrium frequencies, because scouts quickly punish any bias. When opponents adapt to you, habits are liabilities.</p>
+
+  <div class="callout"><p><strong>Two opposite lessons, both true.</strong> In coordination, be obvious so partners can match you. In head-to-head contest, be unpredictable so rivals cannot read you. Most strategic mistakes apply one rule in the other's room.</p></div>
+  <div class="student"><h3>For university students</h3><p>Standard written exams do not adapt against you, so clear templates help. Live debates, negotiation role-plays, and competitive pitches do adapt: predictable openings get countered. Vary structure and sequencing deliberately in contests while staying maximally predictable with teammates.</p></div>
+</section>
+
+<section id="repeated">
+  <h2>Playing again: why the future changes everything</h2>
+  <p>A one-shot prisoner's dilemma looks bleak. Play it repeatedly with the same partner and the incentives flip: betraying today destroys a cooperative partner tomorrow. Game theorists summarise this with the <strong>folk theorem</strong>: when players expect future interactions and care enough about tomorrow, mutual cooperation can be sustained as an equilibrium.</p>
+  <p>Around 1980, political scientist Robert Axelrod ran computer tournaments where submitted programs played repeated prisoner's dilemma matches against each other. Both tournaments were won by the simplest entry, submitted by Anatol Rapoport: <strong>tit-for-tat</strong>. Cooperate on round one, then copy whatever your partner did last round. It succeeded by combining four traits: <em>nice</em> (never first to betray), <em>retaliatory</em> (answers betrayal immediately), <em>forgiving</em> (returns to cooperation once the partner does), and <em>clear</em> (easy to read).</p>
+  <p>Later research added an important caveat. When actions can be misread—noisy environments where a cooperative move occasionally looks like defection—strict tit-for-tat can lock into alternating vendettas. <strong>Generous tit-for-tat</strong>, which occasionally forgives a defection (for example, forgiving roughly one third of the time), breaks those echo loops and outperforms strict mirroring.</p>
+
+  <figure class="figure">
+    <h3>Tit-for-tat wins round-robins by eliciting cooperation, not by beating rivals one-on-one</h3>
+    <p class="sub">Exact expected total points using Axelrod's payoffs (<span class="mono">R=3, P=1, T=5, S=0</span>). Adjust match length or add misread noise to see why generosity beats strict mirroring when mistakes happen.</p>
+    <div class="controls-row">
+      <div class="slider-group">
+        <label for="ipdRounds"><span>Meetings (rounds)</span><span class="mono" id="ipdRoundsVal">200</span></label>
+        <input type="range" id="ipdRounds" min="20" max="300" step="10" value="200">
+      </div>
+      <div class="slider-group amber">
+        <label for="ipdNoise"><span>Misread noise rate</span><span class="mono" id="ipdNoiseVal">0%</span></label>
+        <input type="range" id="ipdNoise" min="0" max="15" step="1" value="0">
+      </div>
+    </div>
+    <div class="canvasbox"><canvas id="chartRepeated" aria-label="Bar chart comparing total points across repeated prisoner's dilemma matchups"></canvas></div>
+    <figcaption id="ipdCap">At 0% noise over 200 rounds, Always Defect edges Tit-for-Tat 204 to 199 head-to-head because TFT cooperates on round 1. TFT wins tournaments by scoring 600 against cooperators while capping losses against exploiters (Axelrod, 1984).</figcaption>
+  </figure>
+
+  <p>Repetition also powers reputation. When third parties can see your history, cheating one partner costs deals with many future ones—which is how marketplace ratings turn one-shot strangers into repeat players.</p>
+  <p>Known endings push the opposite way. If both sides know the exact final round, betrayal becomes tempting at the end, which unravels trust backward into earlier rounds. Real relationships stabilise partly because their end date is uncertain. Watch out for fixed final weeks in coursework: defensive shirking spikes right when future accountability expires.</p>
+  <div class="student"><h3>For university students</h3><p>Turn a semester project into a repeated game with weekly checkpoints so reciprocity has room to work. Neutralise the final-round effect in week one by writing down who owns final assembly, editing, and submission while future accountability still binds everyone.</p></div>
+</section>
+
+<section id="bargaining">
+  <h2>Splitting things: bargaining, fairness, and alternatives</h2>
+  <p>Whenever two people divide value they can only create together—a household budget, startup equity, shared water rights, or chores—each can propose a split and each can walk away. Disagreement usually hurts both sides.</p>
+  <p>John Nash's 1950 bargaining theorem showed that under a short list of symmetry and efficiency axioms, the fair division pivots on each side's <strong>fallback</strong> (disagreement payoff)—what they get if talks collapse. The surplus above both fallbacks is split equally. Better walk-away options yield a larger share, often mattering far more than courtroom eloquence.</p>
+
+  <div class="widget" id="bargainWidget">
+    <h3>Interactive Nash Bargaining Calculator</h3>
+    <p class="sub">Adjust the total value to divide and each side's walk-away fallback (<span class="mono">d_A</span>, <span class="mono">d_B</span>). Watch how improving your fallback raises your equilibrium share dollar for half-dollar.</p>
+    <div class="controls-row">
+      <div class="slider-group">
+        <label for="bPie"><span>Total value (S)</span><span class="mono" id="bPieVal">100</span></label>
+        <input type="range" id="bPie" min="50" max="200" step="10" value="100">
+      </div>
+      <div class="slider-group">
+        <label for="bFallA"><span class="pa-txt">Your fallback (d_A)</span><span class="mono" id="bFallAVal">30</span></label>
+        <input type="range" id="bFallA" min="0" max="120" step="5" value="30">
+      </div>
+      <div class="slider-group amber">
+        <label for="bFallB"><span class="pb-txt">Partner fallback (d_B)</span><span class="mono" id="bFallBVal">0</span></label>
+        <input type="range" id="bFallB" min="0" max="120" step="5" value="0">
+      </div>
+    </div>
+    <div class="split-bar" id="bSplitBar" aria-label="Visual Nash bargaining split">
+      <div class="split-a" id="bBarA" style="width:65%">You: 65</div>
+      <div class="split-b" id="bBarB" style="width:35%">Partner: 35</div>
+    </div>
+    <div class="readout" id="bReadout" aria-live="polite"></div>
+  </div>
+
+  <p>Real humans also bring fairness into the room. In the <strong>ultimatum game</strong>, a proposer offers a split of a fixed sum; if the responder rejects, both get nothing. Pure monetary self-interest predicts tiny offers that responders grudgingly accept. Instead, proposers typically offer 40–50%, and responders frequently reject offers below roughly 20–30%, sacrificing cash to punish unfairness.</p>
+  <p>In the <strong>dictator game</strong>, the recipient has no veto. Average giving drops—to roughly 28% across studies—yet remains far above zero, with substantial variation across cultures, anonymity levels, and whether money was earned. Fairness is not noise around the model; it is part of what people value.</p>
+
+  <figure class="figure">
+    <h3>Humans share far more than pure self-interest predicts—even without veto power</h3>
+    <p class="sub">Meta-analytic averages across laboratory experiments, contrasted with the pure money-maximising benchmark.</p>
+    <div class="canvasbox"><canvas id="chartUltimatum" aria-label="Bar chart comparing ultimatum game offers, rejection rates, dictator game giving, and pure self-interest prediction"></canvas></div>
+    <figcaption>Meta-analyses report mean ultimatum offers of ~40% and overall rejection rates of ~16% (Oosterbeek, Sloof &amp; van de Kuilen, 2004), compared with ~28% mean giving in dictator games (Engel, 2011). Cross-cultural field studies find wide dispersion across societies, from ~26% to over 50% mean offers depending on local sharing norms.</figcaption>
+  </figure>
+
+  <p>Clocks shape deals as strongly as fallbacks. Whichever side faces a visible hard deadline effectively negotiates against itself. Skilled negotiators guard their deadlines, pace reciprocal concessions, and treat small mutual give-and-take as proof of good faith.</p>
+  <div class="callout"><p><strong>Plain version.</strong> Improve your fallback before sharpening your rhetoric. In most real negotiations, your walk-away alternative sets your share.</p></div>
+  <div class="student"><h3>For university students</h3><p>Negotiating roles or authorship order? Your fallback is a documented contribution log, an alternative topic, or clear rubric criteria. Propose fair, visible splits early—when they look like good planning rather than ultimatums.</p></div>
+</section>
+
+<section id="information">
+  <h2>Bluffing and signals: what others can learn from you</h2>
+  <p>In many real games, players hold private information—your true budget, a car's hidden faults, or how badly you want the job. John Harsanyi formalised reasoning under incomplete information, earning a share of the 1994 Nobel Prize alongside Nash and Selten.</p>
+  <p>A <strong>signal</strong> is any action that reveals private information. <strong>Cheap talk</strong> costs nothing to fake ("trust me," "this car is pristine"), so rational listeners discount it because dishonest sellers say the exact same words. <strong>Costly signals</strong> persuade precisely because faking them is expensive.</p>
+  <p>In Michael Spence's 1973 signalling model (recognised by the 2001 Nobel Prize with George Akerlof and Joseph Stiglitz), a university degree informs employers not only by teaching skills, but because finishing it is less costly for high-ability candidates than for others. Long product warranties work the same way: sellers of unreliable goods cannot afford the repair bills. Even peacock tails follow the logic—expensive to grow, therefore credible proof of fitness.</p>
+  <p>Bluffing runs signalling in reverse. A large poker bet claims strength, which works only if you hold genuine strength most of the time and bluff at an equilibrium frequency that leaves opponents indifferent between calling and folding.</p>
+  <p>Sometimes the smartest move is deliberate transparency: open inspections, audited books, or shared drafts. Transparency gives up your bluffing option in exchange for trust—a trade that usually pays off in repeated relationships.</p>
+  <div class="student"><h3>For university students</h3><p>Cover letters are cheap talk; a public portfolio, working code, and references who cite specific contributions are costly signals. Inside a team, sharing a rough draft two days early signals reliability far better than promising you are on track.</p></div>
+</section>
+
+<section id="auctions">
+  <h2>Bidding: paying the right amount without overpaying</h2>
+  <p>Well-designed auctions put assets into the hands of whoever values them most. They also hide a sharp trap: the <strong>winner's curse</strong>. When an item has roughly the same uncertain value to everyone—like an offshore oil lease or a company acquisition—the winning bid typically comes from whoever overestimated its worth most optimistically.</p>
+  <p>Auction rules transform bidding strategy. In a <strong>second-price sealed-bid auction</strong> (described by William Vickrey in 1961; 1996 Nobel Prize), the highest bidder wins but pays the second-highest bid. When your value is private, bidding your exact true value is a dominant strategy: overbidding risks overpaying if a rival bids above your worth, while underbidding risks losing a profitable win.</p>
+  <p>Other formats behave very differently. Open ascending auctions reveal when rivals drop out, softening the winner's curse. First-price sealed auctions punish honesty, forcing bidders to shade bids below true value. <strong>All-pay auctions</strong>—where every bidder pays their bid win or lose—mirror lobbying battles and patent races, often burning huge resources.</p>
+
+  <div class="table-wrap">
+    <table class="sortable-table" aria-label="Comparison of major auction formats">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0">Format <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="1">Who Pays What <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="2">Best Private-Value Move <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="3">Winner's Curse Risk <span class="sort-ind">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Second-price sealed (Vickrey)</strong></td><td>Winner pays 2nd-highest bid</td><td>Bid true valuation truthfully</td><td>Moderate (no live rival info)</td></tr>
+        <tr><td><strong>Open ascending (English)</strong></td><td>Winner pays final standing bid</td><td>Stay in up to your valuation</td><td>Lower (dropouts reveal info)</td></tr>
+        <tr><td><strong>First-price sealed</strong></td><td>Winner pays own bid</td><td>Shade bid below true valuation</td><td>High if common value uncertain</td></tr>
+        <tr><td><strong>All-pay contest</strong></td><td>Everyone pays own bid</td><td>Bid conservatively or randomise</td><td>Severe (sunk-cost arms race)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Governments learned the value of auction design at billion-dollar scale. In July 1994, the U.S. Federal Communications Commission launched its first simultaneous multiple-round ascending spectrum auction—designed by Paul Milgrom, Robert Wilson (2020 Nobel laureates), and R. Preston McAfee. Bidding on all 10 nationwide narrowband PCS licences simultaneously across 47 rounds let companies read price signals and assemble complementary licences, raising <strong>$617 million</strong> where earlier licences had been handed out via slow lobbying hearings or lotteries. The format itself creates value.</p>
+  <div class="callout"><p><strong>Plain version.</strong> When everyone is guessing the same unknown value, winning the bid should make you cautious, not celebratory. Shade your bid to account for the winner's curse.</p></div>
+  <div class="student"><h3>For university students</h3><p>Volunteering eagerly for an under-scoped task carries a mini winner's curse: whoever underestimates the hidden hours wins the job. Price coordination time and edge cases before raising your hand.</p></div>
+</section>
+
+<section id="voting">
+  <h2>Voting together: when groups cannot agree with themselves</h2>
+  <p>Even when every individual holds crisp, logical preferences, group voting can loop in circles. Consider three voters ranking options A, B, and C: Voter 1 ranks <span class="mono">A &gt; B &gt; C</span>; Voter 2 ranks <span class="mono">B &gt; C &gt; A</span>; Voter 3 ranks <span class="mono">C &gt; A &gt; B</span>.</p>
+  <p>Pairwise majorities produce a loop: A beats B (2–1), B beats C (2–1), yet C beats A (2–1). There is no overall majority winner—a <strong>Condorcet cycle</strong>, identified by the Marquis de Condorcet in 1785. Worse, whoever controls the voting order picks the winner simply by choosing which pair goes first.</p>
+
+  <div class="widget" id="condorcetWidget">
+    <h3>Interactive Condorcet Cycle &amp; Agenda-Setter Demo</h3>
+    <p class="sub">Voter preferences are fixed (<span class="mono">V1: A&gt;B&gt;C</span>, <span class="mono">V2: B&gt;C&gt;A</span>, <span class="mono">V3: C&gt;A&gt;B</span>). Pick which pair votes in Round 1; the winner faces the remaining option in the Final.</p>
+    <div class="controls-row" role="group" aria-label="Choose agenda voting order">
+      <button type="button" class="pill-btn active" data-agenda="AB">Round 1: A vs B (then vs C)</button>
+      <button type="button" class="pill-btn" data-agenda="BC">Round 1: B vs C (then vs A)</button>
+      <button type="button" class="pill-btn" data-agenda="CA">Round 1: C vs A (then vs B)</button>
+    </div>
+    <div class="readout" id="condorcetOut" aria-live="polite"></div>
+  </div>
+
+  <p>In 1951, Kenneth Arrow proved this is no quirky edge case. With three or more choices, no ranking rule that accepts all possible individual preference orders can simultaneously satisfy a short list of basic fairness properties: respecting unanimity, avoiding a dictator, and ensuring the group's ranking of two options never flips when an irrelevant third option changes (independence of irrelevant alternatives).</p>
+  <p>Something must always give. Plurality voting, ranked-choice runoffs, Borda counts, and approval voting each relax a different principle. Strategic voting—backing a compromise candidate to block your worst outcome—is not a moral defect; it is a predictable best reply to the voting rule.</p>
+  <div class="student"><h3>For university students</h3><p>If team discussion loops endlessly among the same three ideas, suspect a Condorcet cycle rather than stubbornness. Lock in the voting procedure—approval voting, ranked choice, or a fixed runoff order—<em>before</em> seeing everyone's preferences so nobody suspects agenda rigging.</p></div>
+</section>
+
+<section id="rules">
+  <h2>Designing the rules so good outcomes happen on their own</h2>
+  <p>Everything above took the rules as fixed and predicted behaviour. <strong>Mechanism design</strong> flips the arrow: start with the outcome you want, then engineer rules whose equilibrium delivers it automatically. Economists call it reverse game theory.</p>
+  <p>Vickrey's second-price auction is the purest example: paying the runner-up price makes truth-telling optimal. Matching markets show its human impact. A kidney patient with a willing but medically incompatible donor cannot receive that kidney directly, yet two incompatible pairs can swap. Alvin Roth and colleagues built clearinghouses for kidney exchange and redesigned medical residency and public school matches—work building on David Gale and Lloyd Shapley's 1962 deferred-acceptance algorithm, which won Shapley and Roth the 2012 Nobel Prize.</p>
+  <p>In Gale and Shapley's student-proposing matching algorithm, no student-school pair ends up mutually preferring each other over their assigned match, and ranking schools truthfully is a dominant strategy for students. Nobody is lectured into honesty; the rules make honesty pay.</p>
+  <p>Good mechanisms share four qualities: they make private information safe to reveal, make gaming costly, guarantee voluntary participation through acceptable fallbacks, and resist insider rigging. Bad mechanisms invite the opposite—lowest-bid procurement invites corner-cutting, and strict grading curves discourage peer help. Often what looks like greed is simply bad architecture.</p>
+  <div class="callout"><p><strong>Plain version.</strong> When different groups keep producing the same bad behaviour inside a system, inspect the rules before blaming the people. Redesign the game and behaviour shifts.</p></div>
+  <div class="student"><h3>For university students</h3><p>Every team lead is a mechanism designer. Apply a simple fairness test to your project rules (shared doc, named owners, mid-way review, proportional credit): would you gladly accept these rules if you drew the unluckiest role?</p></div>
+</section>
+
+<section id="nature">
+  <h2>Nature plays too: animals, commons, and restraint</h2>
+  <p>Game theory does not require conscious calculation. In 1973, biologists John Maynard Smith and George Price showed that natural selection plays games: strategies that reproduce better against prevailing habits spread. Once common, a habit that cannot be invaded by a rare mutant is an <strong>evolutionarily stable strategy (ESS)</strong>.</p>
+  <p>In the classic <strong>hawk-dove</strong> contest, animals compete for food worth <span class="mono">V</span>, risking injury cost <span class="mono">C</span>. Hawks fight until injured; doves display and retreat if attacked. In an all-hawk population, frequent injuries let doves invade. In an all-dove population, a lone hawk sweeps every prize unopposed. Whenever injury outweighs the prize (<span class="mono">C &gt; V</span>), selection settles at a stable mix with hawk share <span class="mono">p* = V / C</span>. Animal restraint is not charity—it is equilibrium arithmetic.</p>
+
+  <div class="widget" id="hawkWidget">
+    <h3>Interactive Hawk-Dove ESS Explorer</h3>
+    <p class="sub">Adjust prize value (<span class="mono">V</span>) and injury cost (<span class="mono">C</span>) to see the evolutionarily stable population mix <span class="mono">p* = min(1, V / C)</span>.</p>
+    <div class="controls-row">
+      <div class="slider-group">
+        <label for="hdV"><span class="pa-txt">Prize value (V)</span><span class="mono" id="hdVVal">40</span></label>
+        <input type="range" id="hdV" min="10" max="100" step="5" value="40">
+      </div>
+      <div class="slider-group amber">
+        <label for="hdC"><span class="pb-txt">Injury cost (C)</span><span class="mono" id="hdCVal">100</span></label>
+        <input type="range" id="hdC" min="10" max="100" step="5" value="100">
+      </div>
+    </div>
+    <div class="split-bar" aria-label="Evolutionarily stable hawk versus dove population share">
+      <div class="split-a" id="hdBarHawk" style="width:40%">Hawks: 40%</div>
+      <div class="split-b" id="hdBarDove" style="width:60%">Doves: 60%</div>
+    </div>
+    <div class="readout" id="hdReadout" aria-live="polite"></div>
+  </div>
+
+  <p>Human shared resources echo the same tension. Garrett Hardin's famous 1968 essay warned of the "tragedy of the commons": on an open pasture, each herder captures the full gain of adding another cow while everyone shares the overgrazing damage, until the grass collapses.</p>
+  <p>Elinor Ostrom—awarded the 2009 Nobel Prize—proved Hardin had described unmanaged <em>open access</em>, not governed commons. Across centuries, communities have sustained shared fisheries, forests, and irrigation canals without privatisation or central states by following clear local governance rules.</p>
+
+  <div class="table-wrap">
+    <table class="sortable-table" aria-label="Elinor Ostrom's design principles for governed commons">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0">Ostrom's Principle <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="1">Plain Meaning <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="2">Student Group Equivalent <span class="sort-ind">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Clear boundaries</strong></td><td>Define who may use the resource and its limits</td><td>Explicit team roster and section ownership</td></tr>
+        <tr><td><strong>Proportional rules</strong></td><td>Costs and benefits match local contribution</td><td>Credit and workload track visible deliverables</td></tr>
+        <tr><td><strong>Participant monitoring</strong></td><td>Users observe each other's compliance directly</td><td>Shared repo, version history, weekly standups</td></tr>
+        <tr><td><strong>Graduated sanctions</strong></td><td>Start with small nudges, escalate only if repeated</td><td>Reminder &rarr; written check-in &rarr; tutor escalation</td></tr>
+        <tr><td><strong>Fast local dispute routes</strong></td><td>Settle disagreements cheaply before they harden</td><td>Short structured agenda meeting within 48 hours</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="student"><h3>For university students</h3><p>A shared grade, codebase, or flat kitchen is a commons. Graduated sanctions matter most: nuclear outbursts on a first minor slip destroy the very cooperation you are trying to protect.</p></div>
+</section>
+
+<section id="people">
+  <h2>Real people: fairness, punishment, and predictable surprises</h2>
+  <p>Textbook models often start by assuming people maximise only their own material payoff. Behavioural experiments show that fairness, reciprocity, and willingness to punish cheats are systematic enough to model—not random error.</p>
+  <p>In <strong>public goods games</strong>, players decide how much of an endowment to put into a shared pot that gets multiplied and divided equally. On round one, participants typically contribute 40–60%. Without punishment, contributions slide toward zero over roughly ten rounds as <em>conditional cooperators</em> ("I'll pitch in if you do") pull back in frustration.</p>
+  <p>Ernst Fehr and Simon Gächter (2000, 2002) showed what happens when players can pay a small personal fee to penalise free-riders: cooperation climbs and holds. Caveats still matter—punishment can sometimes be directed perversely at high contributors ("antisocial punishment"), motives blend fairness with reputation and spite, and levels vary markedly across cultures. The honest takeaway is not that humans are saints, but that conditional cooperation plus credible sanctions sustains outcomes pure self-interest cannot.</p>
+  <p>Dictator games reinforce the nuance. While mean giving averages ~28% and roughly two-thirds of participants give something (Engel, 2011), donations drop sharply under double-blind anonymity, when endowments are earned, or when taking is permitted. Visibility and social norms carry real weight.</p>
+  <p>Humans also reason stepwise rather than jumping straight to equilibrium. In unfamiliar games, most people think one or two steps ahead ("she'll expect me to do X, so I'll do Y"). Learning models often fit lab data better than instant equilibrium calculations. In practice, make the cooperative choice obvious, easy, and socially visible so stepwise reasoners find it effortlessly.</p>
+  <div class="student"><h3>For university students</h3><p>Assume conditional cooperation. Shared boards and brief weekly updates are not micromanagement—they give conditional cooperators the visible proof they need to keep contributing safely.</p></div>
+</section>
+
+<section id="ai">
+  <h2>Computers playing: search, self-play, and real equilibrium solvers</h2>
+  <p>Classic chess engines built directly on von Neumann's minimax idea: assume your opponent picks the reply worst for you, then maximise your worst case. Because chess's game tree is vastly too large to solve completely, engines prune irrelevant branches (alpha-beta search) and score unfinished positions heuristically. They approximate equilibrium rather than computing it.</p>
+  <p>Modern AI pushed past hand-crafted heuristics through self-play. <strong>AlphaZero</strong> (2018) trained purely against itself using neural-network-guided search to master chess, shogi, and Go. <strong>AlphaStar</strong> (2019) combined human replays with league self-play against specialised exploiter agents to surpass 99.8% of ranked StarCraft II players on Battle.net. <strong>OpenAI Five</strong> (April 2019) defeated the reigning Dota 2 world champions OG 2–0 in an exhibition under a restricted hero pool. None of these literally solved for the Nash equilibrium of full-scale real-time strategy—the game trees are astronomically too big.</p>
+  <p>Poker marks the boundary where equilibrium solvers shine. <strong>Libratus</strong> (2017) in heads-up no-limit Texas Hold'em and <strong>Pluribus</strong> (2019) in six-player Hold'em used variants of <em>counterfactual regret minimisation</em> (CFR) plus depth-limited search. In two-player zero-sum poker, CFR directly converges toward an approximate Nash equilibrium; in six-player poker, theoretical convergence guarantees fade, yet blueprint self-play still defeated elite human pros.</p>
+
+  <div class="table-wrap">
+    <table class="sortable-table" aria-label="Landmark AI game-playing milestones">
+      <thead>
+        <tr>
+          <th class="sortable" data-col="0">System <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="1" data-type="num">Year <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="2">Game <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="3">Core Method <span class="sort-ind">▲▼</span></th>
+          <th class="sortable" data-col="4">Equilibrium Guarantee <span class="sort-ind">▲▼</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Libratus</strong></td><td>2017</td><td>2-player No-Limit Hold'em</td><td>CFR + real-time subgame solving</td><td>Approximates 2-player Nash</td></tr>
+        <tr><td><strong>AlphaZero</strong></td><td>2018</td><td>Chess, Shogi, Go</td><td>Self-play + MCTS + neural net</td><td>Heuristic mastery (unsolved)</td></tr>
+        <tr><td><strong>OpenAI Five</strong></td><td>2019</td><td>Dota 2 (restricted pool)</td><td>Large-scale self-play RL</td><td>Empirical team play (unsolved)</td></tr>
+        <tr><td><strong>Pluribus</strong></td><td>2019</td><td>6-player No-Limit Hold'em</td><td>Monte Carlo CFR + depth search</td><td>No multi-player NE guarantee</td></tr>
+        <tr><td><strong>AlphaStar</strong></td><td>2019</td><td>StarCraft II</td><td>Human replays + league exploiters</td><td>Empirical Grandmaster (&gt;99.8%)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Multi-agent AI inherits human game theory's hardest puzzles: non-stationary opponents who adapt while you learn, team credit assignment, and fragile cooperation. Deploying automated bidding or negotiation agents always creates a mechanism for other agents—whether you designed it intentionally or not.</p>
+  <div class="student"><h3>For university students</h3><p>Bringing AI tools into a group project adds a new player whose output changes everyone's effort incentives. Agree upfront what tools may draft, verify, or decide—unspoken rules around AI use quickly trigger fairness disputes.</p></div>
+</section>
+
+<section id="pricing">
+  <h2>Rival shops: why prices fall toward cost</h2>
+  <p>Business competition is often a prisoner's dilemma with price tags. Two identical shops earn healthy margins when both charge high prices, yet either shop can undercut slightly and capture the whole market. The rival matches the cut, and prices slide toward marginal cost.</p>
+  <p>Two nineteenth-century models capture opposite flavours of this race. In 1838, Augustin Cournot analysed firms choosing <em>output quantities</em>: expanding production pushes market price down for everyone, landing between monopoly profits and competitive marginal cost. In 1883, Joseph Bertrand analysed firms setting <em>prices directly</em> for identical goods: undercutting by a penny steals every customer, driving prices straight to cost with just two competitors.</p>
+  <p>Real markets soften Bertrand's cliff through capacity limits, brand loyalty, product differentiation, and repeated interaction. Weekly contact lets rivals sustain higher prices via grim retaliation—cut price once and competitors punish you for months. Antitrust law targets explicit collusion for this exact reason, while game theory explains both why cartels form and why members secretly cheat on them.</p>
+  <div class="student"><h3>For university students</h3><p>Teams sometimes stumble into a Bertrand-style hours race: matching each other's visible late nights without improving actual quality. Prevent exhaustion by agreeing clear sufficiency bars ("what finished looks like") instead of competing on visible hours.</p></div>
+</section>
+
+<section id="lemons">
+  <h2>Lemons and insurance: when hidden quality breaks markets</h2>
+  <p>Asymmetric information can shut down trade entirely. In 1970, George Akerlof (2001 Nobel Prize) illustrated this with used cars. Sellers know whether a car is reliable or a "lemon," while buyers only know average quality. Buyers therefore offer an average price. Owners of reliable cars walk away rather than sell cheap, lowering the average quality of remaining cars, which pushes offers down again until only lemons trade.</p>
+  <p>Institutions fix lemons markets with costly signals: warranties, third-party inspections, return policies, and brand reputations. Sellers of lemons cannot afford generous warranties, letting honest sellers separate themselves credibly.</p>
+  <p>Insurance faces two mirror failures. <strong>Adverse selection</strong> occurs before signing: high-risk buyers purchase eagerly at average rates, forcing premiums up and driving low-risk customers out. <strong>Moral hazard</strong> occurs after signing: full protection dulls caution because someone else absorbs the loss. Deductibles, co-payments, and experience-rated premiums keep enough skin in the game to preserve caution while still pooling bad luck.</p>
+  <div class="callout"><p><strong>Plain version.</strong> Hidden quality before a deal drives good sellers out; hidden behaviour after a deal dulls caution. Good rules target the specific hidden gap rather than lecturing people to be trustworthy.</p></div>
+  <div class="student"><h3>For university students</h3><p>Peer review is a miniature lemons market: when review effort is invisible, strong reviewers disengage and only superficial comments survive. Named reviewers, clear rubrics, and spot checks restore quality.</p></div>
+</section>
+
+<section id="assurance">
+  <h2>Trust and arms: the game where fear does the damage</h2>
+  <p>Not every breakdown comes from greed; some come from fear. Jean-Jacques Rousseau's <strong>stag hunt</strong> imagines hunters who can cooperate to catch a large stag or split off individually to catch a small hare. Waiting for the stag pays best when everyone commits, but leaves you empty-handed if others chase hares. With typical payoffs—<span class="mono">(5,5)</span> for mutual stag, <span class="mono">(3,3)</span> for mutual hare, and <span class="mono">(0,3)</span> when one hunts stag alone—there is no temptation to betray a trusting partner.</p>
+
+  <div class="breakdown">
+    <div class="b-card"><span class="b-label">Setup</span><p>Mutual cooperation (<span class="mono">5,5</span>) beats everything, but solo cooperation (<span class="mono">0</span>) loses to safe solo play (<span class="mono">3</span>).</p></div>
+    <div class="b-card"><span class="b-label">Equilibrium</span><p>Two pure Nash equilibria: efficient <span class="mono">(Stag, Stag)</span> and safe <span class="mono">(Hare, Hare)</span>, plus mixed NE at <span class="mono">p = 0.60</span>.</p></div>
+    <div class="b-card lesson"><span class="b-label">Real-world lesson</span><p>Security dilemmas and arms races arise from mutual doubt. Fix beliefs via transparency and small reciprocal steps, not harsh threats.</p></div>
+  </div>
+
+  <p>Diagnosing temptation versus fear changes your remedy. Prisoner's dilemmas require changing payoffs; assurance games require changing <em>beliefs</em>. Verification treaties, open inspection, and small reciprocal confidence-building steps succeed because they make mutual stag-hunting feel safe. Punishing hesitation in an assurance game often locks everyone deeper into chasing hares.</p>
+  <div class="student"><h3>For university students</h3><p>Many stalled group projects are stag hunts: everyone hesitates to invest heavy effort until they see others invest too. Break the doubt loop with a tiny visible first step—each member posts a one-paragraph outline by Tuesday night.</p></div>
+</section>
+
+<section id="limits">
+  <h2>Limits and traps: what game theory cannot do for you</h2>
+  <ul>
+    <li><strong>It often predicts a set, not a single answer.</strong> Many games have multiple equilibria. History, culture, focal points, and leadership decide which one emerges. Anyone claiming a single inevitable prediction is overselling.</li>
+    <li><strong>Existence does not imply reachability.</strong> Knowing a Nash equilibrium exists never guarantees players find it; people may cycle, stop after two steps of reasoning, or follow habit.</li>
+    <li><strong>Payoff tables can miss real motives.</strong> Fairness, identity, spite, and reputation shape real choices. "Rational" means consistent with preferences—not selfish.</li>
+    <li><strong>Someone wrote the rules.</strong> Standard analysis treats players, options, and fallbacks as given. Real power often lies outside the matrix: setting the agenda, controlling exit options, or deciding who gets a seat.</li>
+    <li><strong>One-shot logic does not rule repeated life.</strong> Defection dominates an anonymous one-shot prisoner's dilemma; it does not describe ongoing reputational relationships.</li>
+    <li><strong>Tit-for-tat is not a universal hack.</strong> It excelled in specific noise-free round-robins and cannot outscore a direct opponent one-on-one. In noisy environments, generous variants beat strict mirroring.</li>
+    <li><strong>Commons do not inevitably collapse.</strong> Unmanaged open access collapses; governed commons with clear boundaries, monitoring, and graduated sanctions endure for centuries.</li>
+  </ul>
+  <p>At its best, game theory is a discipline of clarity: name the players, choices, payoffs, fallbacks, information, and horizon honestly, then follow incentives instead of wishful intentions. At its worst, it becomes after-the-fact storytelling. The real test of a model is predictive: before acting, does it tell you which rule change will move behaviour?</p>
+  <div class="student"><h3>For university students</h3><p>Avoid both extremes: "everyone is selfish, so trust nobody" and "goodwill fixes everything, so skip structure." Build clear visibility, fair fallbacks, and sensible rules so goodwill operates inside a game that rewards it.</p></div>
+</section>
+
+<section id="playbook">
+  <h2>A practical playbook for shared goals</h2>
+  <p>Juggling courses, group projects, and part-time work? Each step below modifies one concrete lever of the game:</p>
+  <ol>
+    <li><strong>Name the game.</strong> Write down the players, choices, and fallbacks if talks fail. Unclear games cannot be improved.</li>
+    <li><strong>Pick focal points early.</strong> One shared document, one meeting slot, one naming rule, one template. Obviousness coordinates for free.</li>
+    <li><strong>Make effort visible and proportional.</strong> Named owners, live progress logs, and credit tied to documented work reassure conditional cooperators.</li>
+    <li><strong>Turn one-shot deadlines into repeated games.</strong> Weekly micro-deliverables let future reciprocity discipline today's effort.</li>
+    <li><strong>Agree graduated sanctions upfront.</strong> Friendly nudge, then written check-in, then tutor escalation—proportionality preserves legitimacy.</li>
+    <li><strong>Keep a cheap dispute route.</strong> A fifteen-minute structured call beats a month of silent resentment.</li>
+    <li><strong>Strengthen your fallback before negotiating.</strong> Keep your own backups and document your sections so walk-away leverage is real.</li>
+    <li><strong>Lock in the final round during week one.</strong> Assign final-week editing and submission while future accountability still holds.</li>
+    <li><strong>Spot cycles and chicken early.</strong> If three options loop, switch voting procedure; if nobody yields first, propose a face-saving focal compromise.</li>
+    <li><strong>Be obvious to teammates, unpredictable to rivals.</strong> Coordinate loudly inside your group; vary openings where an opponent adapts to your habits.</li>
+  </ol>
+  <div class="callout"><p><strong>The one-sentence version.</strong> When outcomes disappoint, do not only ask people to try harder. Ask what game they are playing, and redesign it until good behaviour is the stable point.</p></div>
+</section>
+
+<hr class="rule">
+
+<section id="refs">
+  <h2>Sources</h2>
+  <p class="src">Selected primary and peer-reviewed sources behind the theorems and empirical findings above. Formal theorems are proved in stylised models; behavioural figures draw from laboratory experiments, meta-analyses, and field studies.</p>
+  <ol class="refs">
+    <li>Akerlof, G. A. (1970). The market for "lemons": quality uncertainty and the market mechanism. <em>Quarterly Journal of Economics</em>, 84(3), 488–500.</li>
+    <li>Arrow, K. J. (1951). <em>Social Choice and Individual Values</em>. Wiley.</li>
+    <li>Axelrod, R. (1984). <em>The Evolution of Cooperation</em>. Basic Books.</li>
+    <li>Axelrod, R. and Hamilton, W. D. (1981). The evolution of cooperation. <em>Science</em>, 211(4489), 1390–1396.</li>
+    <li>Berner, C. et al. (2019). Dota 2 with large scale deep reinforcement learning. <em>arXiv:1912.06680</em>.</li>
+    <li>Bertrand, J. (1883). Review of Walras's <em>Théorie mathématique de la richesse sociale</em> and Cournot's <em>Recherches</em>. <em>Journal des Savants</em>, 499–508.</li>
+    <li>Brown, N. and Sandholm, T. (2018). Superhuman AI for heads-up no-limit poker: Libratus beats top professionals. <em>Science</em>, 359(6374), 418–424.</li>
+    <li>Brown, N. and Sandholm, T. (2019). Superhuman AI for multiplayer poker. <em>Science</em>, 365(6456), 885–890.</li>
+    <li>Camerer, C. F. (2003). <em>Behavioral Game Theory: Experiments in Strategic Interaction</em>. Princeton University Press.</li>
+    <li>Cournot, A. (1838). <em>Recherches sur les principes mathématiques de la théorie des richesses</em>. Hachette.</li>
+    <li>Engel, C. (2011). Dictator games: a meta study. <em>Experimental Economics</em>, 14(4), 583–610.</li>
+    <li>Fehr, E. and Gächter, S. (2000). Cooperation and punishment in public goods experiments. <em>American Economic Review</em>, 90(4), 980–994.</li>
+    <li>Fehr, E. and Gächter, S. (2002). Altruistic punishment in humans. <em>Nature</em>, 415(6868), 137–140.</li>
+    <li>Gale, D. and Shapley, L. S. (1962). College admissions and the stability of marriage. <em>The American Mathematical Monthly</em>, 69(1), 9–15.</li>
+    <li>Hardin, G. (1968). The tragedy of the commons. <em>Science</em>, 162(3859), 1243–1248.</li>
+    <li>Henrich, J. et al. (2005). "Economic man" in cross-cultural perspective: behavioral experiments in 15 small-scale societies. <em>Behavioral and Brain Sciences</em>, 28(6), 795–815.</li>
+    <li>Maynard Smith, J. and Price, G. R. (1973). The logic of animal conflict. <em>Nature</em>, 246(5427), 15–18.</li>
+    <li>Milgrom, P. (2000). Putting auction theory to work: the simultaneous ascending auction. <em>Journal of Political Economy</em>, 108(2), 245–272.</li>
+    <li>Nash, J. (1950). Equilibrium points in <em>n</em>-person games. <em>Proceedings of the National Academy of Sciences</em>, 36(1), 48–49.</li>
+    <li>Nash, J. (1950). The bargaining problem. <em>Econometrica</em>, 18(2), 155–162.</li>
+    <li>Nowak, M. A. and Sigmund, K. (1992). Tit for tat in heterogeneous populations. <em>Nature</em>, 355(6357), 250–253.</li>
+    <li>Oosterbeek, H., Sloof, R. and van de Kuilen, G. (2004). Cultural differences in ultimatum game experiments: evidence from a meta-analysis. <em>Experimental Economics</em>, 7(2), 171–188.</li>
+    <li>Ostrom, E. (1990). <em>Governing the Commons: The Evolution of Institutions for Collective Action</em>. Cambridge University Press.</li>
+    <li>Roth, A. E., Sönmez, T. and Ünver, M. U. (2004). Kidney exchange. <em>Quarterly Journal of Economics</em>, 119(2), 457–488.</li>
+    <li>Schelling, T. C. (1960). <em>The Strategy of Conflict</em>. Harvard University Press.</li>
+    <li>Shapley, L. S. (1953). A value for <em>n</em>-person games. In <em>Contributions to the Theory of Games II</em>. Princeton University Press.</li>
+    <li>Silver, D. et al. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. <em>Science</em>, 362(6419), 1140–1144.</li>
+    <li>Spence, M. (1973). Job market signaling. <em>Quarterly Journal of Economics</em>, 87(3), 355–374.</li>
+    <li>Vickrey, W. (1961). Counterspeculation, auctions, and competitive sealed tenders. <em>Journal of Finance</em>, 16(1), 8–37.</li>
+    <li>Vinyals, O. et al. (2019). Grandmaster level in StarCraft II using multi-agent reinforcement learning. <em>Nature</em>, 575(7782), 350–354.</li>
+    <li>von Neumann, J. (1928). Zur Theorie der Gesellschaftsspiele. <em>Mathematische Annalen</em>, 100(1), 295–320.</li>
+    <li>von Neumann, J. and Morgenstern, O. (1944). <em>Theory of Games and Economic Behavior</em>. Princeton University Press.</li>
+  </ol>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Reading Comfort: Theme + Font Size ---------- */
+  const root = document.documentElement;
+  const themeBtns = document.querySelectorAll('[data-set-theme]');
+  let fontSize = 17.5;
+  const chartInstances = [];
+
+  function getCSS(varName){
+    return getComputedStyle(root).getPropertyValue(varName).trim();
+  }
+
+  function applyTheme(theme){
+    if(!['light','sepia','dark'].includes(theme)) theme = 'light';
+    root.setAttribute('data-theme', theme);
+    themeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme)));
+    try{ localStorage.setItem('gt_theme', theme); }catch(e){}
+    refreshChartsTheme();
+  }
+
+  function applyFontSize(px){
+    fontSize = Math.min(21.5, Math.max(15.5, px));
+    root.style.setProperty('--fs', fontSize + 'px');
+    try{ localStorage.setItem('gt_fs', String(fontSize)); }catch(e){}
+  }
+
+  try{
+    const savedTheme = localStorage.getItem('gt_theme');
+    if(savedTheme) applyTheme(savedTheme);
+    const savedFs = parseFloat(localStorage.getItem('gt_fs'));
+    if(!Number.isNaN(savedFs)) applyFontSize(savedFs);
+  }catch(e){}
+
+  themeBtns.forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme)));
+  document.getElementById('fontDown').addEventListener('click', () => applyFontSize(fontSize - 1));
+  document.getElementById('fontUp').addEventListener('click', () => applyFontSize(fontSize + 1));
+
+  /* ---------- Mobile TOC Drawer ---------- */
+  const tocToggle = document.getElementById('tocToggle');
+  const tocNav = document.getElementById('tocNav');
+  tocToggle.addEventListener('click', () => {
+    const open = tocNav.classList.toggle('open');
+    tocToggle.setAttribute('aria-expanded', String(open));
+  });
+  tocNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    tocNav.classList.remove('open');
+    tocToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---------- Reading Progress + Scroll-Spy ---------- */
+  const progressBar = document.getElementById('progress');
+  function updateProgress(){
+    const h = document.documentElement;
+    const pct = Math.min(100, Math.max(0, (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100));
+    progressBar.style.width = pct + '%';
+    progressBar.setAttribute('aria-valuenow', String(Math.round(pct)));
+  }
+  addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  const tocLinks = Array.from(tocNav.querySelectorAll('a'));
+  const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          tocLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-15% 0px -72% 0px', threshold: 0 });
+    sections.forEach(s => io.observe(s));
+  }
+
+  /* ---------- Sortable Tables + Filter ---------- */
+  document.querySelectorAll('table.sortable-table').forEach(table => {
+    const headers = table.querySelectorAll('th.sortable');
+    headers.forEach(th => {
+      th.addEventListener('click', () => {
+        const col = parseInt(th.dataset.col, 10);
+        const isNum = th.dataset.type === 'num';
+        const cur = th.getAttribute('aria-sort');
+        const next = cur === 'ascending' ? 'descending' : 'ascending';
+        headers.forEach(h => {
+          h.removeAttribute('aria-sort');
+          const ind = h.querySelector('.sort-ind');
+          if(ind) ind.textContent = '▲▼';
+        });
+        th.setAttribute('aria-sort', next);
+        const ind = th.querySelector('.sort-ind');
+        if(ind) ind.textContent = next === 'ascending' ? '▲' : '▼';
+
+        const tbody = table.tBodies[0];
+        const rows = Array.from(tbody.rows);
+        rows.sort((a, b) => {
+          const av = a.cells[col].textContent.trim();
+          const bv = b.cells[col].textContent.trim();
+          const cmp = isNum ? (parseFloat(av) - parseFloat(bv)) : av.localeCompare(bv);
+          return next === 'ascending' ? cmp : -cmp;
+        });
+        rows.forEach(r => tbody.appendChild(r));
+      });
+    });
+  });
+
+  const shapeFilterBtns = document.querySelectorAll('[data-shape-filter]');
+  const shapeRows = document.querySelectorAll('#shapesTable tbody tr');
+  shapeFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.shapeFilter;
+      shapeFilterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      shapeRows.forEach(row => {
+        row.style.display = (f === 'all' || row.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---------- Interactive 2x2 Game Explorer ---------- */
+  const GAMES = {
+    pd: {
+      name: "Prisoner's Dilemma",
+      rows: ['Stay silent', 'Confess'],
+      cols: ['Stay silent', 'Confess'],
+      // Payoffs as utility (negative years served)
+      pay: [[[-1,-1], [-3,0]], [[0,-3], [-2,-2]]],
+      summary: 'Confess strictly dominates Stay silent for both players, locking them into (-2, -2) despite (-1, -1) being mutually better.'
+    },
+    stag: {
+      name: 'Stag Hunt',
+      rows: ['Hunt stag', 'Hunt hare'],
+      cols: ['Hunt stag', 'Hunt hare'],
+      pay: [[[5,5], [0,3]], [[3,0], [3,3]]],
+      summary: 'Two pure Nash equilibria: high-payoff (Stag, Stag) and risk-safe (Hare, Hare). Mixed equilibrium: hunt stag 60% of the time.'
+    },
+    chicken: {
+      name: 'Chicken',
+      rows: ['Swerve', 'Hold firm'],
+      cols: ['Swerve', 'Hold firm'],
+      pay: [[[0,0], [-1,2]], [[2,-1], [-10,-10]]],
+      summary: 'Two asymmetric pure equilibria where one yields and one holds firm. Mixed equilibrium: swerve 9/11 (~81.8%) of the time.'
+    },
+    coord: {
+      name: 'Coordination (Drive Left / Right)',
+      rows: ['Drive left', 'Drive right'],
+      cols: ['Drive left', 'Drive right'],
+      pay: [[[2,2], [0,0]], [[0,0], [2,2]]],
+      summary: 'Two equally good pure equilibria. Focal points let players match without communication. Mixed equilibrium: 50/50.'
+    },
+    pennies: {
+      name: 'Matching Pennies',
+      rows: ['Heads', 'Tails'],
+      cols: ['Heads', 'Tails'],
+      pay: [[[1,-1], [-1,1]], [[-1,1], [1,-1]]],
+      summary: 'Zero-sum contest with zero pure equilibria. Unique equilibrium is mixing 50% Heads, 50% Tails.'
+    }
+  };
+
+  let activeGameKey = 'pd';
+  let selectedCell = [1, 1];
+
+  function analyze2x2(g){
+    const A = [[g.pay[0][0][0], g.pay[0][1][0]], [g.pay[1][0][0], g.pay[1][1][0]]];
+    const B = [[g.pay[0][0][1], g.pay[0][1][1]], [g.pay[1][0][1], g.pay[1][1][1]]];
+    const pureNE = [];
+    for(let r=0; r<2; r++){
+      for(let c=0; c<2; c++){
+        const aBest = A[r][c] >= A[1-r][c];
+        const bBest = B[r][c] >= B[r][1-c];
+        if(aBest && bBest) pureNE.push([r, c]);
+      }
+    }
+    const denomP = (B[0][0] - B[1][0] - B[0][1] + B[1][1]);
+    const denomQ = (A[0][0] - A[0][1] - A[1][0] + A[1][1]);
+    let mixed = null;
+    if(denomP !== 0 && denomQ !== 0){
+      const p = (B[1][1] - B[1][0]) / denomP;
+      const q = (A[1][1] - A[0][1]) / denomQ;
+      if(p > 0 && p < 1 && q > 0 && q < 1) mixed = { p, q };
+    }
+    return { A, B, pureNE, mixed };
+  }
+
+  function renderExplorer(){
+    const g = GAMES[activeGameKey];
+    const { A, B, pureNE, mixed } = analyze2x2(g);
+    document.getElementById('row0Name').textContent = g.rows[0];
+    document.getElementById('row1Name').textContent = g.rows[1];
+    document.getElementById('col0Name').textContent = g.cols[0];
+    document.getElementById('col1Name').textContent = g.cols[1];
+
+    const cells = document.querySelectorAll('#explorerTable td.interactive-cell');
+    cells.forEach(td => {
+      const r = parseInt(td.dataset.r, 10);
+      const c = parseInt(td.dataset.c, 10);
+      const isNE = pureNE.some(x => x[0] === r && x[1] === c);
+      td.classList.toggle('eq-cell', isNE);
+      td.innerHTML =
+        `<span class="pay"><span class="pa-txt">${A[r][c]}</span>, <span class="pb-txt">${B[r][c]}</span></span>` +
+        `<span class="note">${isNE ? 'Pure Nash equilibrium' : 'Click to inspect switches'}</span>`;
+    });
+
+    const [sr, sc] = selectedCell;
+    const aGain = A[1-sr][sc] - A[sr][sc];
+    const bGain = B[sr][1-sc] - B[sr][sc];
+    const isSelNE = aGain <= 0 && bGain <= 0;
+    const aMsg = aGain > 0
+      ? `Player A gains <span class="mono">+${aGain}</span> by switching to <b>${g.rows[1-sr]}</b>.`
+      : `Player A cannot improve by switching alone.`;
+    const bMsg = bGain > 0
+      ? `Player B gains <span class="mono">+${bGain}</span> by switching to <b>${g.cols[1-sc]}</b>.`
+      : `Player B cannot improve by switching alone.`;
+    const mixMsg = mixed
+      ? ` Mixed NE: A plays <b>${g.rows[0]}</b> <span class="mono">${(mixed.p*100).toFixed(1)}%</span>, B plays <b>${g.cols[0]}</b> <span class="mono">${(mixed.q*100).toFixed(1)}%</span>.`
+      : ' No interior mixed equilibrium exists.';
+
+    document.getElementById('explorerReadout').innerHTML =
+      `<b>Selected cell (${g.rows[sr]}, ${g.cols[sc]}):</b> ` +
+      (isSelNE ? '<b>Stable Nash equilibrium.</b> ' : '<b>Unstable.</b> ') +
+      `${aMsg} ${bMsg}<br><span style="color:var(--muted)">${g.summary}${mixMsg}</span>`;
+  }
+
+  document.querySelectorAll('[data-game]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeGameKey = btn.dataset.game;
+      document.querySelectorAll('[data-game]').forEach(b => b.classList.toggle('active', b === btn));
+      const { pureNE } = analyze2x2(GAMES[activeGameKey]);
+      selectedCell = pureNE.length ? pureNE[0] : [0, 0];
+      renderExplorer();
+    });
+  });
+
+  document.querySelectorAll('#explorerTable td.interactive-cell').forEach(td => {
+    const select = () => {
+      selectedCell = [parseInt(td.dataset.r, 10), parseInt(td.dataset.c, 10)];
+      renderExplorer();
+    };
+    td.addEventListener('click', select);
+    td.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); select(); } });
+  });
+  renderExplorer();
+
+  /* ---------- Exact Markov IPD Simulator + Chart 1 ---------- */
+  // Computes exact expected score for Player A over N rounds under misread noise eps (0..1)
+  // Strategies: 'ALLC', 'ALLD', 'TFT', 'GTFT' (forgives D with prob 1/3)
+  function ipdExpectedScore(stratA, stratB, rounds, eps){
+    const payA = [3, 0, 5, 1]; // states: 0=CC, 1=CD, 2=DC, 3=DD
+    function probCoopIntent(strat, oppLastCoop){
+      if(strat === 'ALLC') return 1;
+      if(strat === 'ALLD') return 0;
+      if(strat === 'TFT') return oppLastCoop ? 1 : 0;
+      if(strat === 'GTFT') return oppLastCoop ? 1 : (1 / 3);
+      return 0;
+    }
+    // Round 1 intended moves (nice strategies intend C, ALLD intends D)
+    const cA1 = (stratA === 'ALLD') ? 0 : 1;
+    const cB1 = (stratB === 'ALLD') ? 0 : 1;
+    const pA1 = cA1 * (1 - eps) + (1 - cA1) * eps;
+    const pB1 = cB1 * (1 - eps) + (1 - cB1) * eps;
+    let dist = [pA1 * pB1, pA1 * (1 - pB1), (1 - pA1) * pB1, (1 - pA1) * (1 - pB1)];
+    let total = 0;
+
+    for(let t = 0; t < rounds; t++){
+      total += dist[0]*payA[0] + dist[1]*payA[1] + dist[2]*payA[2] + dist[3]*payA[3];
+      if(t === rounds - 1) break;
+      const next = [0, 0, 0, 0];
+      for(let s = 0; s < 4; s++){
+        const aLast = (s === 0 || s === 1);
+        const bLast = (s === 0 || s === 2);
+        const iA = probCoopIntent(stratA, bLast);
+        const iB = probCoopIntent(stratB, aLast);
+        const pA = iA * (1 - eps) + (1 - iA) * eps;
+        const pB = iB * (1 - eps) + (1 - iB) * eps;
+        next[0] += dist[s] * pA * pB;
+        next[1] += dist[s] * pA * (1 - pB);
+        next[2] += dist[s] * (1 - pA) * pB;
+        next[3] += dist[s] * (1 - pA) * (1 - pB);
+      }
+      dist = next;
+    }
+    return Math.round(total);
+  }
+
+  let chartRepeated = null;
+  let chartUltimatum = null;
+
+  function chartPalette(){
+    const accent = getCSS('--accent');
+    const accent2 = getCSS('--accent-2');
+    const muted = getCSS('--muted');
+    const hairline = getCSS('--hairline');
+    const ink = getCSS('--ink');
+    const surface = getCSS('--surface');
+    return { accent, accent2, muted, hairline, ink, surface };
+  }
+
+  function updateIPD(){
+    const rounds = parseInt(document.getElementById('ipdRounds').value, 10);
+    const noisePct = parseInt(document.getElementById('ipdNoise').value, 10);
+    const eps = noisePct / 100;
+    document.getElementById('ipdRoundsVal').textContent = rounds;
+    document.getElementById('ipdNoiseVal').textContent = noisePct + '%';
+
+    const scores = [
+      ipdExpectedScore('GTFT', 'GTFT', rounds, eps),
+      ipdExpectedScore('TFT', 'TFT', rounds, eps),
+      ipdExpectedScore('ALLD', 'TFT', rounds, eps),
+      ipdExpectedScore('ALLD', 'ALLD', rounds, eps),
+      ipdExpectedScore('TFT', 'ALLD', rounds, eps)
+    ];
+
+    if(chartRepeated){
+      chartRepeated.data.datasets[0].data = scores;
+      chartRepeated.options.scales.y.title.text = `Expected points (${rounds} meetings)`;
+      chartRepeated.update();
+    }
+
+    const cap = document.getElementById('ipdCap');
+    if(noisePct === 0){
+      cap.textContent = `At 0% noise over ${rounds} meetings, Always Defect edges Tit-for-Tat ${scores[2]} to ${scores[4]} head-to-head because TFT cooperates on round 1. Both TFT and Generous TFT reach ${scores[1]} against cooperative partners (Axelrod, 1984).`;
+    } else {
+      cap.textContent = `With ${noisePct}% misread noise over ${rounds} meetings, strict TFT vs TFT drops to ${scores[1]} points from vendetta spirals, while Generous TFT (forgiving 1/3 of defections) recovers to ${scores[0]} points (Nowak & Sigmund, 1992).`;
+    }
+  }
+
+  function buildCharts(){
+    if(typeof Chart === 'undefined') return;
+    const pal = chartPalette();
+
+    const ctx1 = document.getElementById('chartRepeated');
+    chartRepeated = new Chart(ctx1, {
+      type: 'bar',
+      data: {
+        labels: [
+          'Generous TFT vs Generous TFT',
+          'Tit-for-tat vs Tit-for-tat',
+          'Always Defect vs Tit-for-tat',
+          'Always Defect vs Always Defect',
+          'Tit-for-tat vs Always Defect'
+        ],
+        datasets: [{
+          label: 'Expected points',
+          data: [600, 600, 204, 200, 199],
+          backgroundColor: [pal.accent, pal.accent, pal.accent2, pal.muted, pal.accent2],
+          borderRadius: 5,
+          maxBarThickness: 48
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: pal.ink,
+            titleColor: pal.surface,
+            bodyColor: pal.surface,
+            padding: 10
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: pal.hairline },
+            ticks: { color: pal.muted },
+            title: { display: true, text: 'Expected points (200 meetings)', color: pal.muted }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: pal.ink, font: { size: 11 } }
+          }
+        }
+      }
+    });
+    chartInstances.push(chartRepeated);
+    updateIPD();
+
+    const ctx2 = document.getElementById('chartUltimatum');
+    chartUltimatum = new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: [
+          'Ultimatum: mean offer',
+          'Dictator: mean share given',
+          'Ultimatum: rejection rate',
+          'Pure self-interest offer'
+        ],
+        datasets: [{
+          label: 'Share of sum / rate (%)',
+          data: [40, 28, 16, 1],
+          backgroundColor: [pal.accent, pal.accent2, pal.accent2, pal.muted],
+          borderRadius: 5,
+          maxBarThickness: 54
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: pal.ink,
+            titleColor: pal.surface,
+            bodyColor: pal.surface,
+            padding: 10,
+            callbacks: { label: ctx => ctx.parsed.y + '%' }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 60,
+            grid: { color: pal.hairline },
+            ticks: { color: pal.muted, callback: v => v + '%' },
+            title: { display: true, text: 'Percent (%)', color: pal.muted }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { color: pal.ink, font: { size: 11 } }
+          }
+        }
+      }
+    });
+    chartInstances.push(chartUltimatum);
+  }
+
+  function refreshChartsTheme(){
+    if(!chartInstances.length) return;
+    const pal = chartPalette();
+    if(chartRepeated){
+      chartRepeated.data.datasets[0].backgroundColor = [pal.accent, pal.accent, pal.accent2, pal.muted, pal.accent2];
+    }
+    if(chartUltimatum){
+      chartUltimatum.data.datasets[0].backgroundColor = [pal.accent, pal.accent2, pal.accent2, pal.muted];
+    }
+    chartInstances.forEach(ch => {
+      ch.options.scales.y.grid.color = pal.hairline;
+      ch.options.scales.y.ticks.color = pal.muted;
+      ch.options.scales.y.title.color = pal.muted;
+      ch.options.scales.x.ticks.color = pal.ink;
+      ch.options.plugins.tooltip.backgroundColor = pal.ink;
+      ch.options.plugins.tooltip.titleColor = pal.surface;
+      ch.options.plugins.tooltip.bodyColor = pal.surface;
+      ch.update();
+    });
+  }
+
+  document.getElementById('ipdRounds').addEventListener('input', updateIPD);
+  document.getElementById('ipdNoise').addEventListener('input', updateIPD);
+  buildCharts();
+
+  /* ---------- Interactive Nash Bargaining Calculator ---------- */
+  function updateBargain(){
+    const S = parseFloat(document.getElementById('bPie').value);
+    const dA = parseFloat(document.getElementById('bFallA').value);
+    const dB = parseFloat(document.getElementById('bFallB').value);
+    document.getElementById('bPieVal').textContent = S;
+    document.getElementById('bFallAVal').textContent = dA;
+    document.getElementById('bFallBVal').textContent = dB;
+
+    const surplus = S - dA - dB;
+    const barA = document.getElementById('bBarA');
+    const barB = document.getElementById('bBarB');
+    const out = document.getElementById('bReadout');
+
+    if(surplus < 0){
+      barA.style.width = '50%'; barA.textContent = 'No deal';
+      barB.style.width = '50%'; barB.textContent = 'Walk away';
+      out.innerHTML = `<b>No zone of possible agreement:</b> combined fallbacks (<span class="mono">${dA} + ${dB} = ${dA+dB}</span>) exceed the total pie (<span class="mono">${S}</span>). Both sides do better walking away.`;
+      return;
+    }
+    const xA = dA + surplus / 2;
+    const xB = dB + surplus / 2;
+    const pctA = (xA / S) * 100;
+    const pctB = 100 - pctA;
+    barA.style.width = pctA.toFixed(1) + '%';
+    barB.style.width = pctB.toFixed(1) + '%';
+    barA.textContent = pctA >= 16 ? `You: ${xA.toFixed(1)}` : '';
+    barB.textContent = pctB >= 16 ? `Partner: ${xB.toFixed(1)}` : '';
+    out.innerHTML =
+      `<b>Nash solution:</b> You get <span class="mono pa-txt">${xA.toFixed(1)}</span>, Partner gets <span class="mono pb-txt">${xB.toFixed(1)}</span>. ` +
+      `Joint surplus above fallbacks is <span class="mono">${S} - (${dA} + ${dB}) = ${surplus}</span>, split equally (<span class="mono">+${(surplus/2).toFixed(1)}</span> each).`;
+  }
+  ['bPie','bFallA','bFallB'].forEach(id => document.getElementById(id).addEventListener('input', updateBargain));
+  updateBargain();
+
+  /* ---------- Interactive Condorcet Agenda Demo ---------- */
+  const AGENDAS = {
+    AB: {
+      r1: 'Round 1 (A vs B): <b>A wins 2–1</b> (Voters 1 &amp; 3 prefer A to B).',
+      r2: 'Final (A vs C): <b>C wins 2–1</b> (Voters 2 &amp; 3 prefer C to A).',
+      winner: 'C'
+    },
+    BC: {
+      r1: 'Round 1 (B vs C): <b>B wins 2–1</b> (Voters 1 &amp; 2 prefer B to C).',
+      r2: 'Final (B vs A): <b>A wins 2–1</b> (Voters 1 &amp; 3 prefer A to B).',
+      winner: 'A'
+    },
+    CA: {
+      r1: 'Round 1 (C vs A): <b>C wins 2–1</b> (Voters 2 &amp; 3 prefer C to A).',
+      r2: 'Final (C vs B): <b>B wins 2–1</b> (Voters 1 &amp; 2 prefer B to C).',
+      winner: 'B'
+    }
+  };
+  function renderCondorcet(key){
+    const a = AGENDAS[key];
+    document.getElementById('condorcetOut').innerHTML =
+      `${a.r1}<br>${a.r2}<br><b>Overall winner: Option ${a.winner}</b> — purely because the agenda put the other two options against each other first.`;
+  }
+  document.querySelectorAll('[data-agenda]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-agenda]').forEach(b => b.classList.toggle('active', b === btn));
+      renderCondorcet(btn.dataset.agenda);
+    });
+  });
+  renderCondorcet('AB');
+
+  /* ---------- Interactive Hawk-Dove ESS Explorer ---------- */
+  function updateHawkDove(){
+    const V = parseFloat(document.getElementById('hdV').value);
+    const C = parseFloat(document.getElementById('hdC').value);
+    document.getElementById('hdVVal').textContent = V;
+    document.getElementById('hdCVal').textContent = C;
+
+    const pHawk = V >= C ? 1 : (V / C);
+    const pDove = 1 - pHawk;
+    const hPct = pHawk * 100;
+    const dPct = pDove * 100;
+    const barH = document.getElementById('hdBarHawk');
+    const barD = document.getElementById('hdBarDove');
+    barH.style.width = hPct.toFixed(1) + '%';
+    barD.style.width = dPct.toFixed(1) + '%';
+    barH.textContent = hPct >= 18 ? `Hawks: ${hPct.toFixed(0)}%` : '';
+    barD.textContent = dPct >= 18 ? `Doves: ${dPct.toFixed(0)}%` : '';
+
+    const out = document.getElementById('hdReadout');
+    if(V >= C){
+      const expPay = ((V - C) / 2).toFixed(1);
+      out.innerHTML = `<b>Pure All-Hawk ESS (100% Hawks):</b> Because prize <span class="mono">V=${V}</span> &ge; injury cost <span class="mono">C=${C}</span>, fighting always pays better than retreating. Expected payoff per contest: <span class="mono">${expPay}</span>.`;
+    } else {
+      const expPay = ((V * (C - V)) / (2 * C)).toFixed(1);
+      out.innerHTML = `<b>Mixed ESS:</b> <span class="mono pa-txt">${hPct.toFixed(1)}%</span> Hawks, <span class="mono pb-txt">${dPct.toFixed(1)}%</span> Doves (<span class="mono">p* = V/C = ${V}/${C}</span>). At equilibrium, both strategies earn the exact same expected payoff: <span class="mono">${expPay}</span>.`;
+    }
+  }
+  ['hdV','hdC'].forEach(id => document.getElementById(id).addEventListener('input', updateHawkDove));
+  updateHawkDove();
+})();
+</script>
+</body>
+</html>

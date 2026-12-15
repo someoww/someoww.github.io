@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power Compounds — Operating Laws of Startups, Wealth, and Strategy</title>
+<meta name="description" content="An executive research synthesis of Elon Musk, Peter Thiel, Sam Altman, and Alexandr Wang read against Sun Tzu, Kautilya, Machiavelli, and Robert Greene. Eleven operating laws, empirical return distributions, statistical caveats, and an interactive compounding simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
+<style>
+:root {
+  --bg: #FBFBFD;
+  --surface: #FFFFFF;
+  --tint: #F3F5F8;
+  --ink: #14181F;
+  --ink-secondary: #2F3744;
+  --muted: #5A6472;
+  --hairline: #E1E5EB;
+  --hairline-strong: #CBD2DC;
+  --accent: #1B5E4A;
+  --accent-soft: #EBF4F0;
+  --accent-hover: #14493A;
+  --accent-2: #355C8C;
+  --accent-2-soft: #EDF2F8;
+  --amber: #A66014;
+  --amber-soft: #FDF6EC;
+  --amber-border: #D9A05B;
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.04);
+  --radius: 8px;
+  --radius-sm: 5px;
+  --font-serif: "Newsreader", Georgia, "Iowan Old Style", Cambria, serif;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --body-size: 17.5px;
+  --chart-grid: rgba(20, 24, 31, 0.08);
+  --chart-tick: #5A6472;
+  --chart-tooltip-bg: #14181F;
+  --chart-tooltip-fg: #FFFFFF;
+}
+
+html[data-theme="sepia"] {
+  --bg: #F6F1E7;
+  --surface: #FBF8F1;
+  --tint: #ECE4D5;
+  --ink: #1E1B16;
+  --ink-secondary: #373128;
+  --muted: #5E564B;
+  --hairline: #DDD4C3;
+  --hairline-strong: #C8BCA6;
+  --accent: #195442;
+  --accent-soft: #E4EFE9;
+  --accent-hover: #123F31;
+  --accent-2: #2D517C;
+  --accent-2-soft: #E6EDF4;
+  --amber: #8E500E;
+  --amber-soft: #F7ECDA;
+  --amber-border: #C9914A;
+  --shadow-sm: 0 1px 2px rgba(30, 27, 22, 0.05);
+  --chart-grid: rgba(30, 27, 22, 0.09);
+  --chart-tick: #5E564B;
+  --chart-tooltip-bg: #1E1B16;
+  --chart-tooltip-fg: #FBF8F1;
+}
+
+html[data-theme="dark"] {
+  --bg: #12161C;
+  --surface: #1A2029;
+  --tint: #222935;
+  --ink: #E8ECF2;
+  --ink-secondary: #C5CEDB;
+  --muted: #9AA5B4;
+  --hairline: #2B3442;
+  --hairline-strong: #3D495C;
+  --accent: #4DC49C;
+  --accent-soft: #173028;
+  --accent-hover: #6ED5B2;
+  --accent-2: #73A9E6;
+  --accent-2-soft: #1B2B3F;
+  --amber: #E5A553;
+  --amber-soft: #2D2316;
+  --amber-border: #9E6E2C;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --chart-grid: rgba(232, 236, 242, 0.1);
+  --chart-tick: #9AA5B4;
+  --chart-tooltip-bg: #0B0E12;
+  --chart-tooltip-fg: #E8ECF2;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: var(--body-size);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* Top 2px reading progress bar */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Slim top comfort bar */
+.comfort-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.comfort-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.doc-label {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.doc-label strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.comfort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.seg-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--tint);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.seg-btn:hover {
+  color: var(--ink);
+}
+
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.font-indicator {
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 0 4px;
+  min-width: 34px;
+  text-align: center;
+}
+
+/* Main page shell */
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* Sticky slim left TOC */
+.toc-aside {
+  position: sticky;
+  top: 64px;
+  padding: 36px 0 40px;
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+  font-family: var(--font-sans);
+}
+
+.toc-mobile-toggle {
+  display: none;
+  width: 100%;
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px;
+  cursor: pointer;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.toc-heading {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 10px;
+  padding-left: 12px;
+}
+
+.toc-group {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 16px 0 4px;
+  padding-left: 12px;
+}
+
+.toc-nav a {
+  display: block;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 8px 4px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.toc-nav a:hover {
+  color: var(--ink);
+  background: var(--tint);
+}
+
+.toc-nav a.is-active {
+  color: var(--accent);
+  font-weight: 600;
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Reading column */
+main {
+  min-width: 0;
+  max-width: 66ch;
+  padding: 44px 0 96px;
+}
+
+/* Memo header */
+.memo-header {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--hairline);
+  margin-bottom: 36px;
+}
+
+.memo-meta {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+}
+
+.memo-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.memo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+}
+
+h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 4.4vw, 3.05rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.dek {
+  font-size: 1.14rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  margin: 0 0 20px;
+}
+
+.scope-note {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  margin: 0;
+}
+
+/* Section headings */
+section {
+  scroll-margin-top: 72px;
+}
+
+h2 {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1.24;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 56px 0 14px;
+}
+
+.section-num {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+h3 {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  line-height: 1.3;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+p {
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+
+ul, ol {
+  margin: 0 0 18px;
+  padding-left: 22px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.small-note {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* KPI summary strip */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 14px;
+  font-family: var(--font-sans);
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-val {
+  display: block;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.kpi-val.accent {
+  color: var(--accent);
+}
+
+.kpi-val.secondary {
+  color: var(--accent-2);
+}
+
+.kpi-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+.kpi-meta {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Callout & guardrail boxes */
+.callout {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+
+.callout-title {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.callout p:last-child {
+  margin-bottom: 0;
+}
+
+.caveat-box {
+  background: var(--accent-2-soft);
+  border-left: 3px solid var(--accent-2);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 16px 20px;
+  margin: 26px 0;
+}
+
+.caveat-box .callout-title {
+  color: var(--accent-2);
+}
+
+.caveat-box ul {
+  margin-bottom: 0;
+  font-size: 0.94rem;
+}
+
+.caveat-box li:last-child {
+  margin-bottom: 0;
+}
+
+/* Operating law cards */
+.law {
+  margin: 42px 0 0;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+  scroll-margin-top: 72px;
+}
+
+.law:first-of-type {
+  margin-top: 24px;
+}
+
+.law-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.law-index {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.law h3 {
+  margin: 0;
+}
+
+.law-claim {
+  font-size: 1.04rem;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 14px;
+}
+
+.step-list {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px 14px 36px;
+  margin: 16px 0 18px;
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.step-list li {
+  margin-bottom: 6px;
+  color: var(--ink-secondary);
+}
+
+.step-list li:last-child {
+  margin-bottom: 0;
+}
+
+.step-list strong {
+  color: var(--ink);
+}
+
+.failure-mode {
+  background: var(--amber-soft);
+  border-left: 3px solid var(--amber-border);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 13px 16px;
+  margin: 18px 0 4px;
+  font-size: 0.95rem;
+}
+
+.failure-label {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--amber);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.failure-mode p {
+  margin: 0;
+  color: var(--ink-secondary);
+}
+
+.concrete-test {
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  margin: 14px 0 4px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.concrete-test strong {
+  color: var(--ink);
+}
+
+/* Figures, charts, SVG */
+.figure-card {
+  margin: 28px 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 20px 22px 16px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans);
+}
+
+.figure-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.figure-titles {
+  flex: 1 1 280px;
+}
+
+.figure-card h4 {
+  margin: 0 0 4px;
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.figure-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.canvas-wrap {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.figure-card figcaption {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  line-height: 1.55;
+}
+
+/* SVG terrain diagram */
+svg.terrain-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sortable tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 22px 0 26px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.55;
+  text-align: left;
+}
+
+thead th {
+  background: var(--tint);
+  border-bottom: 1px solid var(--hairline-strong);
+  padding: 0;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.sort-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sort-btn:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.sort-icon {
+  font-size: 10px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+th[aria-sort="ascending"] .sort-icon,
+th[aria-sort="descending"] .sort-icon {
+  color: var(--accent);
+}
+
+tbody td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: top;
+  color: var(--ink-secondary);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody td:first-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.num-col {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wealth rules list */
+.wealth-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 26px;
+  display: grid;
+  gap: 14px;
+}
+
+.wealth-item {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.wealth-item-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.wealth-num {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wealth-item h3 {
+  font-family: var(--font-sans);
+  font-size: 15.5px;
+  margin: 0;
+}
+
+.wealth-item p {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-secondary);
+}
+
+/* Interactive simulator */
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 24px 0;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-sans);
+}
+
+.sim-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.slider-field label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-bottom: 8px;
+  gap: 6px;
+}
+
+.slider-val {
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.slider-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sim-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+
+.sim-stat {
+  background: var(--tint);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+}
+
+.sim-stat-label {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.sim-stat-val {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.sim-stat-val.primary {
+  color: var(--accent);
+}
+
+.sim-stat-val.secondary {
+  color: var(--accent-2);
+}
+
+.sim-summary {
+  margin: 14px 0 6px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+/* References */
+.refs-list {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  padding-left: 22px;
+}
+
+.refs-list li {
+  margin-bottom: 10px;
+}
+
+.refs-list em {
+  color: var(--ink);
+}
+
+.footer-disclaimer {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hairline);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .toc-aside {
+    position: static;
+    max-height: none;
+    padding: 18px 0 0;
+  }
+
+  .toc-mobile-toggle {
+    display: flex;
+  }
+
+  .toc-nav {
+    display: none;
+    margin-top: 10px;
+    padding: 12px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-sm);
+  }
+
+  .toc-nav.is-open {
+    display: block;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 28px 0 72px;
+  }
+
+  .sim-controls {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .sim-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .comfort-inner {
+    padding: 8px 14px;
+  }
+
+  .doc-label {
+    display: none;
+  }
+
+  .comfort-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .layout {
+    padding: 0 16px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .figure-card {
+    padding: 16px 14px 12px;
+  }
+
+  .canvas-wrap {
+    height: 260px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .comfort-header,
+  .progress-bar,
+  .toc-aside,
+  .seg-group,
+  .sim-controls {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .layout {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .figure-card,
+  .kpi-card,
+  .table-wrap,
+  .wealth-item,
+  .sim-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+<header class="comfort-header">
+  <div class="comfort-inner">
+    <div style="display:flex;align-items:center;gap:0.5rem;min-width:0;"><a href="../index.html" class="home-back-link" style="font:inherit;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;opacity:0.78;margin-right:0.75rem;white-space:nowrap;">&larr; Home</a><div class="doc-label"><strong>Research Memo</strong> &middot; Strategy, Venture Returns &amp; Compounding</div></div>
+    <div class="comfort-controls" aria-label="Reading comfort settings">
+      <div class="seg-group" role="group" aria-label="Color theme">
+        <button type="button" class="seg-btn" data-theme-set="light" aria-pressed="true">Light</button>
+        <button type="button" class="seg-btn" data-theme-set="sepia" aria-pressed="false">Sepia</button>
+        <button type="button" class="seg-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Text size">
+        <button type="button" class="seg-btn" id="fontDown" aria-label="Decrease font size">A&minus;</button>
+        <span class="font-indicator" id="fontLabel" aria-live="polite">100%</span>
+        <button type="button" class="seg-btn" id="fontUp" aria-label="Increase font size">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="toc-aside" aria-label="Table of contents">
+    <button type="button" class="toc-mobile-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav">
+      <span>Contents</span>
+      <span id="tocToggleIcon" aria-hidden="true">+</span>
+    </button>
+    <nav class="toc-nav" id="tocNav">
+      <p class="toc-heading">Contents</p>
+      <a href="#thesis">Executive summary</a>
+      <a href="#laws">Eleven operating laws</a>
+      <p class="toc-group">The laws</p>
+      <a href="#ground">I. Choose ground</a>
+      <a href="#secret">II. Hold a verifiable secret</a>
+      <a href="#ten">III. Be 10&times; better</a>
+      <a href="#loop">IV. Build the loop</a>
+      <a href="#delete">V. Delete in order</a>
+      <a href="#own">VI. Own what compounds</a>
+      <a href="#people">VII. People as terrain</a>
+      <a href="#powerlaw">VIII. Accept the power law</a>
+      <a href="#attract">IX. Attraction without tricks</a>
+      <a href="#direct">X. Indirect maneuver</a>
+      <a href="#time">XI. Buy time</a>
+      <p class="toc-group">Analysis &amp; tools</p>
+      <a href="#wealth">Wealth, stated plainly</a>
+      <a href="#conflicts">Where teachers disagree</a>
+      <a href="#simulate">Compounding simulator</a>
+      <a href="#refs">Sources &amp; notes</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="memo-header">
+      <div class="memo-meta">
+        <span><span class="memo-dot" aria-hidden="true"></span> Synthesis Memo</span>
+        <span>4 modern builders &middot; 4 classical traditions</span>
+        <span>11 operating laws</span>
+      </div>
+      <h1>Power compounds</h1>
+      <p class="dek">Four modern builders who reshaped industries and four older traditions of strategy keep converging on the same small set of moves. This memo distills their record into eleven operating laws, pairs the loudest claims with empirical return data, and lays out plainly where the teachers contradict each other.</p>
+      <p class="scope-note">This is an original analytical synthesis, not a quotation anthology. Positions attributed to Elon Musk, Peter Thiel, Sam Altman, and Alexandr Wang paraphrase documented interviews, talks, and essays listed in the sources. Sun Tzu, Kautilya, Niccol&ograve; Machiavelli, and Robert Greene are read strictly for operating mechanisms rather than aphorisms. Nothing here is financial, legal, or investment advice.</p>
+    </header>
+
+    <section id="thesis">
+      <h2><span class="section-num">Section 01</span>Read the core thesis in two minutes</h2>
+      <p>Durable companies and personal fortunes follow the same underlying arithmetic. First, choose ground where effort compounds rather than resets each quarter. Hold one true, testable belief that rivals overlook, and make your product ten times better on a single dimension buyers actually feel.</p>
+      <p>Start in a niche small enough to dominate outright. Build a self-reinforcing loop where every new user makes the next unit cheaper or better, then delete everything that does not serve that loop. Own the scarce asset underneath it, hire people whose trajectory is still rising fast, accept that a few bets carry the whole distribution, attract allies through proof rather than pressure, and hold enough reserve to stay alive until the curve bends.</p>
+
+      <div class="kpi-grid" aria-label="Empirical headline benchmarks">
+        <div class="kpi-card">
+          <span class="kpi-val accent">6% &rarr; 60%</span>
+          <span class="kpi-label">Venture deals driving ~60% of returns</span>
+          <span class="kpi-meta">Horsley Bridge (~7,000 deals, 1985&ndash;2014; ~4.5% of capital)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val secondary">64.8%</span>
+          <span class="kpi-label">US VC financings returning under 1&times;</span>
+          <span class="kpi-meta">Correlation Ventures (n = 21,640 financings, 2004&ndash;2013)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val secondary">4.3%</span>
+          <span class="kpi-label">US stocks driving 100% of net wealth over T-bills</span>
+          <span class="kpi-meta">Bessembinder (n = 25,967 CRSP listings, 1926&ndash;2016)</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val accent">57.9&times;</span>
+          <span class="kpi-label">Five-year multiple at 7% monthly compounding</span>
+          <span class="kpi-meta">1.07<sup>60</sup> vs. 5.2&times; at equal starting linear pace (+7%/mo of base)</span>
+        </div>
+      </div>
+      <p class="small-note">Full dataset vintages, sample definitions, and statistical caveats appear in Law VIII and the Sources section.</p>
+
+      <div class="callout">
+        <p class="callout-title">How to use this memo</p>
+        <p>Treat these eleven laws as an operating checklist to interrogate, not commandments. Every law states the core claim, explains the concrete mechanism across thinkers, and ends with the exact failure mode that kills teams in practice. Section 04 collects the genuine disagreements, because any synthesis that hides friction is marketing.</p>
+      </div>
+
+      <figure class="figure-card">
+        <div class="figure-top">
+          <div class="figure-titles">
+            <h4>Position precedes effort: own the innermost ring before expanding</h4>
+            <p class="figure-sub">Synthesizing Sun Tzu&rsquo;s terrain, Kautilya&rsquo;s concentric circle of states (Mandala), and Thiel&rsquo;s small-market entry rule.</p>
+          </div>
+        </div>
+        <svg class="terrain-map" viewBox="0 0 680 264" role="img" aria-label="Concentric strategy map showing a small core team expanding from Ring 1, a segment owned outright, to Ring 2, an adjacent market, and Ring 3, the wide market">
+          <!-- Outer rings -->
+          <circle cx="152" cy="132" r="112" fill="var(--tint)" stroke="var(--hairline-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="152" cy="132" r="78" fill="var(--accent-2-soft)" stroke="var(--accent-2)" stroke-width="1.5"/>
+          <circle cx="152" cy="132" r="46" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.75"/>
+          <circle cx="152" cy="132" r="22" fill="var(--accent)"/>
+          <text x="152" y="129" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700" font-family="IBM Plex Sans, sans-serif">Core</text>
+          <text x="152" y="142" text-anchor="middle" fill="#EBF4F0" font-size="9" font-family="IBM Plex Sans, sans-serif">~15 ppl</text>
+
+          <!-- Leader lines -->
+          <line x1="184" y1="99" x2="292" y2="50" stroke="var(--accent)" stroke-width="1.25"/>
+          <circle cx="184" cy="99" r="3" fill="var(--accent)"/>
+
+          <line x1="214" y1="112" x2="292" y2="112" stroke="var(--accent-2)" stroke-width="1.25"/>
+          <circle cx="214" cy="112" r="3" fill="var(--accent-2)"/>
+
+          <line x1="252" y1="176" x2="292" y2="176" stroke="var(--muted)" stroke-width="1.25"/>
+          <circle cx="252" cy="176" r="3" fill="var(--muted)"/>
+
+          <!-- Right-side structured annotations -->
+          <text x="302" y="46" font-size="13" font-weight="600" fill="var(--accent)" font-family="IBM Plex Sans, sans-serif">Ring 1 &mdash; Segment you can own outright</text>
+          <text x="302" y="64" font-size="12" fill="var(--ink-secondary)" font-family="IBM Plex Sans, sans-serif">Thiel: dominate a small beachhead first. Sun Tzu: occupy the pass first.</text>
+
+          <text x="302" y="108" font-size="13" font-weight="600" fill="var(--accent-2)" font-family="IBM Plex Sans, sans-serif">Ring 2 &mdash; Adjacent segment or channel ally</text>
+          <text x="302" y="126" font-size="12" fill="var(--ink-secondary)" font-family="IBM Plex Sans, sans-serif">Kautilya: beat the nearest rival; the state beyond becomes your natural ally.</text>
+
+          <text x="302" y="172" font-size="13" font-weight="600" fill="var(--ink)" font-family="IBM Plex Sans, sans-serif">Ring 3 &mdash; The wide market everyone claims</text>
+          <text x="302" y="190" font-size="12" fill="var(--muted)" font-family="IBM Plex Sans, sans-serif">Entering here directly pits you against incumbent capital and habit.</text>
+
+          <!-- Bottom takeaway strip -->
+          <rect x="302" y="212" width="356" height="36" rx="5" fill="var(--tint)"/>
+          <text x="314" y="234" font-size="12" font-weight="500" fill="var(--ink-secondary)" font-family="IBM Plex Sans, sans-serif">Growth starting in Ring 3 stalls; growth from Ring 1 widens on its own terms.</text>
+        </svg>
+        <figcaption>Two classical frameworks and one modern venture principle agree: terrain is chosen before battle begins, and effort spent on crowded, low-margin ground rarely compounds.</figcaption>
+      </figure>
+    </section>
+
+    <section id="laws">
+      <h2><span class="section-num">Section 02</span>Eleven operating laws</h2>
+      <p>Every law below keeps the same structure: the operating claim, how modern builders and classical strategists execute it, and the failure mode that quietly breaks it.</p>
+
+      <!-- LAW I -->
+      <article class="law" id="ground">
+        <div class="law-header">
+          <span class="law-index">Law I</span>
+          <h3>Choose ground before you fight on it</h3>
+        </div>
+        <p class="law-claim">Outcomes are largely decided by the market you enter and the moment you enter it, long before execution begins.</p>
+        <p>Sun Tzu opens <em>The Art of War</em> with pre-battle calculation: terrain, weather, command, and discipline settle the contest before troops march. Peter Thiel translates this directly into market selection. Among his seven questions for a great business, timing and initial market share sit up front: is this the right moment, and can you capture a commanding share of a market small enough to own?</p>
+        <p>Sam Altman adds the investor&rsquo;s corollary after watching thousands of startups: today&rsquo;s market size matters far less than its growth rate and its size in ten years. Alexandr Wang built Scale AI on exactly that timing call. In 2016, autonomous vehicle teams were drowning in raw sensor footage with no reliable labeling pipeline&mdash;a narrow, painful bottleneck that expanded into a foundational AI infrastructure business.</p>
+        <p>Sun Tzu also ranks victories by cost: disrupt the rival&rsquo;s plan before their alliances, and their alliances before fighting their army in the field. In commercial terms, securing the distributor, platform integration, or technical standard a competitor relies on creates far more leverage than launching a frontal product clone.</p>
+        <div class="concrete-test">
+          <strong>Concrete test:</strong> Name the exact first segment you can plausibly own within two years, and name the external shift that makes owning it valuable now rather than five years ago. If you cannot name both, you do not have ground&mdash;you have a wish.
+        </div>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Entering a wide, slow-growing, crowded market with a modestly better product and calling that entry a strategy. Open ground rewards whoever already holds capital and distribution.</p>
+        </div>
+      </article>
+
+      <!-- LAW II -->
+      <article class="law" id="secret">
+        <div class="law-header">
+          <span class="law-index">Law II</span>
+          <h3>Hold a secret, and verify it before you bet</h3>
+        </div>
+        <p class="law-claim">A real business secret is a falsifiable belief about cost, demand, or timing that you can test cheaply before rivals test it expensively.</p>
+        <p>Thiel&rsquo;s signature question asks what important truth very few people agree with you on. Kautilya institutionalized the statecraft equivalent: an intelligence apparatus reporting directly to the ruler so decisions rest on information rivals lack. Robert Greene framed the psychological side&mdash;mystery holds attention because human minds work to complete unfinished patterns&mdash;but the commercial rule is much stricter than intrigue.</p>
+        <p>Elon Musk grounds secrets in raw-material arithmetic rather than analogy. Rather than pricing rockets against legacy aerospace contracts, SpaceX priced their base commodities&mdash;aerospace aluminum, titanium, copper, and carbon fiber&mdash;and estimated raw materials at roughly 2% of a typical rocket&rsquo;s price. For EV batteries, Musk broke down spot-market metals and polymers to roughly $80/kWh against the ~$600/kWh market price for finished packs. The gap proved headroom existed; reusability and manufacturing redesign closed it, even if raw-material floors never tell you the exact delivery date.</p>
+        <p>Altman&rsquo;s version is mathematical: people routinely underestimate exponential curves even when they claim to understand them, which is why he insists on putting growth rates into a spreadsheet. Wang&rsquo;s version was a supply bottleneck: once public web text was exhausted for model training, advantage shifted to producing new, domain-specific, expert-verified data. Every one of these secrets could be audited with numbers before it ever showed up in quarterly profit.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Mistaking a personal taste, a branding angle, or founder charisma for a secret. Unfalsifiable beliefs cannot be stress-tested early, which is how teams spend years scaling a mirage.</p>
+        </div>
+      </article>
+
+      <!-- LAW III -->
+      <article class="law" id="ten">
+        <div class="law-header">
+          <span class="law-index">Law III</span>
+          <h3>Be ten times better on one dimension, or stay out</h3>
+        </div>
+        <p class="law-claim">Switching carries real friction in habit, risk, and retraining; your advantage must exceed that switching cost so clearly that buyers feel it unprompted.</p>
+        <p>Thiel&rsquo;s benchmark is blunt: proprietary technology should be roughly an order of magnitude better than its closest substitute on one dimension buyers care about. Altman arrives at the same threshold from growth data: every enduring giant grows primarily because customers recommend the product, and no ad budget can rescue a product people feel lukewarm about. Musk states it from unit economics: an entrant must be dramatically better or dramatically cheaper to overcome an incumbent&rsquo;s entrenched distribution.</p>
+        <p>Thiel pairs this with a critical separation: creating value and capturing value are independent variables. Commercial airlines generate immense social value yet capture razor-thin margins because undifferentiated competition bids profits away. Even a genuinely 10&times; product stalls unless distribution is engineered from day one. One working channel matched to your contract size beats ten channels pursued thinly, and many strong products quietly die in the dead zone between cheap self-serve software and enterprise deals large enough to fund human sales.</p>
+        <p>Altman adds a sharp platform-era warning: thin wrappers built merely to patch today&rsquo;s foundation-model flaws get absorbed the moment the underlying models improve. Build something that becomes <em>more</em> valuable as the base layer gets smarter.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Launching a 20% better product against a trusted incumbent on a dimension only the founder appreciates. Twenty percent better loses to existing contracts, career safety, and sales relationships almost every time.</p>
+        </div>
+      </article>
+
+      <!-- LAW IV -->
+      <article class="law" id="loop">
+        <div class="law-header">
+          <span class="law-index">Law IV</span>
+          <h3>Build a loop where use makes the next unit cheaper or better</h3>
+        </div>
+        <p class="law-claim">The compounding loop is the actual company; everything around it is scaffolding.</p>
+        <p>Wang states the modern AI version cleanly: durable advantage comes from feedback loops that improve a system continuously, and the scarce input is produced data rather than rented compute. Any well-funded rival can buy GPUs; nobody can easily replicate another firm&rsquo;s labeled, measured record of edge-case failures and verified fixes. Altman groups network effects, scale economies, and proprietary data under the same banner&mdash;businesses that grow structurally stronger with every unit of volume. Kautilya mapped the statecraft loop two millennia earlier: a full treasury funds the army, the army secures trade routes, and trade refills the treasury.</p>
+        <p>Inside the loop, Wang emphasizes a discipline most teams skip: exact measurement. Quantify precisely what your system gets wrong today, then generate only the data, workflows, or training that closes those measured gaps. Undirected accumulation creates storage bills, not defensibility.</p>
+        <p>Apply one diagnostic to any business: what does each new customer or transaction leave behind that makes the next one cheaper to serve or better served? If the answer is nothing, growth is rented and stops the day acquisition spending pauses. If it leaves denser delivery routes, sharper models, better supplier pricing, or richer catalogs, growth is owned and compounds.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Subsidizing users with discounts and calling a crowded list a network effect. A true network effect means each user raises value for other users. A second fragility sits inside labor-heavy data loops themselves: reporting through 2023 documented low and delayed pay among Scale&rsquo;s Remotasks contractors in the Global South (claims the company partly disputed and moved to address). Any loop dependent on labor practices you cannot defend openly in public is a structural liability disguised as a moat.</p>
+        </div>
+      </article>
+
+      <!-- LAW V -->
+      <article class="law" id="delete">
+        <div class="law-header">
+          <span class="law-index">Law V</span>
+          <h3>Delete in order: requirements, parts, speed, then automation</h3>
+        </div>
+        <p class="law-claim">Execution velocity only compounds when applied after waste has been removed; automating a flawed process locks failure into capital equipment.</p>
+        <p>Musk&rsquo;s five-step engineering algorithm, documented across SpaceX and Tesla factory floors, works specifically because of its strict sequence:</p>
+        <ol class="step-list">
+          <li><strong>Make requirements less dumb:</strong> Attach every requirement to a named human owner rather than a department, so someone must defend its existence.</li>
+          <li><strong>Delete parts and process steps:</strong> Cut aggressively; if you do not have to add roughly 10% back later, you did not delete enough.</li>
+          <li><strong>Simplify and optimize:</strong> Refine only the steps that survived deletion.</li>
+          <li><strong>Accelerate cycle time:</strong> Move faster only after the workflow is lean.</li>
+          <li><strong>Automate last:</strong> Musk&rsquo;s hard-won Tesla factory lesson was that automating early froze bad processes inside expensive robotics.</li>
+        </ol>
+        <p>Two companion rules reinforce this discipline. First, production is the real product: Musk repeatedly notes that building the thousandth unit reliably takes ten to a hundred times the engineering effort of the prototype, so design the factory alongside the demo. Second, iteration speed must stay conditional on stakes: SpaceX heavily tests crewed Dragon hardware because failure kills astronauts, while deliberately flying uncrewed Starship prototypes to destruction because instrumented failure is cheap data.</p>
+        <p>The same discipline recurs across business and military strategy. Altman advises concentrating resources on a few high-conviction bets and cutting far more than feels comfortable. Jim Collins highlighted formal &ldquo;stop-doing&rdquo; lists in <em>Good to Great</em>, and Michael Porter defined strategy itself through explicit trade-offs&mdash;publishing a clear &ldquo;will-not-do&rdquo; boundary (no custom one-off contracts, no bespoke SLAs) and auditing every request against what that refusal protects. Sun Tzu adds the kill-date: prolonged campaigns drain treasury and morale, so terminate programs that fail to produce decisive evidence on schedule rather than throwing good money after sunk costs.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>An elite engineering or operations team optimizing a workflow that should not exist, using modern software to manufacture waste at higher speed.</p>
+        </div>
+      </article>
+
+      <!-- LAW VI -->
+      <article class="law" id="own">
+        <div class="law-header">
+          <span class="law-index">Law VI</span>
+          <h3>Own the compounding asset; do not rent your life by the hour</h3>
+        </div>
+        <p class="law-claim">Linear time caps linear income; enduring wealth comes from owning scarce assets whose value scales independently of your weekly hours.</p>
+        <p>Altman states the principle without euphemism: almost nobody builds lasting wealth on salary alone because time sells linearly. Across these case studies, ownership always anchors on a concrete bottleneck. Musk focused on reusable launch capacity, battery supply, and direct distribution. Wang built an expert data production pipeline. Thiel targets equity in companies whose cash flows arrive far in the future, judging durability over ten to twenty years rather than next quarter. Kautilya placed the treasury (<em>Kosha</em>) among the seven core limbs of the state and treated its strength as the root sustaining everything else.</p>
+        <p>Vertical integration follows the same sharp boundary. Musk never argued for making every screw in-house. His actual filter was conditional: insource when suppliers will not take you seriously, when a component sets the cost or speed ceiling, or when building it reveals design breakthroughs&mdash;while still purchasing external battery cells where partners scale faster. Own the bottleneck; rent the commodity.</p>
+        <p>The personal translation is straightforward. Build a career where each year increases the value of the next through portable skills, verifiable reputation, equity or profit participation, and productive assets acquired before lifestyle inflation locks in fixed costs.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Confusing a high hourly rate with ownership, or chasing equity with zero liquidity buffer. A high salary feels wealthy every month while equity feels invisible for years&mdash;yet a compounding plan without a cash reserve (Kautilya&rsquo;s treasury, or Musk&rsquo;s near-bankruptcy years) collapses during the first severe downturn before the curve ever pays off.</p>
+        </div>
+      </article>
+
+      <!-- LAW VII -->
+      <article class="law" id="people">
+        <div class="law-header">
+          <span class="law-index">Law VII</span>
+          <h3>Treat people as terrain, not as furniture</h3>
+        </div>
+        <p class="law-claim">Team slope, verifiable output, and aligned incentives decide organizational outcomes far more reliably than credentials or stated intentions.</p>
+        <p>Thiel asks whether a founding team shares a real history suited to its mission. The PayPal alumni network shows both edges of tight-knit selection: it recycled trust, capital, and operators into category-defining firms for two decades, while also exhibiting insularity documented in later histories. Altman translates hiring into operational habits: once product-market fit appears, spend a third to half of your time recruiting, audition candidates on real work rather than interview theater, keep teams small, fire cleanly when fit fails, and grant generous early equity to builders who multiply company value.</p>
+        <p>Wang supplies a sobering scaling lesson from experience. After pandemic-era overhiring and laying off 20% of Scale AI&rsquo;s full-time workforce in January 2023, he kept headcount tight and reviewed hires personally, comparing a high-output team to an intricate sculpture that adding even capable people can degrade. Musk applies the bluntest filter: ask for evidence of exceptional ability&mdash;hard problems actually solved&mdash;over degrees or brand-name employers, and require technical managers to keep hands directly on the craft, comparing a non-technical engineering manager to a cavalry commander who cannot ride.</p>
+        <p>Classical thinkers reinforce the control layer. Kautilya tested ministers through staged exposure and audit trails before entrusting them with cash or authority, and warned that a leader&rsquo;s unchecked appetites destroy more states than external enemies. Calibrate rewards and penalties tightly to real outcomes: compensate on net retained revenue after refunds and support cost, penalize concealment far harder than an honest miss, and never reward hitting a target by burning out the people producing it. Stripped of manipulation, Greene points to one durable human truth: people gravitate toward leaders who make them feel genuinely understood, capable, and stretched.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Hiring for r&eacute;sum&eacute; polish instead of rate of improvement, and designing incentives that pay for visible activity. Charlie Munger&rsquo;s maxim governs every organization: show me the incentive and I will show you the outcome.</p>
+        </div>
+      </article>
+
+      <!-- LAW VIII -->
+      <article class="law" id="powerlaw">
+        <div class="law-header">
+          <span class="law-index">Law VIII</span>
+          <h3>Accept the power law: most bets fail, a few carry everything</h3>
+        </div>
+        <p class="law-claim">In skewed markets, the typical bet loses money while the average bet profits&mdash;because a tiny right tail generates nearly all the net wealth.</p>
+        <p>These are empirical base rates, not motivational slogans. In Correlation Ventures&rsquo; landmark dataset of 21,640 U.S. venture financings (2004&ndash;2013), 64.8% returned less than 1&times; invested capital, 25.3% returned 1&times;&ndash;5&times;, 5.9% returned 5&times;&ndash;10&times;, and just 4.0% returned 10&times; or more (including 0.4% above 50&times;). In Horsley Bridge&rsquo;s fund dataset (~7,000 VC investments from 1985&ndash;2014, published by Chris Dixon at a16z in 2015), roughly 6% of deals&mdash;representing about 4.5% of total dollars invested&mdash;produced roughly 60% of total returns. Strikingly, top-performing funds had <em>more</em> losing deals than merely good funds because their biggest winners were exponentially larger (the &ldquo;Babe Ruth effect&rdquo;).</p>
+        <p>Public equities show the exact same structural skewness. Hendrik Bessembinder&rsquo;s 2018 <em>Journal of Financial Economics</em> study examined 25,967 U.S. common stock listings from 1926 to 2016 and found that 57.4% underperformed safe one-month Treasury bills over their lifetimes. The median lifetime stock return was negative, while just 4.3% of listed firms accounted for 100% of net stock-market wealth creation above T-bills.</p>
+        <p>For a founder, this means placing several concrete, survivable bets on the roadmap and concentrating capital behind whichever bet starts proving 10&times; traction. For an individual, it splits strategy sharply between money and career: in public markets, broad low-cost indexing guarantees you hold the winning 4.3%, whereas you cannot passively index your career&mdash;a handful of high-leverage roles, equity grants, or products will decide your lifetime curve.</p>
+
+        <figure class="figure-card">
+          <div class="figure-top">
+            <div class="figure-titles">
+              <h4 id="chartPowerTitle">Nearly two-thirds of US venture financings lost money while 4% delivered 10&times;+</h4>
+              <p class="figure-sub" id="chartPowerSub">Correlation Ventures (2004&ndash;2013, n = 21,640 U.S. VC financings). Toggle to compare public-market skewness.</p>
+            </div>
+            <div class="seg-group" role="group" aria-label="Power-law dataset switcher">
+              <button type="button" class="seg-btn" id="btnDatasetVC" aria-pressed="true">Venture (n=21,640)</button>
+              <button type="button" class="seg-btn" id="btnDatasetStocks" aria-pressed="false">US Stocks (n=25,967)</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="chartPower" role="img" aria-label="Bar chart showing skewed return distributions across venture capital financings and US public equities"></canvas>
+          </div>
+          <figcaption id="chartPowerCap">Source: Correlation Ventures (2014 report covering 2004&ndash;2013 exited/resolved financings; buckets sum to 100.0%). Exact shares shift by vintage, but the heavy-tailed shape persists across decades.</figcaption>
+        </figure>
+
+        <div class="caveat-box">
+          <p class="callout-title">Statistical guardrails &mdash; read before acting on power-law advice</p>
+          <ul>
+            <li><strong>Mean vs. median trap:</strong> In power-law data, a positive mean coexists with a negative median. Betting your entire net worth on a single concentrated venture mimics the median outcome (~65% chance of loss), not the mean.</li>
+            <li><strong>Survivorship &amp; look-ahead bias:</strong> Musk, Thiel, Altman, Wang&mdash;and Jim Collins&rsquo;s <em>Good to Great</em> sample&mdash;are extreme right-tail survivors selected in hindsight. Many capable founders applied the same playbooks and failed due to timing, macro shocks, or bad luck.</li>
+            <li><strong>Base-rate neglect:</strong> Because 95.7% of U.S. public stocks collectively matched Treasury bills (Bessembinder), active stock-picking faces steep base-rate odds. Separate passive wealth preservation (broad indexing + reserves) from asymmetric career or founder bets.</li>
+          </ul>
+        </div>
+
+        <div class="table-wrap">
+          <table class="sortable" aria-label="Empirical benchmarks and statistical caveats">
+            <thead>
+              <tr>
+                <th aria-sort="none"><button type="button" class="sort-btn">Dataset / Study <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn">Sample &amp; Vintage <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn">Empirical Finding <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+                <th aria-sort="none"><button type="button" class="sort-btn">Key Statistical Caveat <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Correlation Ventures</td>
+                <td class="num-col">21,640 US VC financings (2004&ndash;2013)</td>
+                <td class="num-col">64.8% returned &lt;1&times;; 25.3% 1&times;&ndash;5&times;; 5.9% 5&times;&ndash;10&times;; 4.0% 10&times;+</td>
+                <td>Deal-level financings include follow-on rounds; dispersion varies by stage and vintage year.</td>
+              </tr>
+              <tr>
+                <td>Horsley Bridge (a16z / Dixon)</td>
+                <td class="num-col">~7,000 VC investments (1985&ndash;2014)</td>
+                <td class="num-col">~6% of deals (~4.5% of capital) produced ~60% of returns</td>
+                <td>Institutional LP sample skewed toward established venture managers, not angel or general small business.</td>
+              </tr>
+              <tr>
+                <td>Bessembinder (JFE 2018)</td>
+                <td class="num-col">25,967 US CRSP stocks (1926&ndash;2016)</td>
+                <td class="num-col">57.4% trailed 1-mo T-bills; top 4.3% created 100% of net wealth</td>
+                <td>Measures buy-and-hold lifetime returns; confirms why undiversified single-stock bets face harsh median odds.</td>
+              </tr>
+              <tr>
+                <td>Musk Commodity Floors</td>
+                <td class="num-col">SpaceX / Tesla estimates (~2013)</td>
+                <td class="num-col">Rocket materials ~2% of price; battery raw inputs ~$80 vs. ~$600/kWh</td>
+                <td>Raw-material floors prove theoretical cost headroom, never engineering timelines or execution certainty.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Spreading effort evenly across twenty respectable projects. Even allocation feels prudent but starves every initiative of the focus needed to reach the winning tail.</p>
+        </div>
+      </article>
+
+      <!-- LAW IX -->
+      <article class="law" id="attract">
+        <div class="law-header">
+          <span class="law-index">Law IX</span>
+          <h3>Attraction is proof, timing, and restraint&mdash;not trickery</h3>
+        </div>
+        <p class="law-claim">Durable pull comes from real scarcity, finished work, and deep clarity about the buyer&rsquo;s problem, never manufactured anxiety.</p>
+        <p>Robert Greene&rsquo;s <em>The Art of Seduction</em> is the most volatile source in this synthesis, so its psychological observations must be cleanly severed from its manipulative tactics. The underlying human mechanics are real: desire responds to scarcity, unfinished curiosity, being deeply understood, and attention that feels earned rather than begged for. Yet crossing into manipulation breaks the repeat trust modern businesses require.</p>
+        <p>The honest commercial translations are straightforward. Real scarcity means a waitlist reflecting genuine production capacity, stated plainly. Honest restraint means unveiling finished work rather than hyping vaporware roadmaps. Being understood means articulating a customer&rsquo;s bottleneck more clearly than they can themselves. Altman&rsquo;s referral rule captures the result: people recommend products that make them look perceptive, turning product quality itself into the primary invitation.</p>
+        <p>Reject the dark mechanisms outright: manufacturing insecurity and selling relief back to the victim, faking shared values, isolating employees or buyers from outside counsel, exploiting personal wounds, or deploying mystery to hide material risk.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Fake countdown timers, invented scarcity, opaque pricing designed to trap buyers, and founder charisma substituting for working product. Manipulation rents attention at ruinous interest&mdash;and once trust breaks, reputation compounds negatively.</p>
+        </div>
+      </article>
+
+      <!-- LAW X -->
+      <article class="law" id="direct">
+        <div class="law-header">
+          <span class="law-index">Law X</span>
+          <h3>Act indirectly in maneuver, plainly in commitment</h3>
+        </div>
+        <p class="law-claim">Keep your timing, tactics, and negotiating leverage private; keep your promises, assumptions, and bad news unambiguous.</p>
+        <p>Sun Tzu&rsquo;s indirect approach and Kautilya&rsquo;s sixfold foreign policy draw a boundary that modern founders routinely blur: conceal your route and timing from rivals, never your obligations from partners. Thiel&rsquo;s emphasis on secrets covers unrecognized market opportunities, never misrepresenting performance to counterparties. Musk takes the opposite public posture&mdash;publishing bold master plans and missing timelines in full view&mdash;yet both built massive companies. Separating the two channels resolves the paradox: plans can stay quiet, but commitments must be exact, with dates given in honest ranges, costs tied to explicit assumptions, and bad news delivered by you before the market delivers it.</p>
+        <p>In markets, indirect maneuver means attacking where incumbents cannot follow without cannibalizing their own economics&mdash;a segment too small for their sales floor, a cost structure their legacy plants cannot match, or a data loop they never instrumented. Clayton Christensen formalized this as foothold entry: serve an overlooked tier with a deliberately focused offer, shield it from legacy profit hurdles, and climb upmarket only after the foothold holds.</p>
+        <p>Machiavelli&rsquo;s warning in Chapter 6 of <em>The Prince</em> applies directly to internal and market transitions: every new order creates organized enemies among those losing status and only lukewarm defenders among those who might gain. Plan and fund the transition for displaced stakeholders rather than assuming rational merit will defend itself.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Charging head-on at a well-funded incumbent on their home turf with a marginally tweaked clone, or blurring tactical secrecy into dishonest reporting with customers, teammates, and investors.</p>
+        </div>
+      </article>
+
+      <!-- LAW XI -->
+      <article class="law" id="time">
+        <div class="law-header">
+          <span class="law-index">Law XI</span>
+          <h3>Buy time, then spend it relentlessly on the curve</h3>
+        </div>
+        <p class="law-claim">Compounding delivers almost all of its payoff in the later years, which makes survival the precondition for every other law.</p>
+        <p>Altman repeats that great teams plan in decades while executing in weeks, noting that because so few participants genuinely take a long view, markets richly reward those who do. Kautilya&rsquo;s fort and treasury represent time built in stone and silver: enough margin to outlast a siege or a failed harvest. Musk&rsquo;s near-death years at SpaceX and Tesla illustrate the modern edge&mdash;both firms came within weeks of insolvency, and sheer survival bought the years required for compounding to kick in.</p>
+        <p>Sun Tzu gives the exact sequence: first make yourself hard to defeat, then wait for an exposed opening to strike. Machiavelli (Chapter 25) captures the same foresight as building dikes and canals during calm weather before fortune floods the plain&mdash;negotiating credit lines and backup suppliers while cash is strong. Charlie Munger&rsquo;s inversion identifies which dikes come first: list everything that guarantees ruin (losing a key engineer, one customer exceeding a third of revenue, runway dropping below six months, a single unverified supplier), attach an early warning metric to each, and neutralize them before chasing upside.</p>
+        <p>In practice, structure both company and personal finances like Nassim Taleb&rsquo;s barbell: keep the large majority resilient in proven renewals, liquid reserves, and low fixed burn, and allocate a capped slice to bounded, high-variance bets reviewed monthly. Once runway is protected in quarters rather than weeks, pour every week into your improvement rate: sustained compounding at 7% monthly multiplies a starting base by 57.9&times; over five years, with the final two years doing most of the heavy lifting.</p>
+        <div class="failure-mode">
+          <span class="failure-label">Failure mode</span>
+          <p>Confusing long-term patience with sluggish drift. A ten-year horizon demands rapid weekly execution and honest measurement of whether the curve is actually bending.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="wealth">
+      <h2><span class="section-num">Section 03</span>Wealth building, stated plainly</h2>
+      <p>Strip away biography and hype, and four wealth rules survive every dataset and interview in this memo.</p>
+
+      <ol class="wealth-list">
+        <li class="wealth-item">
+          <div class="wealth-item-head">
+            <span class="wealth-num">01</span>
+            <h3>Own equity in assets that scale faster than your hours</h3>
+          </div>
+          <p>Because labor scales linearly, lasting wealth requires ownership&mdash;equity or profit participation in a growing company, a scalable product or catalog, or productive financial assets. Apply Bessembinder&rsquo;s base rate cleanly: use broad low-cost indexing to capture the market&rsquo;s winning 4.3% with passive savings, while reserving concentrated ownership bets for domains where you hold genuine skill, inside visibility, or operational control.</p>
+        </li>
+        <li class="wealth-item">
+          <div class="wealth-item-head">
+            <span class="wealth-num">02</span>
+            <h3>Make something people recommend unprompted</h3>
+          </div>
+          <p>Sustained expansion in every breakout company Altman studied came from organic customer referrals. Paid marketing can rent temporary attention; only an unmistakably useful product retains a crowd. Allocate budget in strict order: product truth first, scalable distribution second, paid advertising last.</p>
+        </li>
+        <li class="wealth-item">
+          <div class="wealth-item-head">
+            <span class="wealth-num">03</span>
+            <h3>Protect the treasury so you never become a forced seller</h3>
+          </div>
+          <p>Kautilya ranked the treasury fifth among the seven limbs of the state yet treated its health as existential. Personally, keep liquid months of living expenses, avoid callable leverage that forces liquidation in a downturn, and never size any single high-variance bet so large that losing it ends your game. Power-law upside arrives late; survival keeps you in the seat.</p>
+        </li>
+        <li class="wealth-item">
+          <div class="wealth-item-head">
+            <span class="wealth-num">04</span>
+            <h3>Verify the compounding loop before scaling spend</h3>
+          </div>
+          <p>Wang&rsquo;s data foundries and Altman&rsquo;s scale advantages share one gate: does each new unit of volume make the next unit cheaper to deliver or better for the user? If yes, lean in hard. If no, repair the loop while burn is small; pouring capital into a leaky engine simply drains the treasury faster.</p>
+        </li>
+      </ol>
+
+      <div class="callout">
+        <p class="callout-title">The single distinction to keep</p>
+        <p>Salary buys time. Ownership, self-improving loops, and cash reserves decide what that time turns into. Nearly every builder and classical strategist in this study is writing footnotes to that divide.</p>
+      </div>
+    </section>
+
+    <section id="conflicts">
+      <h2><span class="section-num">Section 04</span>Where the teachers disagree</h2>
+      <p>Click any column header to sort. Honest friction reveals where general laws end and local terrain takes over.</p>
+
+      <div class="table-wrap">
+        <table class="sortable" aria-label="Disagreements between modern builders and classical strategists">
+          <thead>
+            <tr>
+              <th aria-sort="none"><button type="button" class="sort-btn">Strategic Question <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th aria-sort="none"><button type="button" class="sort-btn">One Camp <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th aria-sort="none"><button type="button" class="sort-btn">Opposing Camp <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+              <th aria-sort="none"><button type="button" class="sort-btn">Resolution That Survives <span class="sort-icon" aria-hidden="true">&#9650;&#9660;</span></button></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>How open should you be?</td>
+              <td>Thiel &amp; Sun Tzu: guard the secret and conceal your route.</td>
+              <td>Musk publishes master plans; Altman recruits via bold public vision.</td>
+              <td>Stay quiet on timing and negotiating method; stay loud on the mission, finished product, and every commitment made.</td>
+            </tr>
+            <tr>
+              <td>Avoid competition or fight incumbents?</td>
+              <td>Thiel: competition erodes profit; secure a small monopoly corner.</td>
+              <td>Musk attacked autos and aerospace&mdash;capital-heavy incumbent industries.</td>
+              <td>Both targeted ground where incumbent cost structures were broken. Avoiding rivals and undercutting legacy economics are the same move at different scales.</td>
+            </tr>
+            <tr>
+              <td>What actually forms a durable moat?</td>
+              <td>Wang: produced proprietary data. Altman: network effects &amp; scale. Thiel: 10&times; tech first.</td>
+              <td>a16z analyses warn data alone rarely defends a business once unique data grows costlier and marginal gains flatten.</td>
+              <td>One advantage is a hypothesis; two reinforcing advantages (e.g., 10&times; product plus a proprietary feedback loop) form a durable position.</td>
+            </tr>
+            <tr>
+              <td>How harsh may a leader be?</td>
+              <td>Kautilya calibrates strict punishment; Greene tolerates manipulation as craft.</td>
+              <td>Modern organizational evidence&mdash;and extreme cautionary collapses such as the OneTaste convictions&mdash;show coercion destroys trust, talent, and the enterprise itself.</td>
+              <td>Enforce clear consequences for work, always; reject humiliation and deception, always. Ancient states trapped subjects without exits; modern markets offer exits everywhere.</td>
+            </tr>
+            <tr>
+              <td>Patience or relentless speed?</td>
+              <td>Altman &amp; Sun Tzu: multi-decade horizons and careful positioning.</td>
+              <td>Musk &amp; Wang: rapid iteration cycles and manufacturing tempo decide outcomes.</td>
+              <td>Sequence both: deliberate slowly on hard-to-reverse choices, iterate rapidly where feedback is cheap and survivable.</td>
+            </tr>
+            <tr>
+              <td>Internal stretch dates vs. public forecasts</td>
+              <td>Musk uses aggressive timelines internally as a forcing function and defends optimism.</td>
+              <td>Repeated multi-year slips on public autonomy and Mars timelines are a documented calibration error founders should not copy.</td>
+              <td>Use stretch goals inside the building; give outsiders honest ranges with assumptions attached, and apply a personal calibration discount until forecasts prove reliable.</td>
+            </tr>
+            <tr>
+              <td>How literal is &ldquo;avoid competition&rdquo;?</td>
+              <td>Thiel&rsquo;s 2014 framing drew a stark divide between monopoly and zero-profit competition.</td>
+              <td>Thiel softened the rhetoric by 2015, and critics note PayPal needed open payment rails while Google and Facebook won as later, superior entrants.</td>
+              <td>Read the rule operationally: undifferentiated rivalry bids profit to zero, so escape commodity fights via 10&times; differentiation&mdash;not as a claim that competition never spurs progress.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Notice what this table establishes. The contested areas are mostly local tactics. The foundational laws&mdash;choosing favorable ground, testing verifiable secrets, clearing a 10&times; bar, building feedback loops, owning scarce bottlenecks, sizing for power laws, and protecting survival runway&mdash;survive across two thousand years and clashing worldviews. Tactics flex with terrain; these laws behave like strategy&rsquo;s invariants.</p>
+    </section>
+
+    <section id="simulate">
+      <h2><span class="section-num">Section 05</span>Run the compounding numbers yourself</h2>
+      <p>Sustained exponential math is notoriously counterintuitive&mdash;whether in Altman&rsquo;s &ldquo;compound yourself&rdquo; career curve or Paul Graham&rsquo;s Y Combinator benchmark of 5&ndash;7% weekly early startup growth. Adjust the sliders below to compare your chosen compounding rate against a 2%-slower compounding rate and a linear baseline that starts at the <em>exact same month-one velocity</em>.</p>
+
+      <div class="sim-card">
+        <div class="sim-controls">
+          <div class="slider-field">
+            <label for="simBase">Starting base <span class="slider-val" id="simBaseVal">1,000</span></label>
+            <input type="range" id="simBase" min="100" max="100000" step="100" value="1000">
+          </div>
+          <div class="slider-field">
+            <label for="simRate">Monthly rate <span class="slider-val" id="simRateVal">7.0%</span></label>
+            <input type="range" id="simRate" min="1" max="15" step="0.5" value="7">
+          </div>
+          <div class="slider-field">
+            <label for="simYears">Horizon <span class="slider-val" id="simYearsVal">5 yrs (60 mo)</span></label>
+            <input type="range" id="simYears" min="1" max="10" step="1" value="5">
+          </div>
+        </div>
+
+        <div class="sim-kpis" aria-live="polite">
+          <div class="sim-stat">
+            <span class="sim-stat-label">Compounded final</span>
+            <span class="sim-stat-val primary" id="outComp">—</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-label">Total multiple</span>
+            <span class="sim-stat-val" id="outMult">—</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-label" id="outSlowerLabel">At 5.0%/mo (-2 pts)</span>
+            <span class="sim-stat-val secondary" id="outSlower">—</span>
+          </div>
+          <div class="sim-stat">
+            <span class="sim-stat-label">Equal-start linear</span>
+            <span class="sim-stat-val" id="outLinear">—</span>
+          </div>
+        </div>
+        <p class="sim-summary" id="simSummary"></p>
+        <p class="small-note" style="margin:0;">Formula: <code>base &times; (1 + r)<sup>months</sup></code> vs. equal-start linear <code>base &times; (1 + r &times; months)</code>. Real businesses face saturation, churn, and shocks; use this curve to build intuition for rate sensitivity, never as a literal forecast.</p>
+      </div>
+
+      <figure class="figure-card">
+        <div class="figure-top">
+          <div class="figure-titles">
+            <h4 id="chartCurveTitle">At equal starting speed, 7% monthly compounding reaches 11.1&times; the linear path by year 5</h4>
+            <p class="figure-sub" id="chartCurveSub">Live comparison over 60 months from a base of 1,000: selected compounding rate, 2-point slower rate, and equal month-1 linear velocity.</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Chart Y-axis scale">
+            <button type="button" class="seg-btn" id="btnScaleLinear" aria-pressed="true">Linear axis</button>
+            <button type="button" class="seg-btn" id="btnScaleLog" aria-pressed="false">Log axis</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <canvas id="chartCurve" role="img" aria-label="Line chart comparing compounding growth, slower compounding growth, and equal-start linear growth over the selected horizon"></canvas>
+        </div>
+        <figcaption id="chartCurveCap">Notice why the linear axis can deceive: at Month 1, compounding and equal-start linear are identical; by Month 12, 7% monthly is already 22% ahead of linear (2,252 vs. 1,840). Toggle to Log axis to inspect early separation clearly without scale compression.</figcaption>
+      </figure>
+    </section>
+
+    <section id="refs">
+      <h2><span class="section-num">Section 06</span>Sources &amp; verification notes</h2>
+      <p class="small-note">Modern sources are cited to widely documented essays, lectures, and empirical datasets. Classical works are cited by book and chapter rather than a single translation.</p>
+
+      <ol class="refs-list">
+        <li>Thiel, P. with Masters, B. (2014). <em>Zero to One</em>; Stanford CS183 lecture notes (2012). Seven questions for enduring businesses, 10&times; proprietary advantage, small-market dominance, and power-law concentration.</li>
+        <li>Altman, S. (2019&ndash;2025). Blog essays including &ldquo;How To Be Successful&rdquo; (compounding, equity ownership, long horizons), &ldquo;What I Wish Someone Had Told Me,&rdquo; &ldquo;The Only Way To Grow Huge,&rdquo; &ldquo;Hard Startups,&rdquo; and Y Combinator talks. Paired with Graham, P. (2012), &ldquo;Startup = Growth&rdquo; (5&ndash;7% weekly YC benchmark).</li>
+        <li>Musk, E. Public interviews and engineering tours including Everyday Astronaut Starbase tour (2021), TED (2022), commodity cost breakdowns (~2% rocket materials, ~$80/kWh battery raw materials vs. ~$600/kWh packs), and the five-step engineering algorithm documented in Isaacson, W. (2023), <em>Elon Musk</em>.</li>
+        <li>Wang, A. Public interviews including a16z podcast on frontier data (2024), No Priors (2024), ChinaTalk (2024), CSIS discussion (2025), and U.S. House testimony (Dec 2023); Scale AI January 2023 20% staff reduction and 2023 reporting on Remotasks annotator pay.</li>
+        <li>Dixon, C. / Andreessen Horowitz (2015). &ldquo;Performance Data and the &lsquo;Babe Ruth&rsquo; Effect in Venture Capital,&rdquo; analyzing Horsley Bridge data (~7,000 VC investments, 1985&ndash;2014: ~6% of deals / ~4.5% of dollars driving ~60% of returns).</li>
+        <li>Correlation Ventures (2014), reported via Seth Levine and Mallaby, S. (2022), <em>The Power Law</em>: 21,640 U.S. venture financings (2004&ndash;2013), with 64.8% returning &lt;1&times;, 25.3% 1&times;&ndash;5&times;, 5.9% 5&times;&ndash;10&times;, and 4.0% 10&times;+.</li>
+        <li>Bessembinder, H. (2018). &ldquo;Do Stocks Outperform Treasury Bills?&rdquo; <em>Journal of Financial Economics</em>, 129(3), 440&ndash;457: 25,967 U.S. CRSP common stock listings (1926&ndash;2016), showing 57.4% underperformed 1-month T-bills and 4.3% generated all net wealth above T-bills.</li>
+        <li>Sun Tzu. <em>The Art of War</em>, Chapters 1 (calculation), 5 (indirect method), 10&ndash;11 (terrain), and 13 (intelligence).</li>
+        <li>Kautilya. <em>Arthashastra</em>, Book 1 (vetting ministers and ruler discipline), Books 5&ndash;6 (treasury and the seven limbs of the state), and Book 7 (sixfold policy and the Mandala circle of states). Later &ldquo;Chanakya Neeti&rdquo; aphorisms are excluded as distinct traditions.</li>
+        <li>Machiavelli, N. <em>The Prince</em> (written 1513, published 1532), Chapters 6 (organized enemies and lukewarm defenders of new orders), 15&ndash;19 (power maintenance and its moral costs), and 25 (building dikes before the flood of fortune).</li>
+        <li>Greene, R. (2001). <em>The Art of Seduction</em>. Cited strictly for psychological attention mechanics (scarcity, unfinished focus, feeling understood), with deceptive and coercive practices explicitly rejected in Law IX.</li>
+        <li>Munger, C. (2005). <em>Poor Charlie&rsquo;s Almanack</em> (ed. P. D. Kaufman) on incentives and inversion; Drucker, P. (1967), <em>The Effective Executive</em>; Collins, J. (2001), <em>Good to Great</em> (treated cautiously for survivorship/replication limits); Porter, M. (1980), <em>Competitive Strategy</em>; Christensen, C. (1997), <em>The Innovator&rsquo;s Dilemma</em>; Taleb, N. N. (2012), <em>Antifragile</em> (barbell risk sizing).</li>
+      </ol>
+
+      <p class="footer-disclaimer">This document is educational research on business strategy, empirical return skewness, and decision frameworks. It is not personalized investment, legal, or career advice, and it explicitly rejects deception, coercion, and manipulative organizational practices.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------------------------------------------------
+     1. Reading Comfort Bar (Theme + Font Size, localStorage)
+     --------------------------------------------------------- */
+  var htmlEl = document.documentElement;
+  var themeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+  var fontSizes = [15.5, 16.5, 17.5, 19, 20.5];
+  var fontLabels = ['89%', '94%', '100%', '109%', '117%'];
+  var fontIndex = 2;
+
+  function safeGet(key, fallback) {
+    try {
+      var val = localStorage.getItem(key);
+      return val !== null ? val : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function safeSet(key, val) {
+    try {
+      localStorage.setItem(key, val);
+    } catch (e) {
+      /* ignore storage restrictions */
+    }
+  }
+
+  function applyTheme(theme) {
+    if (theme !== 'light' && theme !== 'sepia' && theme !== 'dark') {
+      theme = 'light';
+    }
+    htmlEl.setAttribute('data-theme', theme);
+    themeButtons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-set') === theme ? 'true' : 'false');
+    });
+    safeSet('pc_theme', theme);
+    refreshChartsTheme();
+  }
+
+  function applyFontIndex(idx) {
+    fontIndex = Math.max(0, Math.min(fontSizes.length - 1, idx));
+    htmlEl.style.setProperty('--body-size', fontSizes[fontIndex] + 'px');
+    document.getElementById('fontLabel').textContent = fontLabels[fontIndex];
+    safeSet('pc_font_idx', String(fontIndex));
+  }
+
+  themeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyTheme(btn.getAttribute('data-theme-set'));
+    });
+  });
+
+  document.getElementById('fontDown').addEventListener('click', function () {
+    applyFontIndex(fontIndex - 1);
+  });
+
+  document.getElementById('fontUp').addEventListener('click', function () {
+    applyFontIndex(fontIndex + 1);
+  });
+
+  var savedFont = parseInt(safeGet('pc_font_idx', '2'), 10);
+  applyFontIndex(isNaN(savedFont) ? 2 : savedFont);
+
+  /* ---------------------------------------------------------
+     2. Mobile TOC toggle + Scroll-Spy + Progress Bar
+     --------------------------------------------------------- */
+  var tocToggle = document.getElementById('tocToggle');
+  var tocNav = document.getElementById('tocNav');
+  var tocIcon = document.getElementById('tocToggleIcon');
+  var tocLinks = Array.prototype.slice.call(tocNav.querySelectorAll('a[href^="#"]'));
+
+  tocToggle.addEventListener('click', function () {
+    var open = tocNav.classList.toggle('is-open');
+    tocToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    tocIcon.textContent = open ? '−' : '+';
+  });
+
+  tocLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.innerWidth <= 960) {
+        tocNav.classList.remove('is-open');
+        tocToggle.setAttribute('aria-expanded', 'false');
+        tocIcon.textContent = '+';
+      }
+    });
+  });
+
+  var spyTargets = tocLinks
+    .map(function (link) {
+      return document.getElementById(link.getAttribute('href').slice(1));
+    })
+    .filter(Boolean);
+
+  function setActiveToc(id) {
+    tocLinks.forEach(function (link) {
+      link.classList.toggle('is-active', link.getAttribute('href') === '#' + id);
+    });
+  }
+
+  function updateScrollUI() {
+    var doc = document.documentElement;
+    var maxScroll = doc.scrollHeight - doc.clientHeight || 1;
+    var pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    document.getElementById('progressBar').style.width = pct.toFixed(2) + '%';
+
+    var currentId = spyTargets[0] ? spyTargets[0].id : '';
+    var offset = 110;
+    for (var i = 0; i < spyTargets.length; i++) {
+      if (spyTargets[i].getBoundingClientRect().top <= offset) {
+        currentId = spyTargets[i].id;
+      }
+    }
+    if (currentId) {
+      setActiveToc(currentId);
+    }
+  }
+
+  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  updateScrollUI();
+
+  /* ---------------------------------------------------------
+     3. Sortable Tables (Accessible ▲/▼ column sorting)
+     --------------------------------------------------------- */
+  Array.prototype.slice.call(document.querySelectorAll('table.sortable')).forEach(function (table) {
+    var headers = Array.prototype.slice.call(table.querySelectorAll('thead th'));
+    var tbody = table.querySelector('tbody');
+
+    headers.forEach(function (th, colIdx) {
+      var btn = th.querySelector('.sort-btn');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var current = th.getAttribute('aria-sort');
+        var nextDir = current === 'ascending' ? 'descending' : 'ascending';
+
+        headers.forEach(function (h) {
+          h.setAttribute('aria-sort', 'none');
+          var ic = h.querySelector('.sort-icon');
+          if (ic) ic.textContent = '▲▼';
+        });
+
+        th.setAttribute('aria-sort', nextDir);
+        var activeIcon = th.querySelector('.sort-icon');
+        if (activeIcon) activeIcon.textContent = nextDir === 'ascending' ? '▲' : '▼';
+
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        rows.sort(function (a, b) {
+          var aText = (a.children[colIdx].textContent || '').trim();
+          var bText = (b.children[colIdx].textContent || '').trim();
+          var aNum = parseFloat(aText.replace(/[^0-9.\-]/g, ''));
+          var bNum = parseFloat(bText.replace(/[^0-9.\-]/g, ''));
+          var bothNumeric = !isNaN(aNum) && !isNaN(bNum) && /^[~<>0-9.,$%\-\s]+/.test(aText) && /^[~<>0-9.,$%\-\s]+/.test(bText);
+          var cmp = bothNumeric ? aNum - bNum : aText.localeCompare(bText, undefined, { sensitivity: 'base' });
+          return nextDir === 'ascending' ? cmp : -cmp;
+        });
+
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      });
+    });
+  });
+
+  /* ---------------------------------------------------------
+     4. Theme-Aware Chart.js Helpers
+     --------------------------------------------------------- */
+  function readCssVar(name) {
+    return getComputedStyle(htmlEl).getPropertyValue(name).trim();
+  }
+
+  function chartColors() {
+    return {
+      accent: readCssVar('--accent') || '#1B5E4A',
+      accent2: readCssVar('--accent-2') || '#355C8C',
+      amber: readCssVar('--amber') || '#A66014',
+      muted: readCssVar('--muted') || '#5A6472',
+      grid: readCssVar('--chart-grid') || 'rgba(20, 24, 31, 0.08)',
+      tick: readCssVar('--chart-tick') || '#5A6472',
+      tooltipBg: readCssVar('--chart-tooltip-bg') || '#14181F',
+      tooltipFg: readCssVar('--chart-tooltip-fg') || '#FFFFFF'
+    };
+  }
+
+  /* ---------------------------------------------------------
+     5. Chart 1: Power-Law Distribution (VC vs. US Stocks)
+     --------------------------------------------------------- */
+  var powerDatasets = {
+    vc: {
+      title: 'Nearly two-thirds of US venture financings lost money while 4% delivered 10×+',
+      sub: 'Correlation Ventures (2004–2013, n = 21,640 U.S. VC financings). Toggle to compare public-market skewness.',
+      cap: 'Source: Correlation Ventures (2014 report covering 2004–2013 resolved financings; buckets sum to 100.0%). Exact shares shift by vintage, but the heavy-tailed shape persists across decades.',
+      labels: ['Under 1× (Loss)', '1× to 5× (Base hit)', '5× to 10× (Strong win)', '10×+ (Tail winner)'],
+      values: [64.8, 25.3, 5.9, 4.0],
+      yMax: 75
+    },
+    stocks: {
+      title: '57.4% of US stocks trailed Treasury bills; 4.3% created all net stock-market wealth',
+      sub: 'Bessembinder (2018, Journal of Financial Economics, n = 25,967 CRSP listings, 1926–2016).',
+      cap: 'Source: Hendrik Bessembinder (2018), CRSP U.S. common stocks (July 1926–December 2016). Buckets sum to 100.0% (57.4% underperformed 1-month T-bills; 38.3% beat T-bills outside the top tier; top 4.3% accounted for 100% of net wealth above T-bills).',
+      labels: ['Trailed 1-mo T-bills', 'Beat T-bills (non-top tier)', 'Top 4.3% (100% of net wealth)'],
+      values: [57.4, 38.3, 4.3],
+      yMax: 70
+    }
+  };
+
+  var activePowerKey = 'vc';
+  var powerChart = null;
+
+  function buildPowerBarColors(key, c) {
+    if (key === 'vc') {
+      return [c.amber, c.accent2, c.accent2, c.accent];
+    }
+    return [c.amber, c.accent2, c.accent];
+  }
+
+  function renderPowerChart() {
+    if (typeof Chart === 'undefined') return;
+    var ds = powerDatasets[activePowerKey];
+    var c = chartColors();
+
+    document.getElementById('chartPowerTitle').textContent = ds.title;
+    document.getElementById('chartPowerSub').textContent = ds.sub;
+    document.getElementById('chartPowerCap').textContent = ds.cap;
+
+    var ctx = document.getElementById('chartPower').getContext('2d');
+    if (powerChart) {
+      powerChart.data.labels = ds.labels;
+      powerChart.data.datasets[0].data = ds.values;
+      powerChart.data.datasets[0].backgroundColor = buildPowerBarColors(activePowerKey, c);
+      powerChart.options.scales.y.max = ds.yMax;
+      powerChart.options.scales.y.grid.color = c.grid;
+      powerChart.options.scales.y.ticks.color = c.tick;
+      powerChart.options.scales.y.title.color = c.tick;
+      powerChart.options.scales.x.ticks.color = c.tick;
+      powerChart.options.plugins.tooltip.backgroundColor = c.tooltipBg;
+      powerChart.options.plugins.tooltip.titleColor = c.tooltipFg;
+      powerChart.options.plugins.tooltip.bodyColor = c.tooltipFg;
+      powerChart.update();
+      return;
+    }
+
+    powerChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: ds.labels,
+        datasets: [{
+          label: 'Share of outcomes (%)',
+          data: ds.values,
+          backgroundColor: buildPowerBarColors(activePowerKey, c),
+          borderRadius: 5,
+          maxBarThickness: 64
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: c.tooltipBg,
+            titleColor: c.tooltipFg,
+            bodyColor: c.tooltipFg,
+            padding: 10,
+            cornerRadius: 6,
+            callbacks: {
+              label: function (item) {
+                return ' ' + item.parsed.y.toFixed(1) + '% of total sample';
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: ds.yMax,
+            grid: { color: c.grid },
+            ticks: {
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12 },
+              callback: function (v) { return v + '%'; }
+            },
+            title: {
+              display: true,
+              text: 'Share of sample (%)',
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12, weight: '500' }
+            }
+          },
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12 }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  document.getElementById('btnDatasetVC').addEventListener('click', function () {
+    activePowerKey = 'vc';
+    this.setAttribute('aria-pressed', 'true');
+    document.getElementById('btnDatasetStocks').setAttribute('aria-pressed', 'false');
+    renderPowerChart();
+  });
+
+  document.getElementById('btnDatasetStocks').addEventListener('click', function () {
+    activePowerKey = 'stocks';
+    this.setAttribute('aria-pressed', 'true');
+    document.getElementById('btnDatasetVC').setAttribute('aria-pressed', 'false');
+    renderPowerChart();
+  });
+
+  /* ---------------------------------------------------------
+     6. Live Compounding Simulator + Dynamic Chart 2
+     --------------------------------------------------------- */
+  var simBase = document.getElementById('simBase');
+  var simRate = document.getElementById('simRate');
+  var simYears = document.getElementById('simYears');
+  var curveScaleType = 'linear';
+  var curveChart = null;
+
+  function fmtInt(n) {
+    return Math.round(n).toLocaleString('en-US');
+  }
+
+  function fmtCompact(n) {
+    if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+    if (n >= 1e5) return Math.round(n).toLocaleString('en-US');
+    return Math.round(n).toLocaleString('en-US');
+  }
+
+  function updateSimulatorAndCurve() {
+    var base = parseFloat(simBase.value);
+    var ratePct = parseFloat(simRate.value);
+    var r = ratePct / 100;
+    var slowerPct = Math.max(0.5, ratePct - 2);
+    var rSlower = slowerPct / 100;
+    var years = parseInt(simYears.value, 10);
+    var months = years * 12;
+
+    document.getElementById('simBaseVal').textContent = fmtInt(base);
+    document.getElementById('simRateVal').textContent = ratePct.toFixed(1) + '%';
+    document.getElementById('simYearsVal').textContent = years + (years === 1 ? ' yr (' : ' yrs (') + months + ' mo)';
+
+    var finalComp = base * Math.pow(1 + r, months);
+    var mult = Math.pow(1 + r, months);
+    var finalSlower = base * Math.pow(1 + rSlower, months);
+    var finalLinear = base * (1 + r * months);
+    var advantageVsLin = finalComp / finalLinear;
+    var advantageVsSlower = finalComp / finalSlower;
+
+    var m12Comp = base * Math.pow(1 + r, Math.min(12, months));
+    var m12Lin = base * (1 + r * Math.min(12, months));
+    var m12LeadPct = ((m12Comp / m12Lin) - 1) * 100;
+
+    document.getElementById('outComp').textContent = fmtCompact(finalComp);
+    document.getElementById('outMult').textContent = mult >= 100 ? fmtInt(mult) + '×' : mult.toFixed(1) + '×';
+    document.getElementById('outSlowerLabel').textContent = 'At ' + slowerPct.toFixed(1) + '%/mo';
+    document.getElementById('outSlower').textContent = fmtCompact(finalSlower);
+    document.getElementById('outLinear').textContent = fmtCompact(finalLinear);
+
+    document.getElementById('simSummary').textContent =
+      'Over ' + years + (years === 1 ? ' year' : ' years') + ' (' + months + ' months), ' +
+      ratePct.toFixed(1) + '% monthly compounding outperforms an equal-start linear pace by ' +
+      advantageVsLin.toFixed(1) + '× and beats ' + slowerPct.toFixed(1) + '% monthly compounding by ' +
+      advantageVsSlower.toFixed(2) + '×.';
+
+    document.getElementById('chartCurveTitle').textContent =
+      'At equal starting speed, ' + ratePct.toFixed(1) + '% monthly compounding reaches ' +
+      advantageVsLin.toFixed(1) + '× the linear path by year ' + years;
+    document.getElementById('chartCurveSub').textContent =
+      'Live projection over ' + months + ' months from a base of ' + fmtInt(base) +
+      ': ' + ratePct.toFixed(1) + '% monthly compounding vs. ' + slowerPct.toFixed(1) + '% compounding vs. equal month-1 linear velocity (+' +
+      fmtInt(base * r) + '/mo).';
+    document.getElementById('chartCurveCap').textContent =
+      'At Month 1, compounding and equal-start linear are identical (' + fmtInt(base * (1 + r)) + '). By Month ' +
+      Math.min(12, months) + ', compounding is already ' + m12LeadPct.toFixed(0) + '% ahead of linear (' +
+      fmtInt(m12Comp) + ' vs. ' + fmtInt(m12Lin) + '). Switch to Log axis to inspect early separation without scale distortion.';
+
+    if (typeof Chart === 'undefined') return;
+
+    var labels = [];
+    var compSeries = [];
+    var slowerSeries = [];
+    var linSeries = [];
+
+    for (var m = 0; m <= months; m++) {
+      labels.push('M' + m);
+      compSeries.push(Math.round(base * Math.pow(1 + r, m)));
+      slowerSeries.push(Math.round(base * Math.pow(1 + rSlower, m)));
+      linSeries.push(Math.round(base * (1 + r * m)));
+    }
+
+    var c = chartColors();
+    var ctx = document.getElementById('chartCurve').getContext('2d');
+
+    if (curveChart) {
+      curveChart.data.labels = labels;
+      curveChart.data.datasets[0].label = 'Compounding: +' + ratePct.toFixed(1) + '%/mo';
+      curveChart.data.datasets[0].data = compSeries;
+      curveChart.data.datasets[0].borderColor = c.accent;
+      curveChart.data.datasets[1].label = 'Slower compounding: +' + slowerPct.toFixed(1) + '%/mo';
+      curveChart.data.datasets[1].data = slowerSeries;
+      curveChart.data.datasets[1].borderColor = c.accent2;
+      curveChart.data.datasets[2].label = 'Equal-start linear: +' + fmtInt(base * r) + '/mo';
+      curveChart.data.datasets[2].data = linSeries;
+      curveChart.data.datasets[2].borderColor = c.amber;
+      curveChart.options.scales.y.type = curveScaleType;
+      curveChart.options.scales.y.grid.color = c.grid;
+      curveChart.options.scales.y.ticks.color = c.tick;
+      curveChart.options.scales.y.title.color = c.tick;
+      curveChart.options.scales.x.ticks.color = c.tick;
+      curveChart.options.scales.x.title.color = c.tick;
+      curveChart.options.plugins.legend.labels.color = c.tick;
+      curveChart.options.plugins.tooltip.backgroundColor = c.tooltipBg;
+      curveChart.options.plugins.tooltip.titleColor = c.tooltipFg;
+      curveChart.options.plugins.tooltip.bodyColor = c.tooltipFg;
+      curveChart.update();
+      return;
+    }
+
+    curveChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: 'Compounding: +' + ratePct.toFixed(1) + '%/mo',
+            data: compSeries,
+            borderColor: c.accent,
+            borderWidth: 2.5,
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            tension: 0.15
+          },
+          {
+            label: 'Slower compounding: +' + slowerPct.toFixed(1) + '%/mo',
+            data: slowerSeries,
+            borderColor: c.accent2,
+            borderWidth: 2,
+            borderDash: [6, 4],
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            tension: 0.15
+          },
+          {
+            label: 'Equal-start linear: +' + fmtInt(base * r) + '/mo',
+            data: linSeries,
+            borderColor: c.amber,
+            borderWidth: 2,
+            borderDash: [2, 4],
+            pointRadius: 0,
+            pointHoverRadius: 4,
+            tension: 0
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              usePointStyle: true,
+              boxWidth: 10,
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12 }
+            }
+          },
+          tooltip: {
+            backgroundColor: c.tooltipBg,
+            titleColor: c.tooltipFg,
+            bodyColor: c.tooltipFg,
+            padding: 10,
+            cornerRadius: 6,
+            callbacks: {
+              label: function (item) {
+                return ' ' + item.dataset.label.split(':')[0] + ': ' + fmtInt(item.parsed.y);
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              color: c.tick,
+              maxTicksLimit: 7,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12 }
+            },
+            title: {
+              display: true,
+              text: 'Elapsed months',
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12, weight: '500' }
+            }
+          },
+          y: {
+            type: curveScaleType,
+            grid: { color: c.grid },
+            ticks: {
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12 },
+              callback: function (v) { return fmtCompact(v); }
+            },
+            title: {
+              display: true,
+              text: 'Value',
+              color: c.tick,
+              font: { family: 'IBM Plex Sans, sans-serif', size: 12, weight: '500' }
+            }
+          }
+        }
+      }
+    });
+  }
+
+  function refreshChartsTheme() {
+    renderPowerChart();
+    updateSimulatorAndCurve();
+  }
+
+  [simBase, simRate, simYears].forEach(function (el) {
+    el.addEventListener('input', updateSimulatorAndCurve);
+  });
+
+  document.getElementById('btnScaleLinear').addEventListener('click', function () {
+    if (curveScaleType === 'linear') return;
+    curveScaleType = 'linear';
+    this.setAttribute('aria-pressed', 'true');
+    document.getElementById('btnScaleLog').setAttribute('aria-pressed', 'false');
+    if (curveChart) { curveChart.destroy(); curveChart = null; }
+    updateSimulatorAndCurve();
+  });
+
+  document.getElementById('btnScaleLog').addEventListener('click', function () {
+    if (curveScaleType === 'logarithmic') return;
+    curveScaleType = 'logarithmic';
+    this.setAttribute('aria-pressed', 'true');
+    document.getElementById('btnScaleLinear').setAttribute('aria-pressed', 'false');
+    if (curveChart) { curveChart.destroy(); curveChart = null; }
+    updateSimulatorAndCurve();
+  });
+
+  /* Initialize theme (also renders both charts with resolved CSS vars) */
+  applyTheme(safeGet('pc_theme', 'light'));
+})();
+</script>
+</body>
+</html>

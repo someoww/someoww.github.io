@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Evolution of Religion — Brains, Ritual, Empires, and Demography</title>
+<meta name="description" content="A synthesis of how religion evolved: cognitive byproducts of human minds, costly ritual, moralizing gods and the contested Seshat data, priestly text monopolies, imperial adoption, control of sex and exit, and the demography shaping the next fifty years.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
+<style>
+:root,
+html[data-theme="light"] {
+  --bg: #F8F9FA;
+  --surface: #FFFFFF;
+  --tint: #F1F4F7;
+  --ink: #1A1F24;
+  --ink-soft: #313942;
+  --muted: #5A636E;
+  --line: #E2E6EA;
+  --line-strong: #CBD2D9;
+  --accent: #2B4C7E;
+  --accent-hover: #1E375D;
+  --accent-tint: #EEF3F9;
+  --ochre: #9A6B26;
+  --ochre-text: #7D551B;
+  --ochre-tint: #FBF6EC;
+  --slate-bar: #64748B;
+  --chart-grid: rgba(26, 31, 36, 0.08);
+  --chart-tick: #5A636E;
+  --shadow-sm: 0 1px 2px rgba(26, 31, 36, 0.04);
+  --body-size: 17.5px;
+  --radius: 6px;
+}
+
+html[data-theme="sepia"] {
+  --bg: #F3EFE6;
+  --surface: #FAF7F0;
+  --tint: #EAE3D5;
+  --ink: #231F1A;
+  --ink-soft: #3C352D;
+  --muted: #595146;
+  --line: #DDD5C5;
+  --line-strong: #C7BCA8;
+  --accent: #264573;
+  --accent-hover: #1B3357;
+  --accent-tint: #E7ECF3;
+  --ochre: #8C5E1A;
+  --ochre-text: #734B12;
+  --ochre-tint: #F2E8D3;
+  --slate-bar: #6B655C;
+  --chart-grid: rgba(35, 31, 26, 0.09);
+  --chart-tick: #595146;
+  --shadow-sm: 0 1px 2px rgba(35, 31, 26, 0.05);
+}
+
+html[data-theme="dark"] {
+  --bg: #14181D;
+  --surface: #1C2229;
+  --tint: #232A33;
+  --ink: #E8EDF2;
+  --ink-soft: #CFD7E0;
+  --muted: #9EA9B6;
+  --line: #2D3642;
+  --line-strong: #3E4A59;
+  --accent: #7DA6DE;
+  --accent-hover: #9BC0EE;
+  --accent-tint: #1F2B3B;
+  --ochre: #DBA858;
+  --ochre-text: #E5B971;
+  --ochre-tint: #2C2519;
+  --slate-bar: #8B98A8;
+  --chart-grid: rgba(232, 237, 242, 0.09);
+  --chart-tick: #9EA9B6;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Newsreader', Georgia, 'Iowan Old Style', 'Palatino Linotype', serif;
+  font-size: var(--body-size);
+  line-height: 1.78;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--accent-hover); }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+th[tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Slim top reading progress bar */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* Top Reading Comfort Bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.comfort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.control-group {
+  display: inline-flex;
+  align-items: center;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.control-group button {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.control-group button:hover {
+  color: var(--ink);
+}
+
+.control-group button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.font-indicator {
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* Page Grid */
+.layout {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 680px);
+  gap: 64px;
+  justify-content: center;
+}
+
+/* Sticky Left TOC */
+aside.toc-rail {
+  position: sticky;
+  top: 66px;
+  align-self: start;
+  padding-top: 44px;
+  max-height: calc(100vh - 82px);
+  overflow-y: auto;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.toc-heading {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0 0 10px;
+  padding-left: 12px;
+}
+
+.toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.toc-list li {
+  margin: 0;
+}
+
+.toc-list a {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 5px 0 5px 12px;
+  border-left: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-list a:hover {
+  color: var(--ink);
+  border-left-color: var(--line-strong);
+}
+
+.toc-list a.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-left-color: var(--accent);
+}
+
+.toc-group-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin: 16px 0 4px;
+  padding-left: 12px;
+}
+
+/* Mobile collapsible TOC */
+.mobile-toc {
+  display: none;
+  margin: 0 0 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.mobile-toc summary {
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-toc summary::-webkit-details-marker { display: none; }
+.mobile-toc summary::after {
+  content: '+';
+  font-size: 1.1rem;
+  color: var(--muted);
+  font-weight: 400;
+}
+.mobile-toc[open] summary::after { content: '−'; }
+
+.mobile-toc-links {
+  border-top: 1px solid var(--line);
+  padding: 10px 16px 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 4px 16px;
+}
+
+.mobile-toc-links a {
+  font-size: 0.84rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 0;
+}
+.mobile-toc-links a:hover { color: var(--accent); }
+
+/* Main Reading Column */
+main {
+  min-width: 0;
+  max-width: 66ch;
+  padding: 48px 0 96px;
+}
+
+/* Hero */
+header.hero {
+  padding-bottom: 28px;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--line);
+}
+
+.monograph-meta {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+
+.dek {
+  font-size: 1.14em;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  margin: 0 0 20px;
+}
+
+.scope-note {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: var(--muted);
+  background: var(--tint);
+  border-left: 2px solid var(--line-strong);
+  padding: 12px 16px;
+  margin: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Headings & Text */
+h2 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.68rem;
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 56px 0 14px;
+}
+
+h2 .section-index {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin-bottom: 6px;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+
+p {
+  margin: 0 0 1.05em;
+  color: var(--ink);
+}
+
+p:last-child { margin-bottom: 0; }
+
+ul, ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.35em;
+}
+
+li {
+  margin-bottom: 0.55em;
+}
+
+.muted-note {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--muted);
+}
+
+/* Four-layer Thesis Stack */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 26px;
+}
+
+.stack-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+
+.stack-card-label {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.stack-card p {
+  font-size: 0.93em;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* 4-Card KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 14px;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 15px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 8px;
+}
+
+.kpi-value.accent { color: var(--accent); }
+.kpi-value.ochre { color: var(--ochre-text); }
+
+.kpi-desc {
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: var(--ink-soft);
+  margin: 0 0 10px;
+}
+
+.kpi-vintage {
+  font-size: 0.72rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 7px;
+  margin-top: auto;
+}
+
+/* Callouts & Failure Mode Blocks */
+.callout {
+  background: var(--accent-tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+
+.callout-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.callout p {
+  font-size: 0.95em;
+  line-height: 1.66;
+}
+
+.caution-box {
+  background: var(--ochre-tint);
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 22px 0;
+}
+
+.caution-box .callout-title {
+  color: var(--ochre-text);
+}
+
+.caution-box p {
+  font-size: 0.95em;
+  line-height: 1.66;
+}
+
+/* Mechanism Cards */
+.mechanism {
+  margin: 44px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.mechanism:first-of-type {
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.mechanism-num {
+  display: inline-block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-tint);
+  padding: 2px 9px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.mechanism-lead {
+  font-size: 1.03em;
+  color: var(--ink);
+  border-left: 2px solid var(--line-strong);
+  padding-left: 16px;
+  margin-bottom: 18px;
+}
+
+.failure-box {
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: var(--tint);
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.failure-label {
+  display: block;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ochre-text);
+  margin-bottom: 5px;
+}
+
+.failure-box p {
+  font-size: 0.94em;
+  line-height: 1.66;
+  color: var(--ink-soft);
+}
+
+/* Figures & Charts */
+figure.figure {
+  margin: 28px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px 16px;
+  box-shadow: var(--shadow-sm);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.figure-title {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--ink);
+  margin: 0 0 5px;
+}
+
+.figure-sub {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 16px;
+}
+
+.canvas-wrap {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+.canvas-wrap.compact {
+  height: 250px;
+}
+
+figure.figure figcaption {
+  font-size: 0.81rem;
+  line-height: 1.58;
+  color: var(--muted);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Pill Toggles */
+.pill-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+
+.pill-btn {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 6px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pill-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+html[data-theme="dark"] .pill-btn[aria-pressed="true"] {
+  color: #10151B;
+}
+
+/* Inline Timeline SVG */
+svg.timeline-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sortable Data Tables */
+.table-panel {
+  margin: 24px 0 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.table-header {
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-header .figure-title { margin-bottom: 4px; }
+.table-header .figure-sub { margin-bottom: 10px; }
+.table-header .pill-group { margin-bottom: 0; }
+
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  margin: 0;
+}
+
+table.data-table th {
+  text-align: left;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  white-space: nowrap;
+  user-select: none;
+}
+
+table.data-table th.sortable {
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+table.data-table th.sortable:hover {
+  color: var(--ink);
+}
+
+table.data-table th .sort-icon {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.68rem;
+  opacity: 0.45;
+}
+
+table.data-table th[aria-sort="ascending"] .sort-icon,
+table.data-table th[aria-sort="descending"] .sort-icon {
+  opacity: 1;
+  color: var(--accent);
+}
+
+table.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+
+table.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+table.data-table tbody tr:hover {
+  background: var(--tint);
+}
+
+table.data-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+table.data-table th.num {
+  text-align: right;
+}
+
+.tag-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.val-pos { color: var(--accent); font-weight: 600; }
+.val-neg { color: var(--ochre-text); font-weight: 600; }
+
+.table-footer {
+  padding: 10px 20px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  background: var(--tint);
+}
+
+/* Interactive Demography Simulator */
+.sim-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin: 24px 0 28px;
+  box-shadow: var(--shadow-sm);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.sim-card h3 {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.sim-sliders {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 20px;
+}
+
+.slider-row label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.slider-val {
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-card input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.sim-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+
+.sim-metric {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 12px 13px;
+}
+
+.sim-metric-label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.sim-metric-val {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.sim-metric-val.highlight {
+  color: var(--accent);
+}
+
+.sim-summary {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0 0 12px;
+}
+
+/* References */
+.refs-list {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  padding-left: 1.5em;
+}
+
+.refs-list li {
+  margin-bottom: 12px;
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 52px 0 0;
+}
+
+section,
+.mechanism {
+  scroll-margin-top: 68px;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 680px);
+    gap: 0;
+  }
+  aside.toc-rail {
+    display: none;
+  }
+  .mobile-toc {
+    display: block;
+  }
+  main {
+    padding-top: 28px;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner {
+    padding: 8px 16px;
+  }
+  .brand-label {
+    display: none;
+  }
+  .comfort-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .layout {
+    padding: 0 18px;
+  }
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stack-grid {
+    grid-template-columns: 1fr;
+  }
+  .sim-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  figure.figure {
+    padding: 16px 16px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+@media print {
+  .topbar,
+  aside.toc-rail,
+  .mobile-toc,
+  .progress,
+  .pill-group,
+  .sim-card input {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #111111 !important;
+    font-size: 11pt;
+  }
+  .layout {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+  figure.figure,
+  .kpi-card,
+  .table-panel,
+  .sim-card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="topbar" role="region" aria-label="Reading comfort controls">
+  <div class="topbar-inner">
+    <a href="../index.html" class="home-back-link" style="font:inherit;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;opacity:0.78;margin-right:0.75rem;white-space:nowrap;">&larr; Home</a><span class="brand-label">Monograph · The Evolution of Religion</span>
+    <div class="comfort-controls">
+      <div class="control-group" role="group" aria-label="Color theme">
+        <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme-btn="sepia" aria-pressed="false">Sepia</button>
+        <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="control-group" role="group" aria-label="Text size">
+        <button type="button" id="fontDown" aria-label="Decrease text size">A−</button>
+        <span class="font-indicator" id="fontLabel" aria-live="polite">100%</span>
+        <button type="button" id="fontUp" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="toc-rail" aria-label="Table of contents">
+    <p class="toc-heading">Contents</p>
+    <ul class="toc-list">
+      <li><a href="#thesis">The thesis in four minutes</a></li>
+      <li><a href="#laws">Nine recurring mechanisms</a></li>
+      <li><a href="#brains">I. Brains grow gods</a></li>
+      <li><a href="#ritual">II. Ritual binds first</a></li>
+      <li><a href="#sacrifice">III. Sacrifice buys commitment</a></li>
+      <li><a href="#biggod">IV. Big gods and the Seshat dispute</a></li>
+      <li><a href="#text">V. Scripture freezes, priests collect</a></li>
+      <li><a href="#empire">VI. Empires adopt and arm it</a></li>
+      <li><a href="#police">VII. Policing sex, lineage, and exit</a></li>
+      <li><a href="#comfort">VIII. Security and bounded comfort</a></li>
+      <li><a href="#exit">IX. Cheap exit vs. global births</a></li>
+    </ul>
+    <p class="toc-group-label">Working parts</p>
+    <ul class="toc-list">
+      <li><a href="#conflicts">Where researchers disagree</a></li>
+      <li><a href="#numbers">Demographic momentum simulator</a></li>
+      <li><a href="#refs">Sources and data vintages</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <details class="mobile-toc">
+      <summary>Contents</summary>
+      <div class="mobile-toc-links">
+        <a href="#thesis">The thesis in four minutes</a>
+        <a href="#brains">I. Brains grow gods</a>
+        <a href="#ritual">II. Ritual binds first</a>
+        <a href="#sacrifice">III. Sacrifice buys commitment</a>
+        <a href="#biggod">IV. Big gods &amp; Seshat</a>
+        <a href="#text">V. Scripture &amp; priesthoods</a>
+        <a href="#empire">VI. Empires adopt &amp; arm it</a>
+        <a href="#police">VII. Sex, lineage, and exit</a>
+        <a href="#comfort">VIII. Security &amp; comfort</a>
+        <a href="#exit">IX. Exit vs. births</a>
+        <a href="#conflicts">Where researchers disagree</a>
+        <a href="#numbers">Demography simulator</a>
+        <a href="#refs">Sources</a>
+      </div>
+    </details>
+
+    <header class="hero">
+      <p class="monograph-meta">Comparative Cognitive Science · Archaeology · Historical Demography</p>
+      <h1>The evolution of religion</h1>
+      <p class="dek">Religion was neither invented by philosophers nor scheduled to vanish with modernity. It emerges when pattern-seeking, death-aware minds build costly rituals to bind groups, delegate them to specialists, fix them in text, ally them with empires, and regulate sex, loyalty, and exit. This monograph traces that machinery from Paleolithic burials to Pew Research demographics, grading the evidence and leaving the disputed findings intact.</p>
+      <p class="scope-note"><strong>Scope and method.</strong> Cognitive, archaeological, historical, and demographic claims are synthesized from the peer-reviewed studies and census series listed at the end. Disputed findings, retractions, and separate survey vintages are marked where they appear. Institutions are evaluated by their documented effects on bodies, resources, and dissenters—offering neither reverence nor caricature, and no prescription about personal belief.</p>
+    </header>
+
+    <section id="thesis">
+      <h2><span class="section-index">Overview</span>Read the core thesis in four minutes</h2>
+      <p>Strip away theology and religion behaves like a four-layer technology stack. Each layer solves a practical human problem, and each creates new leverage for whoever controls it.</p>
+
+      <div class="stack-grid" aria-label="Four layers of religious evolution">
+        <div class="stack-card">
+          <p class="stack-card-label">1. Cognitive raw material</p>
+          <p>Human brains supply agency detection that fires on rustles, theory of mind that populates the unseen with intentional agents, childhood bias toward purpose, and awareness of death. None of it requires an inventor.</p>
+        </div>
+        <div class="stack-card">
+          <p class="stack-card-label">2. Ritual and costly commitment</p>
+          <p>Moving, chanting, fasting, and bleeding together bind groups faster than arguments do. Paying hard-to-fake costs screens out free-riders and builds high-trust communities.</p>
+        </div>
+        <div class="stack-card">
+          <p class="stack-card-label">3. Scale, scripture, and empire</p>
+          <p>Large polities demand upgrades: watching gods, written canons that freeze doctrine, literate priests who charge for access, and empires that fund, standardize, and enforce faith as infrastructure.</p>
+        </div>
+        <div class="stack-card">
+          <p class="stack-card-label">4. Security and demography</p>
+          <p>Modern hospitals, police, and welfare reduce religion’s insurance value and make exit cheap in rich countries. Globally, however, fertility differentials outvote religious switching, redrawing the map by births rather than debate.</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip" aria-label="Headline empirical indicators">
+        <div class="kpi-card">
+          <div class="kpi-value accent">75.8%</div>
+          <p class="kpi-desc">of humanity identified with a religion in 2020: 28.8% Christian, 25.6% Muslim, 14.9% Hindu.</p>
+          <div class="kpi-vintage">Pew Research Center · June 2025</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">+347M</div>
+          <p class="kpi-desc">Muslims added from 2010 to 2020—the fastest growth of any major group, ahead of all other religions combined.</p>
+          <div class="kpi-vintage">Pew Research Center · June 2025</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value">3.1 vs 1.6</div>
+          <p class="kpi-desc">children per woman (2010–2015): Muslims highest, Buddhists lowest, unaffiliated at 1.7.</p>
+          <div class="kpi-vintage">Pew Research Center · 2015 vintage</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value ochre">61%</div>
+          <p class="kpi-desc">of moralizing-gods entries (490 observations) in the famous 2019 Seshat paper were missing values recoded as absences.</p>
+          <div class="kpi-vintage">Beheim et al. · Nature, 2021</div>
+        </div>
+      </div>
+      <p class="muted-note">Survey vintages are kept strictly separate because Pew’s 2025 revision changed how China’s unaffiliated population is measured. The second and third figures anchor Mechanism IX.</p>
+
+      <div class="callout">
+        <p class="callout-title">How to read the nine mechanisms</p>
+        <p>Treat each mechanism as a testable claim rather than a slogan. Every entry states the core pattern, presents the strongest documented evidence, and closes with the failure mode its defenders usually skip. Open scholarly disputes are collected afterward, because a synthesis that conceals uncertainty reads like advocacy.</p>
+      </div>
+
+      <figure class="figure">
+        <p class="figure-title">Eleven thousand years, six contested turning points</p>
+        <p class="figure-sub">Not a linear ladder of progress, but a record of ritual machinery changing hands—from local specialists to scribes, empires, printing presses, and modern demographics.</p>
+        <svg class="timeline-svg" viewBox="0 0 680 236" role="img" aria-label="Timeline of six contested turning points in religious history from Göbekli Tepe around 9600 BCE through the Axial Age, imperial adoption, the printing press, Western secular exit, and 2020 Pew demographic data">
+          <line x1="36" y1="112" x2="644" y2="112" stroke="var(--line-strong)" stroke-width="2"/>
+          <!-- Node 1 -->
+          <circle cx="64" cy="112" r="7" fill="var(--ochre)" stroke="var(--surface)" stroke-width="2"/>
+          <text x="64" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-family="Inter, system-ui, sans-serif" font-weight="600">c. 9600 BCE</text>
+          <text x="64" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Göbekli Tepe</text>
+          <text x="64" y="142" text-anchor="middle" font-size="11" fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-style="italic">ritual before farming?</text>
+          <text x="64" y="158" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-style="italic">debated (Mech. II)</text>
+          <!-- Node 2 -->
+          <circle cx="184" cy="112" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+          <text x="184" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-family="Inter, system-ui, sans-serif" font-weight="600">800–200 BCE</text>
+          <text x="184" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">“Axial Age” claims</text>
+          <text x="184" y="142" text-anchor="middle" font-size="11" fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-style="italic">universal ethics?</text>
+          <text x="184" y="158" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-style="italic">local moments, not one age</text>
+          <!-- Node 3 -->
+          <circle cx="308" cy="112" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+          <text x="308" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-family="Inter, system-ui, sans-serif" font-weight="600">4th c. CE</text>
+          <text x="308" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Imperial adoption</text>
+          <text x="308" y="142" text-anchor="middle" font-size="11" fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-style="italic">Constantine; Ashoka earlier</text>
+          <text x="308" y="158" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-style="italic">faith as state infrastructure</text>
+          <!-- Node 4 -->
+          <circle cx="428" cy="112" r="7" fill="var(--ochre)" stroke="var(--surface)" stroke-width="2"/>
+          <text x="428" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-family="Inter, system-ui, sans-serif" font-weight="600">1440s</text>
+          <text x="428" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Printing press</text>
+          <text x="428" y="142" text-anchor="middle" font-size="11" fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-style="italic">text monopoly breaks</text>
+          <text x="428" y="158" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-style="italic">Reformation wars follow</text>
+          <!-- Node 5 -->
+          <circle cx="534" cy="112" r="7" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"/>
+          <text x="534" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-family="Inter, system-ui, sans-serif" font-weight="600">1960s–</text>
+          <text x="534" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Western exit</text>
+          <text x="534" y="142" text-anchor="middle" font-size="11" fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-style="italic">insurance value falls</text>
+          <text x="534" y="158" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-style="italic">“nones” surge in rich states</text>
+          <!-- Node 6 -->
+          <circle cx="622" cy="112" r="7" fill="var(--ink)" stroke="var(--surface)" stroke-width="2"/>
+          <text x="622" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)" font-family="Inter, system-ui, sans-serif" font-weight="600">2020</text>
+          <text x="622" y="94" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Pew census</text>
+          <text x="622" y="142" text-anchor="middle" font-size="11" fill="var(--ink-soft)" font-family="Newsreader, Georgia, serif" font-style="italic">fertility beats switching</text>
+          <text x="622" y="158" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="Newsreader, Georgia, serif" font-style="italic">globally, not locally</text>
+          <!-- Subtle Legend -->
+          <circle cx="204" cy="208" r="4.5" fill="var(--accent)"/>
+          <text x="215" y="212" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Institutional shift</text>
+          <circle cx="334" cy="208" r="4.5" fill="var(--ochre)"/>
+          <text x="345" y="212" font-size="10.5" fill="var(--muted)" font-family="Inter, system-ui, sans-serif">Disputed or disruptive inflection</text>
+        </svg>
+        <figcaption>Specialists argue over every date on this line. That disagreement is informative: the underlying cognitive and ritual machinery is ancient, the formal doctrines attached to it are far newer, and both are repeatedly retooled by whoever controls text, territory, or births.</figcaption>
+      </figure>
+    </section>
+
+    <section id="laws">
+      <h2><span class="section-index">The synthesis</span>Nine mechanisms that keep winning</h2>
+      <p>Each mechanism below follows a uniform structure: the claim in plain language, the strongest empirical record behind it, and the failure mode that breaks it when pushed too far.</p>
+
+      <!-- Mechanism I -->
+      <article class="mechanism" id="brains">
+        <span class="mechanism-num">Mechanism I</span>
+        <h3>Brains grow gods as a byproduct that later gets put to work</h3>
+        <p class="mechanism-lead">Religion needs no singular inventor. Human cognition runs on a hair-trigger agency detector—a rustle in tall grass might be wind or a predator, and evolution priced the false alarm far below the missed ambush—paired with a theory-of-mind system that attributes beliefs, goals, and desires to anything that appears to act with intent.</p>
+        <p>Developmental research shows how early these biases operate. Young children spontaneously assign purpose to natural objects (“pointy rocks so animals won’t sit on them,” a pattern Deborah Kelemen calls <em>promiscuous teleology</em>) and readily expect a god to know what sits inside a closed box even when their mother does not. Adults do not switch off these intuitions simply by deciding to.</p>
+        <p>Concepts that travel best across generations sit in a cognitive sweet spot Pascal Boyer termed <em>minimally counterintuitive</em>: an ordinary human-like mind paired with one or two vivid rule violations. A ghost passes through walls yet still remembers, wants, and punishes; a god resembles a person, only vastly larger. Fully intuitive ideas are forgettable, while wildly bizarre ones fail to transmit accurately. Most enduring deities occupy the exact middle ground.</p>
+        <p>The archaeological shadow of this cognitive machinery predates any written scripture by tens of millennia. Deliberate <em>Homo sapiens</em> burials appear in the Levant by roughly 100,000 years ago (Qafzeh and Skhul), alongside ochre processing and shell beads of comparable age, and figurative cave art in Sulawesi and Europe by at least 45,000–51,000 years ago. Neanderthal burial evidence remains actively debated site by site—at Shanidar, for instance, the famous “flower burial” pollen may have been introduced by burrowing rodents or solitary bees rather than mourners.</p>
+        <p>None of those finds proves a theology. They document minds spending scarce calories on symbols, painted animals, and dead kin—behaviors with social and psychological payoffs rather than caloric ones. Death sits at the center: every known society marks burial with ceremony, because a brain built to simulate other minds does not cleanly accept that a modeled mind has simply gone offline. Ancestor cults are theory of mind refusing to log off.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Treating cognitive ease as a verdict on truth</span>
+          <p>“Easy for human brains to acquire” does not mean “false,” any more than “counterintuitive” means “true.” Cognitive science explains why god-concepts are cheap to learn and difficult to evict, not whether any deity exists. The empirical limits are also narrower than popular summaries admit: hypersensitive agency detection (HADD) as a single discrete module lacks decisive experimental proof, and meta-analyses of mortality salience find only a small, heterogeneous link between death anxiety and religiosity. Terror helps sustain the structure; it does not carry the whole building.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism II -->
+      <article class="mechanism" id="ritual">
+        <span class="mechanism-num">Mechanism II</span>
+        <h3>Ritual binds before belief explains: bodies synchronize faster than doctrines persuade</h3>
+        <p class="mechanism-lead">Singing, marching, chanting, kneeling, fasting, dancing, and mourning in unison measurably elevate short-term social bonding and pain tolerance. Shared painful or frightening ordeals—<em>dysphoric rituals</em> such as fire-walking, extreme mourning, or hazing—fuse individual identity to the group even more tightly than shared joy does.</p>
+        <p>In evolutionary sequence, doctrine is largely the story told afterward to explain a bond the body has already forged. That ordering matches what historians observe across traditions: institutions enforce ritual conformity fiercely, while doctrinal precision remains hazy to most rank-and-file participants. Across history, most believers have been ritual-competent and theology-illiterate—an arrangement institutions generally preferred.</p>
+        <p>Göbekli Tepe in southeastern Turkey is the headline exhibit for this sequence. Its monumental carved limestone enclosures were built roughly 9600–8800 BCE by communities not yet reliant on domesticated crops or livestock. Its excavator, Klaus Schmidt, argued that the site was a hunter-gatherer cult center—implying that monumental religion preceded agriculture and helped pull settled farming into existence.</p>
+        <p>Subsequent excavation and re-analysis, notably by E. B. Banning and later field teams, complicated that neat inversion. The site contains substantial domestic debris, thousands of grinding stones, evidence of cereal processing and possible feasting or beer production, and signs of residential occupation. The strongest defensible claim is narrower yet still striking: large-scale coordinated ritual construction and feasting emerged among semi-sedentary foragers at the very threshold of farming, plausibly stabilizing the cooperation early agriculture demanded. At Çatalhöyük (c. 7100–5950 BCE), burials beneath house floors and bull skulls embedded in walls show ritual woven directly into domestic space rather than separated from it.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Romantic single-arrow reversal</span>
+          <p>Replacing “farming surplus produced religion” with “religion produced farming” swaps one tidy myth for another. Stratigraphy cannot isolate a single first cause because the record points to a feedback loop: seasonal abundance funds feasts, feasts bind collective labor, collective labor builds storage, and stored surpluses make ritual specialists affordable. Anyone selling a one-way arrow is offering a creation myth about creation myths.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism III -->
+      <article class="mechanism" id="sacrifice">
+        <span class="mechanism-num">Mechanism III</span>
+        <h3>Sacrifice buys commitment, which is why strict groups outlast lax ones</h3>
+        <p class="mechanism-lead">Every cooperative community confronts the free-rider problem: mutual aid, shared meals, and promised salvation are attractive, yet someone still has to shoulder the work. Costly requirements—fasts, tithes, celibacy, distinctive dress, food taboos, surrendered property, hours of daily prayer—solve the problem bluntly by pricing out the half-committed.</p>
+        <p>Economist Laurence Iannaccone formalized the church-level dynamic: strict congregations remain strong because high membership costs deter casual free-riders and raise average participation. Anthropologists Richard Sosis and Eric Bressler tested this costly-signaling logic on 19th-century American utopian communes. In their primary dataset of 83 documented communes (30 religious, 53 secular), religious communes lasted a median of 25 years against 5 years for secular communes (means of 35.6 vs. 7.7 years) and faced roughly a third the annual dissolution hazard.</p>
+        <p>the number of costly requirements showed a strong positive dose-response with longevity (<em>R</em>² = 0.38) <em>only</em> among religious communes. Identical restrictions imposed by secular communes bought no added survival. The sacred wrapper was the active ingredient: without supernatural framing, sacrifice functioned merely as hazing.</p>
+
+        <figure class="figure">
+          <p class="figure-title">Religious communes outlasted secular ones fivefold—and only religious costs predicted survival</p>
+          <p class="figure-sub">19th-century U.S. utopian communes with complete behavioral records (<em>n</em> = 83: 30 religious, 53 secular). Source: Sosis &amp; Bressler (2003), <em>Cross-Cultural Research</em>.</p>
+          <div class="pill-group" role="group" aria-label="Commune chart metric">
+            <button type="button" class="pill-btn" data-commune-mode="median" aria-pressed="true">Median lifespan (years)</button>
+            <button type="button" class="pill-btn" data-commune-mode="mean" aria-pressed="false">Mean lifespan (years)</button>
+            <button type="button" class="pill-btn" data-commune-mode="costs" aria-pressed="false">Mean costly requirements</button>
+          </div>
+          <div class="canvas-wrap compact"><canvas id="chartCommune" aria-label="Bar chart comparing religious and secular 19th-century U.S. communes across lifespan and costly requirements"></canvas></div>
+          <figcaption>Religious communes imposed an average of 7.0 costly behavioral requirements versus 3.0 for secular communes. Each additional requirement predicted longer survival for religious communities alone.</figcaption>
+        </figure>
+
+        <p>The literal edge of this mechanism should not be softened. Animal sacrifice served as the standard ancient currency of exchange with deities, and human sacrifice is archaeologically confirmed at substantial scale in several civilizations. Excavations of the Huey Tzompantli skull rack at the Templo Mayor in Mexico City have recovered hundreds of crania from a precinct Spanish chroniclers claimed held thousands; colonial figures were inflated for propaganda, but the bones themselves are physical fact. Carthaginian child sacrifice remains genuinely contested between classical texts and tophet archaeology, which is why it is not treated here as settled.</p>
+        <p>Across every scale, the signaling logic holds steady: destroy or surrender something irreversibly valuable to prove your commitment is not a bluff. Blood was the hardest-to-fake currency ever minted, which helps explain why traditions that retained it either abolished literal sacrifice slowly or spiritualized it into metaphor—often while venerating martyrs who paid it voluntarily.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Admiring organizational strength while ignoring who pays the invoice</span>
+          <p>Costly signaling explains why strict groups endure; it says nothing about whether they are humane. The exact same filter that keeps a monastery intact keeps an abusive cult intact. In practice, institutional costs are routinely billed disproportionately to women (purity rules, seclusion, reproductive control), the poor (flat tithes taking a heavier income share), and the young (obedience, celibacy, arranged marriage). A screening mechanism selects for loyalty to whoever sets the price.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism IV -->
+      <article class="mechanism" id="biggod">
+        <span class="mechanism-num">Mechanism IV</span>
+        <h3>Big moralizing gods may have built large societies—or large societies built them</h3>
+        <p class="mechanism-lead">A storm deity who hurls thunderbolts does little to stop one stranger from cheating another in a city of half a million. A deity who watches everywhere, reads private intent, and punishes moral transgressions in this life or the next acts as a low-cost surveillance layer for anonymous crowds.</p>
+        <p>Psychologist Ara Norenzayan’s “Big Gods” hypothesis proposed that omniscient, moralizing deities culturally evolved to scale up cooperation among strangers, and early experimental priming studies in Abrahamic samples appeared to show religious cues making participants more generous. It is the cleanest theory in the evolutionary study of religion—yet elegance is not proof.</p>
+        <p>The highest-profile historical test arrived in 2019, when Harvey Whitehouse and colleagues published a <em>Nature</em> study drawing on the Seshat Global History Databank across 414 societies and 10,000 years. Their headline finding flipped the Big Gods arrow: moralizing deities emerged mainly <em>after</em> “megasocieties” surpassed roughly one million people, suggesting social complexity arrived first and moralizing gods later helped stabilize empires.</p>
+        <p>Then came the statistical audit. In a 2021 <em>Nature</em> Matters Arising critique, Bret Beheim and colleagues showed that 61% of the moralizing-gods observations (<em>n</em> = 490) were actually missing values (<code>NA</code>) converted into zeros—treated as confirmed absences—by the analysis script, while very few polities were genuinely documented as lacking moralizing gods. Worse, historical first-appearance dates skew systematically late because moralizing beliefs are easiest to detect only after literacy arrives. Re-analyzing the missing values reversed the causal arrow. Whitehouse’s team retracted the 2019 paper in 2021, then published an expanded 2022 “retake” arguing that their original conclusion held after correcting data handling. Because both accounts cannot be fully right, any honest synthesis must treat the causal direction as unresolved.</p>
+
+        <div class="caution-box">
+          <p class="callout-title">What survives the Seshat dispute</p>
+          <p>Three patterns stand on firmer ground than either causal arrow. First, moralizing gods and social complexity correlate strongly wherever historical records are reliable. Second, standardized collective ritual appears earlier in the archaeological record than explicit moralizing doctrine. Third, supernatural punishment historically targeted neglected rituals far more consistently than interpersonal dishonesty—ancient gods watched the altar before they watched the marketplace. Comparative work in Austronesian societies (Watts et al., 2015) splits the difference cleanly: broad supernatural punishment tends to precede political complexity, whereas moralizing <em>high</em> gods follow it—pointing to priesthoods and writing, not belief alone, doing much of the scaling work.</p>
+        </div>
+
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Cherry-picking whichever paper flatters your prior</span>
+          <p>Citing the 2019 paper without its 2021 retraction—or the retraction without the 2022 retake—turns an active methodological dispute into false certainty. A deeper trap is reading correlation between gods and empires as a one-way confession. Conquest exports both packages together: expanding states install tax collectors and priests in the same decade. Military-fiscal competition between rival polities likely drives more of the observed link than either simple arrow allows.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism V -->
+      <article class="mechanism" id="text">
+        <span class="mechanism-num">Mechanism V</span>
+        <h3>Scripture freezes a moving target, and the people holding the text collect rent</h3>
+        <p class="mechanism-lead">Oral traditions adapt smoothly by forgetting. Written scripture adapts through formal interpretation—a process that is slower, contestable, and easily monopolized by literate specialists.</p>
+        <p>Once sacred authority lives inside a text few people can read, gatekeepers control the bottleneck between ordinary believers and salvation: temple scribes in Egypt and Mesopotamia, Brahmin reciters preserving exact Vedic oral transmission for centuries before permitting writing, rabbis reconstructing Judaism after the Temple’s destruction in 70 CE into a portable text-and-practice system capable of surviving statelessness, and medieval clergy administering Latin rites to vernacular populations.</p>
+        <p>Controlling the canon yields control over calendars, marriage contracts, and courts. Hammurabi’s stele (c. 1750 BCE) already depicted royal law as divinely handed down—signaling to subjects that the king merely transmitted heaven’s decrees. From that bottleneck flows steady revenue: tithes, firstfruits, sacrificial fees, masses for the dead, and indulgences. The late medieval indulgence trade was not an accidental corruption of the model; it was the model optimized, disrupted only when movable-type printing broke the distribution monopoly.</p>
+        <p>Karl Jaspers framed the grandest version of this shift as the “Axial Age” (c. 800–200 BCE), proposing that Greece, Israel, Iran, India, and China independently pivoted toward transcendent, universal ethics through prophets, sages, the Buddha, and Confucius. Systematic cross-cultural testing has not supported a single synchronized breakthrough: key traits emerge earlier in some regions (including early Zoroastrian traditions), later in others, and unevenly everywhere, while slavery and caste endured comfortably alongside every axial ideal. What survives scrutiny is a recurring cluster of local “axial moments” shaped by a shared pressure—states growing too large for kin-based morality, creating demand for portable ethical codes and specialist teachers.</p>
+        <p>Print later did to scripture what writing had done to oral ritual: it shattered the bottleneck. Martin Luther’s pamphlets functioned as a distribution revolution before they became a theological schism, and the confessional wars that followed were, among other things, violent contests over who held licensing rights to the sacred.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Mistaking textual fixation for benign preservation</span>
+          <p>Freezing doctrine stops quiet drift while manufacturing formal schism. Once an authoritative canon exists, deviation becomes precisely definable; definable deviation becomes heresy; and heresy becomes a punishable offense. Nearly every scripture-anchored tradition has walked that sequence. The same text that protects a tradition from oblivion supplies the legal machinery to persecute people for misreading it.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism VI -->
+      <article class="mechanism" id="empire">
+        <span class="mechanism-num">Mechanism VI</span>
+        <h3>Empires adopt religion the way they adopt roads: fund it, standardize it, and move taxes and loyalty along it</h3>
+        <p class="mechanism-lead">Universalizing faiths offer empires a loyalty infrastructure that reaches provinces an emperor will never visit—supplying a shared calendar, legal norms, a basic welfare floor, and an ideology allowing conquered frontier populations to frame submission as conversion.</p>
+        <p>Historical rulers recognized that utility repeatedly. Emperor Ashoka’s 3rd-century BCE edicts promoted <em>dhamma</em> and inter-sect restraint as unifying imperial glue across a fractured subcontinent—notably more ecumenical in the carved stone than in later Buddhist chronicles. Christianity’s Roman adoption unfolded in two distinct stages: Constantine’s Edict of Milan (313 CE) granted legal toleration and fiscal privileges, while Theodosius I (380 CE) established Nicene orthodoxy as the state church, turning bishops into civic administrators and heresy into a policing matter. From the 7th century onward, early Islam integrated conquest, jurisprudence, taxation, and confession into a unified expansion system.</p>
+        <p>This recruitment logic divides religious history along a clear fault line. Missionary traditions scale across ethnic borders by converting outsiders. Ethnic traditions—post-Temple Judaism, most historical forms of Hinduism, and Shinto—largely transmit membership by birth, capping expansion near the fertility rate and making demography rather than evangelism the primary survival strategy.</p>
+        <p>The administrative edge and the coercive edge belong to the same blade. The deadliest religious civil war of the modern era erupted under a heterodox Christian banner: the Taiping Rebellion (1850–1864), led by Hong Xiuquan claiming to be the younger brother of Jesus, devastated Qing China with mainstream mortality estimates of 20–30 million dead, mostly from famine and disease. Charlemagne’s Christianization of Saxony combined monastic schools with massacres and forced baptisms. Colonial missions brought literacy, clinics, and anti-slavery pressure alongside land alienation, labor discipline, residential boarding schools, and the systematic dismantling of indigenous ritual life.</p>
+        <p>Pointed inward, the same infrastructure produces inquisitions, heresy courts, and speech restrictions. Modern counts show the architecture remains active: Pew Research Center documented blasphemy laws in 79 of 198 countries and territories in 2019 (40%) and apostasy laws in 22, with capital punishment legally available for blasphemy or apostasy in roughly a dozen jurisdictions depending on how uncodified religious law is tallied. A statute against leaving is the cheapest border ever constructed.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — The twin ledger evasions</span>
+          <p>Apologists dismiss religious violence as “politics, not real faith,” as though doctrines naming enemies had nothing to do with the sword drawn in their name. Critics reciprocate by claiming believers built hospitals, universities, and abolitionist or civil-rights coalitions “despite” their faith, as though one institution cannot simultaneously shelter and persecute. Both evasions keep the moral balance sheet artificially clean. Empires adopted religion not because it was true or false, but because it worked—and “worked” encompassed both the schoolhouse and the stake.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism VII -->
+      <article class="mechanism" id="police">
+        <span class="mechanism-num">Mechanism VII</span>
+        <h3>Follow the rules on sex, inheritance, and exit to find the load-bearing walls</h3>
+        <p class="mechanism-lead">Look at what religions actually regulate at household level across centuries and continents, and abstract theology gives way to material sociology: who may marry whom, under what contract sex is licit, and what rules govern contraception, abortion, menstruation, same-sex relations, adultery, dress, and widows’ property.</p>
+        <p>This preoccupation is not accidental prudishness. In societies where membership, land, and status travel through family lineage, policing reproduction simultaneously polices the group boundary and the inheritance ledger. Virginity premiums, dowries, bridewealth, and clerical celibacy all function as pricing rules over the same assets. When Western Catholicism enforced clerical celibacy definitively in the 12th century, spiritual ideals reinforced hard property logic: priests without legitimate heirs could not convert church benefices into family estates. Protestant regions that abolished celibacy promptly watched parsonages turn into hereditary clerical dynasties.</p>
+        <p>Dress and purity statutes show the same cross-cultural continuity. Middle Assyrian law, more than a millennium before Islam, already barred enslaved women and prostitutes from wearing the veil precisely to mark social rank and sexual boundaries; later veiling and purdah systems spread through class emulation as much as textual command. Purity policing predates every major faith currently enforcing it.</p>
+        <p>Exit control is the clearest structural tell because it cannot be spiritualized away. From modern capital apostasy laws to historical excommunication carrying civil death—ostracism, loss of livelihood, and loss of children—in settings ranging from strict sectarian shunning to state-backed confessional monopolies, the penalty for leaving sets the ceiling on dissent. The histories of slavery and gender hierarchy follow the same pattern: every major tradition accommodated slavery for centuries before developing abolitionist readings late, with American churches splitting over the Bible before artillery settled the dispute. Women’s legal subordination likewise persisted long after its original economic context faded, loosening chiefly where labor markets and secular states altered the cost of enforcement.</p>
+        <p>One cross-cultural generalization cuts cleanly across creeds: where exit is free and women hold independent economic power, religious sexual regulation drifts steadily toward the secular baseline; where exit is punished, doctrine and law maintain the old boundary regardless of private noncompliance.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Auditing only unfamiliar traditions</span>
+          <p>Every major historical religion carries a purity code, a heresy record, and a sexual settlement many modern adherents find difficult to defend. What predicts contemporary severity is rarely the temperament of an ancient text; it is whether the surrounding state enforces that text, and whether leaving costs a dissenter their family, their job, or their life. Measure systems by the exit price they charge, not by the poetry they recite.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism VIII -->
+      <article class="mechanism" id="comfort">
+        <span class="mechanism-num">Mechanism VIII</span>
+        <h3>Religion thrives where life is dangerous—and its comfort effect is real but narrower than advertised</h3>
+        <p class="mechanism-lead">Pippa Norris and Ronald Inglehart’s existential-security thesis remains the strongest macro-level explanation of global religious maps: national religiosity tracks infant mortality, infectious disease burden, income inequality, and weak welfare safety nets far more closely than it tracks theology.</p>
+        <p>Where premature death and economic ruin are routine, religious participation stays high; as cohorts grow up inside predictable welfare states, belief gradually softens. The micro-level caveat matters just as much: multilevel analyses (such as Höllinger &amp; Muckenhuber, 2019) show that once country-level context is controlled, an individual’s personal financial insecurity predicts personal religiosity only modestly. Much of the famous correlation is <em>ecological</em> (comparing whole countries rather than individuals), and cross-sectional snapshots have often outrun longitudinal proof. Acute shocks—wars, earthquakes, bereavement—do produce measurable short-term spikes in prayer and ritual, even among largely secular people who reach for those tools briefly and put them back once control returns.</p>
+        <p>Prosocial behavior is where both defenders and skeptics routinely overreach. A widely cited meta-analysis by Azim Shariff and colleagues (2016; 93 studies) reported that religious priming increased prosocial behavior with an effect size around <em>g</em> = 0.27 across 25 prosocial studies, dropping to roughly <em>g</em> = 0.18 after publication-bias adjustments and vanishing among non-religious participants. High-powered preregistered replications of classic dictator-game priming (where participants divide a cash windfall with an anonymous stranger) subsequently found null effects, and stricter bias corrections cross zero. What survives reliably is a smaller explicit-priming effect among already-religious people (roughly <em>g</em> = 0.2).</p>
+        <p>The durable empirical finding is <em>bounded prosociality</em>: religion reliably mobilizes costly generosity inside the in-group, inconsistently toward anonymous strangers, and occasionally increases hostility toward out-groups—the very cues that boost charitable giving can heighten prejudice. Durkheimian solidarity and the commune survival data in Mechanism III form the solid core; “religion universally makes people kinder to strangers” is the inflated shell.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Prescribing faith as clinical medicine</span>
+          <p>Regular religious attendance correlates with lower mortality and better mental-health markers in many cohort studies, yet selection and confounding absorb much of the gap: healthier, wealthier, more socially integrated people attend more consistently. When studies isolate social belonging—including dense secular clubs and civic associations—belonging accounts for most of the remaining benefit. Comfort is genuinely real; it is also what strong human communities supply, with incense optional.</p>
+        </div>
+      </article>
+
+      <!-- Mechanism IX -->
+      <article class="mechanism" id="exit">
+        <span class="mechanism-num">Mechanism IX</span>
+        <h3>Exit gets cheap in rich countries—yet globally, births outvote conversions</h3>
+        <p class="mechanism-lead">Two apparently opposite trends are happening simultaneously, and neither cancels the other. Across secure, high-income societies, religious affiliation is falling steeply down the generations; across the planet as a whole, fertility gaps are expanding the world’s largest religious populations faster than secular switching can shrink them.</p>
+        <p>First, the rich-country exit. According to Pew’s 2023–24 Religious Landscape Study, the share of U.S. adults identifying as Christian dropped from 78% in 2007 to 62%, while the religiously unaffiliated (“nones”) rose from 16% to 29% (with signs of a recent plateau since roughly 2019). Gallup’s church-membership measure fell from 70% in 1999 to the mid-40s percent by 2020–2023. Western Europe displays a similar slope, with Christians declining from 74.6% to 67.1% between 2010 and 2020 in Pew’s June 2025 accounting while the unaffiliated climbed to roughly a quarter.</p>
+        <p>Religious switching—not debate or mortality alone—drives this rich-world shift. Across 117 countries and territories (representing roughly 92% of the world population), Pew’s estimates for adults ages 18–54 show Christians losing a net 11.6 people per 100 raised in the faith (17.1 leaving versus 5.5 joining), while the unaffiliated post a net gain of 16.7 per 100 raised (24.2 joining versus 7.5 leaving). Wherever exit is legal and socially affordable, switching acts as a largely one-way valve.</p>
+
+        <figure class="figure">
+          <p class="figure-title">Three-quarters of humanity identifies with a religion, while Muslim growth outpaces every other group</p>
+          <p class="figure-sub">Global religious composition (2020) and decade shifts (2010–2020) from 2,700+ censuses and surveys. Source: Pew Research Center (June 2025). Note: revised measurement of China’s formal religious identity places the unaffiliated at 24.2% here versus ~16% in Pew’s 2015 series; do not splice vintages.</p>
+          <div class="pill-group" role="group" aria-label="Global religion chart view">
+            <button type="button" class="pill-btn" data-world-mode="share" aria-pressed="true">2020 World Share (%)</button>
+            <button type="button" class="pill-btn" data-world-mode="change" aria-pressed="false">2010–2020 Share Shift (pp)</button>
+            <button type="button" class="pill-btn" data-world-mode="headcount" aria-pressed="false">2010–2020 Net Change (M, Top 5)</button>
+          </div>
+          <div class="canvas-wrap"><canvas id="chartWorld" aria-label="Horizontal bar chart of global religious composition in 2020 and 2010 to 2020 demographic changes"></canvas></div>
+          <figcaption>In 2020, 75.8% of humanity identified with a religion: Christians 2.27B (28.8%), Muslims 2.02B (25.6%), Hindus 1.18B (14.9%), Buddhists 0.32B (4.1%), other religions 2.2%, and Jews 14.8M (0.2%), alongside 1.91B unaffiliated (24.2%). Between 2010 and 2020, Muslims added 347M people—more than all other religions combined—while Buddhists were the only major group to decline (−19M).</figcaption>
+        </figure>
+
+        <p>Now consider the countervailing force. Globally, the unaffiliated are older and have fewer children—a total fertility rate of 1.7 children per woman against a world average of 2.5 in 2010–2015 (Pew’s 2015 vintage)—heavily concentrated in low-fertility East Asia and Europe. Muslims (3.1) and Christians (2.7) stand well above replacement level (~2.1). Although every group’s fertility is projected to converge gradually over coming decades, the starting gaps and young age structures create enormous demographic momentum.</p>
+        <p>Keeping each Pew projection vintage strictly separate illustrates how consistent that momentum is. Under Pew’s older 2015 forty-year projection (2010–2050), the unaffiliated edge up slightly in headcount (1.13B to 1.23B) while <em>shrinking</em> in global share (16.4% to 13.2%), as Muslims rise from 23.2% to 29.7% and approach Christian parity by 2050. Under Pew’s newer 2026 projection vintage (2020–2070), that crossover arrives earlier and more sharply: Muslims overtake Christians around 2035 and reach roughly 3.6 billion (~36% of humanity) versus just under 3.0 billion Christians (~29%) by 2070, while the unaffiliated share falls from 24% to 17%—driven far less by religious revivals than by rapid aging and low birth rates across China and Europe.</p>
+
+        <figure class="figure">
+          <p class="figure-title">Fertility gaps of 1.5 children per woman reshape the map faster than conversion</p>
+          <p class="figure-sub">Total fertility rate (children per woman), 2010–2015, compared with the ~2.1 low-mortality replacement line. Source: Pew Research Center (2015 vintage).</p>
+          <div class="canvas-wrap compact"><canvas id="chartFertility" aria-label="Bar chart of total fertility rates by religious group from 2010 to 2015"></canvas></div>
+          <figcaption>Religious switching shifts tens of millions per decade in Western nations; fertility differentials move hundreds of millions worldwide. Buddhists (1.6) and the unaffiliated (1.7) sit below replacement and are aging—leaving growth dependent on adult recruitment, the hardest form of expansion.</figcaption>
+        </figure>
+
+        <div class="table-panel">
+          <div class="table-header">
+            <p class="figure-title">Global religious landscape: sortable reference ledger</p>
+            <p class="figure-sub">Click any column header to sort. Pew 2025 census figures and Pew 2015 fertility rates are kept in separate, explicitly dated columns so distinct measurement vintages are never spliced.</p>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table sortable-table" id="demoTable">
+              <thead>
+                <tr>
+                  <th class="sortable" tabindex="0" data-type="text" aria-sort="none">Group <span class="sort-icon">↕</span></th>
+                  <th class="sortable num" tabindex="0" data-type="num" aria-sort="descending">2020 Share (%) <span class="sort-icon">▼</span></th>
+                  <th class="sortable num" tabindex="0" data-type="num" aria-sort="none">2020 Pop. (M) <span class="sort-icon">↕</span></th>
+                  <th class="sortable num" tabindex="0" data-type="num" aria-sort="none">2010–20 Shift (pp) <span class="sort-icon">↕</span></th>
+                  <th class="sortable num" tabindex="0" data-type="num" aria-sort="none">2010–20 Net (M) <span class="sort-icon">↕</span></th>
+                  <th class="sortable num" tabindex="0" data-type="num" aria-sort="none">Fertility 2010–15 <span class="sort-icon">↕</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Christians</strong></td>
+                  <td class="num" data-val="28.8">28.8%</td>
+                  <td class="num" data-val="2270">2,270</td>
+                  <td class="num val-neg" data-val="-1.8">−1.8</td>
+                  <td class="num val-pos" data-val="122">+122</td>
+                  <td class="num" data-val="2.7">2.7</td>
+                </tr>
+                <tr>
+                  <td><strong>Muslims</strong></td>
+                  <td class="num" data-val="25.6">25.6%</td>
+                  <td class="num" data-val="2020">2,020</td>
+                  <td class="num val-pos" data-val="1.8">+1.8</td>
+                  <td class="num val-pos" data-val="347">+347</td>
+                  <td class="num" data-val="3.1">3.1</td>
+                </tr>
+                <tr>
+                  <td><strong>Unaffiliated</strong></td>
+                  <td class="num" data-val="24.2">24.2%</td>
+                  <td class="num" data-val="1910">1,910</td>
+                  <td class="num val-pos" data-val="0.9">+0.9</td>
+                  <td class="num val-pos" data-val="270">+270</td>
+                  <td class="num" data-val="1.7">1.7</td>
+                </tr>
+                <tr>
+                  <td><strong>Hindus</strong></td>
+                  <td class="num" data-val="14.9">14.9%</td>
+                  <td class="num" data-val="1180">1,180</td>
+                  <td class="num val-neg" data-val="-0.1">−0.1</td>
+                  <td class="num val-pos" data-val="126">+126</td>
+                  <td class="num" data-val="2.4">2.4</td>
+                </tr>
+                <tr>
+                  <td><strong>Buddhists</strong></td>
+                  <td class="num" data-val="4.1">4.1%</td>
+                  <td class="num" data-val="320">320</td>
+                  <td class="num val-neg" data-val="-0.8">−0.8</td>
+                  <td class="num val-neg" data-val="-19">−19</td>
+                  <td class="num" data-val="1.6">1.6</td>
+                </tr>
+                <tr>
+                  <td><strong>Other religions</strong></td>
+                  <td class="num" data-val="2.2">2.2%</td>
+                  <td class="num" data-val="170">~170</td>
+                  <td class="num" data-val="0.0">0.0</td>
+                  <td class="num" data-val="-9999">—</td>
+                  <td class="num" data-val="-9999">—</td>
+                </tr>
+                <tr>
+                  <td><strong>Jews</strong></td>
+                  <td class="num" data-val="0.2">0.2%</td>
+                  <td class="num" data-val="14.8">14.8</td>
+                  <td class="num" data-val="0.0">0.0</td>
+                  <td class="num" data-val="-9999">—</td>
+                  <td class="num" data-val="2.3">2.3</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">Columns 2–5: Pew Research Center (June 2025), 2010–2020 global accounting (world total affiliated: 75.8%). Column 6: Pew Research Center (2015 vintage), children per woman, 2010–2015 (world average: 2.5).</div>
+        </div>
+
+        <p>The emerging map is geographic rather than civilizational. In high-security welfare states, belief softens, exit rises, and churches contract toward voluntary clubs. In high-fertility regions, affiliation is inherited, exit remains costly, and the world’s largest religious populations expand largely by default. What religion becomes over the next half-century—privatized wellness spirituality in Stockholm and Houston, state-managed religion in Beijing and Riyadh, rapid Pentecostal growth in Lagos and São Paulo—will turn less on philosophical arguments than on who has children, who may leave freely, and which state collects the tax equivalent of the tithe.</p>
+        <div class="failure-box">
+          <span class="failure-label">Failure mode — Premature victory laps from either side</span>
+          <p>“Religion is dying” mistakes a Western generational trend for a global law—an error the fertility data refutes immediately. “Religion is eternal” mistakes global resilience for institutional stasis: church authority, weekly practice, and metaphysical confidence have dropped sharply across the entire rich world within living memory, and no tradition that ignored that reality retained its youth. Mechanisms I through VIII never stopped working; modernity simply changed the price of every one of them.</p>
+        </div>
+      </article>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="conflicts">
+      <h2><span class="section-index">Open disputes</span>Where researchers still disagree</h2>
+      <p>The table below isolates the seven fault lines where serious scholars remain divided. Filter by domain or click any column header to reorder.</p>
+
+      <div class="table-panel">
+        <div class="table-header">
+          <p class="figure-title">Active scholarly controversies and what survives scrutiny</p>
+          <p class="figure-sub">Seven unresolved debates across archaeology, cognitive science, psychology, and demography.</p>
+          <div class="pill-group" role="group" aria-label="Filter disputes by domain">
+            <button type="button" class="pill-btn" data-conflict-filter="all" aria-pressed="true">All (7)</button>
+            <button type="button" class="pill-btn" data-conflict-filter="origins" aria-pressed="false">Origins &amp; History (3)</button>
+            <button type="button" class="pill-btn" data-conflict-filter="behavior" aria-pressed="false">Behavior &amp; Society (2)</button>
+            <button type="button" class="pill-btn" data-conflict-filter="modern" aria-pressed="false">Modernity &amp; Policy (2)</button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table sortable-table" id="conflictsTable">
+            <thead>
+              <tr>
+                <th class="sortable" tabindex="0" data-type="text" aria-sort="none">Question <span class="sort-icon">↕</span></th>
+                <th class="sortable" tabindex="0" data-type="text" aria-sort="none">Domain <span class="sort-icon">↕</span></th>
+                <th class="sortable" tabindex="0" data-type="text" aria-sort="none">One side <span class="sort-icon">↕</span></th>
+                <th class="sortable" tabindex="0" data-type="text" aria-sort="none">Other side <span class="sort-icon">↕</span></th>
+                <th class="sortable" tabindex="0" data-type="text" aria-sort="none">What survives <span class="sort-icon">↕</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-domain="origins">
+                <td><strong>Do moralizing gods cause large societies?</strong></td>
+                <td><span class="tag-badge">Origins &amp; History</span></td>
+                <td>Norenzayan’s Big Gods hypothesis: watching, punishing deities enable anonymous stranger cooperation; early priming experiments seemed supportive.</td>
+                <td>Whitehouse et al. (2019), even after 2021 retraction and 2022 retake: complexity rises first; Beheim et al. (2021): recoding 61% missing data as absences drove the 2019 result.</td>
+                <td>Unresolved causal arrow, robust correlation. Standardized ritual precedes moralizing doctrine; interstate competition likely drives much of the link.</td>
+              </tr>
+              <tr data-domain="origins">
+                <td><strong>Was there a synchronized Axial Age?</strong></td>
+                <td><span class="tag-badge">Origins &amp; History</span></td>
+                <td>Jaspers, Bellah, Eisenstadt: a synchronized 800–200 BCE pivot toward transcendent universal ethics across Eurasia.</td>
+                <td>Systematic comparative testing: traits appear earlier, later, and unevenly; women and enslaved people remained excluded from nearly every “breakthrough.”</td>
+                <td>Multiple local axial moments under shared scale pressure—states outgrowing kin morality. Keep the pattern; drop the single birthday.</td>
+              </tr>
+              <tr data-domain="origins">
+                <td><strong>Did monumental ritual precede agriculture?</strong></td>
+                <td><span class="tag-badge">Origins &amp; History</span></td>
+                <td>Schmidt on Göbekli Tepe: hunter-gatherer cult center where religion arrived first and pulled farming along.</td>
+                <td>Banning and later excavation: domestic debris, thousands of grinding stones, cultivation-adjacent residence; no clean single starting point.</td>
+                <td>Co-evolution. Ritual feasting and cereal processing scaled together in a feedback loop; single-arrow accounts outrun the stratigraphy.</td>
+              </tr>
+              <tr data-domain="behavior">
+                <td><strong>Does religion make people more generous?</strong></td>
+                <td><span class="tag-badge">Behavior &amp; Society</span></td>
+                <td>Shariff et al. (2016) meta-analysis (93 studies): religious priming raises prosocial behavior, <em>g</em> ≈ 0.27.</td>
+                <td>Preregistered replications and bias corrections: dictator-game priming ≈ 0; reliable effect shrinks to explicit priming among existing believers (<em>g</em> ≈ 0.2).</td>
+                <td>Bounded prosociality is solid: strong in-group sacrifice (commune survival), weak stranger generosity, and occasional out-group hostility.</td>
+              </tr>
+              <tr data-domain="behavior">
+                <td><strong>Is institutional strictness strength or pathology?</strong></td>
+                <td><span class="tag-badge">Behavior &amp; Society</span></td>
+                <td>Iannaccone, Sosis: costly demands screen out free-riders; strict religious communes outlast lax ones by multiples.</td>
+                <td>Costs fall heaviest on women, the poor, and the young; strictness also correlates with abuse concealment and punitive exit barriers.</td>
+                <td>Both. Costly signaling explains organizational durability, not moral worth. A loyalty filter rewards institutions willing to raise the price of leaving.</td>
+              </tr>
+              <tr data-domain="modern">
+                <td><strong>Is the world secularizing?</strong></td>
+                <td><span class="tag-badge">Modernity &amp; Policy</span></td>
+                <td>High-income cohorts: Christian share and practice declining across generations; switching runs heavily toward non-affiliation.</td>
+                <td>Global demography: unaffiliated fertility 1.7 vs. Muslims 3.1; Pew projections show unaffiliated global share falling to 2050 (2015 vintage) and 2070 (2026 vintage).</td>
+                <td>Secularization is regional and reversible by fertility. Both trends are true because they describe different populations; any one-line verdict misleads.</td>
+              </tr>
+              <tr data-domain="modern">
+                <td><strong>Is religion compatible with science and pluralism?</strong></td>
+                <td><span class="tag-badge">Modernity &amp; Policy</span></td>
+                <td>Believer-led hospitals, universities, abolition, and civil-rights movements; pluralist states built partly by religious actors.</td>
+                <td>Blasphemy laws in 79 states and apostasy laws in 22 (2019 Pew tally); historical heresy executions, sexual criminalization, and colonial erasure.</td>
+                <td>Enforcement, not essence, is the decisive variable: voluntary belief builds schools and clubs; state-enforced belief builds police. Judge the exit price.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p>Look at what this table reveals. The most durable findings are not the contested causal arrows. Easy-to-acquire god-concepts, synchronous ritual bonding, costly commitment, textual rent-seeking, imperial adoption, policing of sex and exit, demand rising with insecurity, and demographic momentum recur across continents and mutually hostile creeds. Causal arrows vary with terrain; mechanisms that survive translation across foraging, agrarian, and industrial settings are the closest thing this subject has to laws.</p>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="numbers">
+      <h2><span class="section-index">Interactive model</span>Test demographic momentum yourself</h2>
+      <p>Pew’s demographic lesson becomes unmistakable once you test compounding directly. Choose a starting population, a net annual growth rate (births minus deaths plus net switching), and a time horizon. A 1–2 percentage-point annual edge looks invisible after five years and decisive after forty—explaining why birth cohorts routinely outvote switching headlines.</p>
+
+      <div class="sim-card">
+        <h3>Demographic momentum simulator</h3>
+        <p class="figure-sub">Load a real-world benchmark or drag the sliders to inspect compounding over 5 to 60 years.</p>
+        <div class="pill-group" role="group" aria-label="Simulator presets">
+          <button type="button" class="pill-btn" data-preset="2020,1.8,40">Muslim 2010–20 pace (+1.8%)</button>
+          <button type="button" class="pill-btn" data-preset="2270,0.6,40">Christian 2010–20 pace (+0.6%)</button>
+          <button type="button" class="pill-btn" data-preset="1910,1.5,40">Unaffiliated 2010–20 (+1.5%)</button>
+          <button type="button" class="pill-btn" data-preset="320,-0.6,40">Buddhists 2010–20 (−0.6%)</button>
+        </div>
+
+        <div class="sim-sliders">
+          <div class="slider-row">
+            <label for="simBase"><span>Starting population</span><span class="slider-val"><span id="simBaseVal">1,000</span> million</span></label>
+            <input type="range" id="simBase" min="10" max="3000" step="10" value="1000">
+          </div>
+          <div class="slider-row">
+            <label for="simRate"><span>Net annual growth rate (fertility − mortality ± switching)</span><span class="slider-val" id="simRateVal">+1.5%</span></label>
+            <input type="range" id="simRate" min="-2.0" max="4.0" step="0.1" value="1.5">
+          </div>
+          <div class="slider-row">
+            <label for="simYears"><span>Horizon</span><span class="slider-val"><span id="simYearsVal">40</span> years</span></label>
+            <input type="range" id="simYears" min="5" max="60" step="1" value="40">
+          </div>
+        </div>
+
+        <div class="sim-metrics" aria-live="polite">
+          <div class="sim-metric">
+            <div class="sim-metric-label">Projected population</div>
+            <div class="sim-metric-val highlight" id="metricFinal">1,814M</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">Net change</div>
+            <div class="sim-metric-val" id="metricDelta">+814M</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">Multiple</div>
+            <div class="sim-metric-val" id="metricMult">1.81×</div>
+          </div>
+          <div class="sim-metric">
+            <div class="sim-metric-label" id="metricPaceLabel">Doubling time</div>
+            <div class="sim-metric-val" id="metricPace">46.6 yrs</div>
+          </div>
+        </div>
+
+        <p class="sim-summary" id="simOut"></p>
+        <p class="muted-note">Model formula: <code>value × (1 + rate)<sup>years</sup></code>. Real populations converge in fertility, age out of peak childbearing, and experience wars, migration, and policy shocks. Treat this as a compounding intuition check rather than a forecast—Pew’s own 2015 and 2025/2026 vintages differ chiefly because fertility trajectories and China’s measurement changed.</p>
+      </div>
+
+      <figure class="figure">
+        <p class="figure-title">A 1.5% annual growth edge looks negligible for a decade, then separates decisively</p>
+        <p class="figure-sub">Indexed trajectory from 100 units over 40 years: steady linear addition (+1 unit/year) versus compounding growth (+1.5%/year, roughly the annual pace advantage driving long-run religious share shifts).</p>
+        <div class="canvas-wrap compact"><canvas id="chartCurve" aria-label="Line chart comparing linear addition of 1 unit per year against 1.5 percent annual compounding over 40 years"></canvas></div>
+        <figcaption>For roughly the first ten years, the two curves stay nearly indistinguishable. By year forty, compounding reaches 181 versus 140 for linear addition—a 41-point spread built entirely from reinvested demographic momentum.</figcaption>
+      </figure>
+    </section>
+
+    <hr class="section-divider">
+
+    <section id="refs">
+      <h2><span class="section-index">Sources &amp; vintages</span>References</h2>
+      <p class="muted-note" style="margin-bottom: 18px;">Demographic estimates are cited by published Pew Research Center vintage and are never spliced across incompatible China measurement series. Retracted studies, failed replications, and contested excavations are flagged inline.</p>
+      <ol class="refs-list">
+        <li>Pew Research Center (June 9, 2025). <em>How the Global Religious Landscape Changed From 2010 to 2020</em> (2,700+ censuses and surveys): 2020 shares (Christians 28.8%, Muslims 25.6%, unaffiliated 24.2%, Hindus 14.9%, Buddhists 4.1%, other 2.2%, Jews 0.2%; total affiliated 75.8%); 2010–2020 net headcount changes (Muslims +347M, unaffiliated +270M, Hindus +126M, Christians +122M, Buddhists −19M); China <em>zongjiao</em> measurement revision raising the 2010 unaffiliated baseline from 16% to 23.3%.</li>
+        <li>Pew Research Center (2015). <em>The Future of World Religions: Population Growth Projections, 2010–2050</em>: 2010–2015 total fertility rates (Muslims 3.1, Christians 2.7, world 2.5, Hindus 2.4, Jews 2.3, unaffiliated 1.7, Buddhists 1.6) and 2015-vintage 2050 projections (unaffiliated 16.4% → 13.2% share; Muslims 23.2% → 29.7%). Pew Research Center (Nov. 2026). <em>The Future of World Religions: Population Growth Projections, 2020–2070</em>: Muslims projected to overtake Christians around 2035 and reach ~3.6B (~36%) vs. ~3.0B Christians (~29%) by 2070, with unaffiliated falling from 24.2% to 17.0%.</li>
+        <li>Pew Research Center (2025). <em>2023–24 Religious Landscape Study</em>: U.S. Christians 78% (2007) → 62%, unaffiliated 16% → 29%, with a recent plateau since ~2019; global religious switching across 117 countries and territories (adults ages 18–54, ~92% of world population: Christians −11.6 net per 100 raised [17.1 leaving, 5.5 joining], unaffiliated +16.7 net per 100 raised [24.2 joining, 7.5 leaving]). Gallup church membership: 70% (1999) → mid-40s% (2020–2023).</li>
+        <li>Norenzayan, A. (2013). <em>Big Gods: How Religion Transformed Cooperation and Conflict</em>. Princeton University Press.</li>
+        <li>Whitehouse, H. et al. (2019). “Complex societies precede moralizing gods throughout world history.” <em>Nature</em> — <strong>retracted 2021</strong>; Beheim, B. et al. (2021). “Treatment of missing data determined conclusions regarding moralizing gods.” <em>Nature</em> Matters Arising (61%, <em>n</em> = 490 outcome observations missing and recoded as zeros); Whitehouse, H. et al. (2022/2023), expanded review and “retake” arguing the original sequence survives revised coding; Watts, J. et al. (2015), “Broad supernatural punishment but not moralizing high gods precede the evolution of political complexity in Austronesia,” <em>Proceedings of the Royal Society B</em>.</li>
+        <li>Boyer, P. (2001). <em>Religion Explained</em>; Barrett, J. L. (2004). <em>Why Would Anyone Believe in God?</em>; Kelemen, D. (2004) on childhood promiscuous teleology; Guthrie, S. (1993). <em>Faces in the Clouds</em>; Andersen, M. (2017) and related critiques noting that HADD as a discrete cognitive module lacks decisive direct confirmation.</li>
+        <li>Schmidt, K. (2012) on Göbekli Tepe as a hunter-gatherer cult center; Banning, E. B. (2011; 2023) and recent excavation syntheses on domestic activity, grinding equipment, and limits of the “temple first” causal claim (monumental enclosures c. 9600–8800 BCE).</li>
+        <li>Sosis, R. &amp; Bressler, E. R. (2003). “Cooperation and Commune Longevity: A Test of the Costly Signaling Theory of Religion.” <em>Cross-Cultural Research</em> 37(2): 211–239 (<em>n</em> = 83 communes: 30 religious, 53 secular; median 25 vs. 5 years, mean 35.6 vs. 7.7 years; 7.0 vs. 3.0 mean costly requirements; <em>R</em>² = 0.38 within religious communes only). Iannaccone, L. R. (1992/1994) on why strict churches are strong.</li>
+        <li>Shariff, A. F. et al. (2016). “Religious Priming: A Meta-Analysis With a Focus on Prosociality.” <em>Personality and Social Psychology Review</em> (93 studies; 25 prosocial studies <em>g</em> ≈ 0.27, bias-corrected ≈ 0.18); Gomes, C. M. &amp; McCullough, M. E. (2015) preregistered dictator-game replication finding null priming; van Elk, M. et al. (2015) on publication bias.</li>
+        <li>Norris, P. &amp; Inglehart, R. (2004/2011). <em>Sacred and Secular</em>; Höllinger, F. &amp; Muckenhuber, J. (2019) multilevel re-examination (strong country-level association, modest individual-level effect); Pew Research Center (2018), “Why Do Levels of Religious Observance Vary by Age and Country?”</li>
+        <li>Jaspers, K. (1949). <em>The Origin and Goal of History</em>; Bellah, R. N. &amp; Joas, H. (eds.) (2012). <em>The Axial Age and Its Consequences</em>; comparative Seshat and historical assessments (2018–2023) finding recurring scale-driven “axial moments” rather than a single synchronized Eurasian era.</li>
+        <li>Pew Research Center (2022). Government restrictions analysis (2019 data): blasphemy laws in 79 of 198 countries and territories (40%), apostasy laws in 22, and death penalty available for blasphemy or apostasy in roughly a dozen jurisdictions under codified or uncodified religious law.</li>
+      </ol>
+      <p class="muted-note" style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line);">This monograph is general educational synthesis on the cognitive science, archaeology, history, and demography of religion. It endorses no creed and refutes none, and it leaves retractions, contested sites, and incompatible survey vintages visible rather than smoothing them away.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. Reading Comfort Bar (Theme & Font Size) ---------- */
+  var root = document.documentElement;
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-btn]'));
+  var fontSizes = [15.5, 16.5, 17.5, 19.0, 20.5];
+  var fontLabels = ['89%', '94%', '100%', '109%', '117%'];
+  var fontIdx = 2;
+
+  function readStorage(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+  }
+  function writeStorage(key, val) {
+    try { localStorage.setItem(key, val); } catch (e) {}
+  }
+
+  function applyFont(idx) {
+    fontIdx = Math.max(0, Math.min(fontSizes.length - 1, idx));
+    root.style.setProperty('--body-size', fontSizes[fontIdx] + 'px');
+    document.getElementById('fontLabel').textContent = fontLabels[fontIdx];
+    writeStorage('eor_font_idx', String(fontIdx));
+  }
+
+  function cssVar(name) {
+    return getComputedStyle(root).getPropertyValue(name).trim();
+  }
+
+  var rebuildCallbacks = [];
+
+  function applyTheme(theme) {
+    if (['light', 'sepia', 'dark'].indexOf(theme) === -1) theme = 'light';
+    root.setAttribute('data-theme', theme);
+    themeBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-btn') === theme ? 'true' : 'false');
+    });
+    writeStorage('eor_theme', theme);
+    rebuildCallbacks.forEach(function (fn) { fn(); });
+  }
+
+  var savedFont = parseInt(readStorage('eor_font_idx', '2'), 10);
+  applyFont(isNaN(savedFont) ? 2 : savedFont);
+
+  var savedTheme = readStorage('eor_theme', 'light');
+  root.setAttribute('data-theme', savedTheme);
+  themeBtns.forEach(function (btn) {
+    btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-btn') === savedTheme ? 'true' : 'false');
+    btn.addEventListener('click', function () { applyTheme(btn.getAttribute('data-theme-btn')); });
+  });
+
+  document.getElementById('fontDown').addEventListener('click', function () { applyFont(fontIdx - 1); });
+  document.getElementById('fontUp').addEventListener('click', function () { applyFont(fontIdx + 1); });
+
+  /* ---------- 2. Progress Bar & Scroll-Spy TOC ---------- */
+  var progressEl = document.getElementById('progress');
+  window.addEventListener('scroll', function () {
+    var h = document.documentElement;
+    var pct = h.scrollTop / (h.scrollHeight - h.clientHeight || 1);
+    progressEl.style.width = Math.min(100, Math.max(0, pct * 100)) + '%';
+  }, { passive: true });
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-rail .toc-list a'));
+  var trackedIds = tocLinks.map(function (a) { return a.getAttribute('href').slice(1); });
+  var trackedEls = trackedIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+
+  function setActiveToc(id) {
+    tocLinks.forEach(function (a) {
+      var match = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', match);
+      if (match) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  if ('IntersectionObserver' in window && trackedEls.length) {
+    var visibleMap = {};
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        visibleMap[entry.target.id] = entry.isIntersecting;
+      });
+      for (var i = 0; i < trackedEls.length; i++) {
+        if (visibleMap[trackedEls[i].id]) {
+          setActiveToc(trackedEls[i].id);
+          return;
+        }
+      }
+    }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+    trackedEls.forEach(function (el) { observer.observe(el); });
+    setActiveToc('thesis');
+  }
+
+  /* Close mobile TOC when a link is selected */
+  var mobileToc = document.querySelector('.mobile-toc');
+  if (mobileToc) {
+    mobileToc.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { mobileToc.removeAttribute('open'); });
+    });
+  }
+
+  /* ---------- 3. Theme-Aware Chart.js Palette & Helpers ---------- */
+  function palette() {
+    return {
+      accent: cssVar('--accent'),
+      ochre: cssVar('--ochre'),
+      slate: cssVar('--slate-bar'),
+      ink: cssVar('--ink'),
+      muted: cssVar('--chart-tick'),
+      grid: cssVar('--chart-grid'),
+      surface: cssVar('--surface'),
+      line: cssVar('--line-strong')
+    };
+  }
+
+  function baseFont() {
+    return { family: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif", size: 12 };
+  }
+
+  /* --- Chart 1: Sosis & Bressler Communes --- */
+  (function () {
+    var mode = 'median';
+    var chart = null;
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-commune-mode]'));
+    var configs = {
+      median: { data: [25, 5], yMax: 30, yTitle: 'Median lifespan (years)', unit: ' years (median)' },
+      mean: { data: [35.6, 7.7], yMax: 42, yTitle: 'Mean lifespan (years)', unit: ' years (mean)' },
+      costs: { data: [7.0, 3.0], yMax: 9, yTitle: 'Average costly requirements', unit: ' costly requirements' }
+    };
+
+    function render() {
+      var p = palette();
+      var cfg = configs[mode];
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('chartCommune'), {
+        type: 'bar',
+        data: {
+          labels: ['Religious communes (n = 30)', 'Secular communes (n = 53)'],
+          datasets: [{
+            label: cfg.yTitle,
+            data: cfg.data,
+            backgroundColor: [p.accent, p.slate],
+            borderRadius: 4,
+            barPercentage: 0.52
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: p.ink,
+              titleColor: p.surface,
+              bodyColor: p.surface,
+              padding: 10,
+              callbacks: {
+                label: function (ctx) { return ' ' + ctx.parsed.y + cfg.unit; }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: cfg.yMax,
+              grid: { color: p.grid },
+              ticks: { color: p.muted, font: baseFont() },
+              title: { display: true, text: cfg.yTitle, color: p.muted, font: baseFont() }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: p.ink, font: baseFont() }
+            }
+          }
+        }
+      });
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-commune-mode');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        render();
+      });
+    });
+
+    render();
+    rebuildCallbacks.push(render);
+  })();
+
+  /* --- Chart 2: Pew 2025 Global Composition & Shifts --- */
+  (function () {
+    var mode = 'share';
+    var chart = null;
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-world-mode]'));
+
+    function render() {
+      var p = palette();
+      var labels, values, xMin, xMax, xTitle, bgColors;
+
+      if (mode === 'share') {
+        labels = ['Christians', 'Muslims', 'Unaffiliated', 'Hindus', 'Buddhists', 'Other religions', 'Jews'];
+        values = [28.8, 25.6, 24.2, 14.9, 4.1, 2.2, 0.2];
+        xMin = 0; xMax = 32;
+        xTitle = 'Share of world population, 2020 (%)';
+        bgColors = [p.accent, p.ochre, p.slate, p.accent, p.slate, p.slate, p.accent];
+      } else if (mode === 'change') {
+        labels = ['Muslims', 'Unaffiliated', 'Other religions', 'Jews', 'Hindus', 'Buddhists', 'Christians'];
+        values = [1.8, 0.9, 0.0, 0.0, -0.1, -0.8, -1.8];
+        xMin = -2.2; xMax = 2.2;
+        xTitle = 'Percentage-point change in global share, 2010–2020';
+        bgColors = values.map(function (v) { return v > 0 ? p.accent : (v < 0 ? p.ochre : p.slate); });
+      } else {
+        labels = ['Muslims', 'Unaffiliated', 'Hindus', 'Christians', 'Buddhists'];
+        values = [347, 270, 126, 122, -19];
+        xMin = -50; xMax = 380;
+        xTitle = 'Net population change, 2010–2020 (millions, 5 largest groups)';
+        bgColors = values.map(function (v) { return v >= 0 ? p.accent : p.ochre; });
+      }
+
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('chartWorld'), {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: xTitle,
+            data: values,
+            backgroundColor: bgColors,
+            borderRadius: 4,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: p.ink,
+              titleColor: p.surface,
+              bodyColor: p.surface,
+              padding: 10,
+              callbacks: {
+                label: function (ctx) {
+                  var v = ctx.parsed.x;
+                  if (mode === 'share') return ' ' + v.toFixed(1) + '% of world population (2020)';
+                  if (mode === 'change') return ' ' + (v > 0 ? '+' : '') + v.toFixed(1) + ' percentage points (2010–2020)';
+                  return ' ' + (v > 0 ? '+' : '') + v + ' million people (2010–2020)';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: mode === 'share',
+              min: xMin,
+              max: xMax,
+              grid: { color: p.grid },
+              ticks: { color: p.muted, font: baseFont() },
+              title: { display: true, text: xTitle, color: p.muted, font: baseFont() }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: p.ink, font: baseFont() }
+            }
+          }
+        }
+      });
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        mode = btn.getAttribute('data-world-mode');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        render();
+      });
+    });
+
+    render();
+    rebuildCallbacks.push(render);
+  })();
+
+  /* --- Chart 3: Pew 2015 Total Fertility Rate with 2.1 Replacement Line --- */
+  (function () {
+    var chart = null;
+
+    var replacementLinePlugin = {
+      id: 'replacementLine',
+      afterDatasetsDraw: function (c) {
+        var p = palette();
+        var yScale = c.scales.y;
+        var xScale = c.scales.x;
+        var yPos = yScale.getPixelForValue(2.1);
+        var ctx = c.ctx;
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([5, 4]);
+        ctx.strokeStyle = p.ochre;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(xScale.left, yPos);
+        ctx.lineTo(xScale.right, yPos);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = p.ochre;
+        ctx.font = '600 11px Inter, system-ui, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.fillText('Replacement (~2.1)', xScale.right - 4, yPos - 6);
+        ctx.restore();
+      }
+    };
+
+    function render() {
+      var p = palette();
+      var vals = [3.1, 2.7, 2.5, 2.4, 2.3, 1.7, 1.6];
+      var colors = vals.map(function (v, idx) {
+        if (idx === 2) return p.slate;
+        return v >= 2.1 ? p.accent : p.ochre;
+      });
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('chartFertility'), {
+        type: 'bar',
+        data: {
+          labels: ['Muslims', 'Christians', 'World avg.', 'Hindus', 'Jews', 'Unaffiliated', 'Buddhists'],
+          datasets: [{
+            label: 'Children per woman (2010–2015)',
+            data: vals,
+            backgroundColor: colors,
+            borderRadius: 4,
+            barPercentage: 0.64
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: p.ink,
+              titleColor: p.surface,
+              bodyColor: p.surface,
+              padding: 10,
+              callbacks: {
+                label: function (ctx) { return ' ' + ctx.parsed.y.toFixed(1) + ' children per woman'; }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 3.6,
+              grid: { color: p.grid },
+              ticks: { color: p.muted, font: baseFont() },
+              title: { display: true, text: 'Children per woman', color: p.muted, font: baseFont() }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: p.ink, font: baseFont() }
+            }
+          }
+        },
+        plugins: [replacementLinePlugin]
+      });
+    }
+
+    render();
+    rebuildCallbacks.push(render);
+  })();
+
+  /* --- Chart 4: Linear vs Compounding Curve --- */
+  (function () {
+    var chart = null;
+    var years = [], lin = [], comp = [];
+    for (var y = 0; y <= 40; y++) {
+      years.push(y);
+      lin.push(100 + y);
+      comp.push(Math.round(100 * Math.pow(1.015, y) * 10) / 10);
+    }
+
+    function render() {
+      var p = palette();
+      if (chart) chart.destroy();
+      chart = new Chart(document.getElementById('chartCurve'), {
+        type: 'line',
+        data: {
+          labels: years,
+          datasets: [
+            {
+              label: 'Compounding (+1.5% / yr)',
+              data: comp,
+              borderColor: p.accent,
+              backgroundColor: p.accent,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.15
+            },
+            {
+              label: 'Linear (+1 unit / yr)',
+              data: lin,
+              borderColor: p.ochre,
+              backgroundColor: p.ochre,
+              borderWidth: 2,
+              borderDash: [6, 4],
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              labels: {
+                usePointStyle: true,
+                color: p.ink,
+                font: baseFont(),
+                padding: 16
+              }
+            },
+            tooltip: {
+              backgroundColor: p.ink,
+              titleColor: p.surface,
+              bodyColor: p.surface,
+              padding: 10,
+              callbacks: {
+                title: function (items) { return 'Year ' + items[0].label; },
+                label: function (ctx) { return ' ' + ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(1); }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: p.muted, font: baseFont(), maxTicksLimit: 9 },
+              title: { display: true, text: 'Years elapsed', color: p.muted, font: baseFont() }
+            },
+            y: {
+              beginAtZero: true,
+              max: 200,
+              grid: { color: p.grid },
+              ticks: { color: p.muted, font: baseFont() },
+              title: { display: true, text: 'Indexed size (start = 100)', color: p.muted, font: baseFont() }
+            }
+          }
+        }
+      });
+    }
+
+    render();
+    rebuildCallbacks.push(render);
+  })();
+
+  /* ---------- 4. Sortable Tables & Conflict Filter ---------- */
+  function initSortableTable(table) {
+    var headers = Array.prototype.slice.call(table.querySelectorAll('th.sortable'));
+    var tbody = table.querySelector('tbody');
+
+    function sortBy(th, colIdx) {
+      var current = th.getAttribute('aria-sort');
+      var nextDir = current === 'ascending' ? 'descending' : 'ascending';
+      var type = th.getAttribute('data-type') || 'text';
+
+      headers.forEach(function (h) {
+        h.setAttribute('aria-sort', 'none');
+        var icon = h.querySelector('.sort-icon');
+        if (icon) icon.textContent = '↕';
+      });
+      th.setAttribute('aria-sort', nextDir);
+      var activeIcon = th.querySelector('.sort-icon');
+      if (activeIcon) activeIcon.textContent = nextDir === 'ascending' ? '▲' : '▼';
+
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+      rows.sort(function (a, b) {
+        var cellA = a.children[colIdx];
+        var cellB = b.children[colIdx];
+        if (type === 'num') {
+          var va = parseFloat(cellA.getAttribute('data-val'));
+          var vb = parseFloat(cellB.getAttribute('data-val'));
+          if (va === -9999 && vb === -9999) return 0;
+          if (va === -9999) return 1;
+          if (vb === -9999) return -1;
+          return nextDir === 'ascending' ? va - vb : vb - va;
+        }
+        var ta = cellA.textContent.trim().toLowerCase();
+        var tb = cellB.textContent.trim().toLowerCase();
+        return nextDir === 'ascending' ? ta.localeCompare(tb) : tb.localeCompare(ta);
+      });
+      rows.forEach(function (r) { tbody.appendChild(r); });
+    }
+
+    headers.forEach(function (th, idx) {
+      th.addEventListener('click', function () { sortBy(th, idx); });
+      th.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          sortBy(th, idx);
+        }
+      });
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll('table.sortable-table')).forEach(initSortableTable);
+
+  /* Conflict Table Domain Filter */
+  (function () {
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-conflict-filter]'));
+    var rows = Array.prototype.slice.call(document.querySelectorAll('#conflictsTable tbody tr'));
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var f = btn.getAttribute('data-conflict-filter');
+        btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        rows.forEach(function (tr) {
+          tr.style.display = (f === 'all' || tr.getAttribute('data-domain') === f) ? '' : 'none';
+        });
+      });
+    });
+  })();
+
+  /* ---------- 5. Demographic Momentum Simulator ---------- */
+  (function () {
+    var base = document.getElementById('simBase');
+    var rate = document.getElementById('simRate');
+    var yrs = document.getElementById('simYears');
+    var presetBtns = Array.prototype.slice.call(document.querySelectorAll('[data-preset]'));
+
+    function fmtInt(n) {
+      return Math.round(n).toLocaleString('en-US');
+    }
+
+    function updateSim() {
+      var v = parseFloat(base.value);
+      var rPct = parseFloat(rate.value);
+      var r = rPct / 100;
+      var y = parseInt(yrs.value, 10);
+
+      var rateStr = (rPct > 0 ? '+' : '') + rPct.toFixed(1) + '%';
+      document.getElementById('simBaseVal').textContent = fmtInt(v);
+      document.getElementById('simRateVal').textContent = rateStr;
+      document.getElementById('simYearsVal').textContent = String(y);
+
+      var mult = Math.pow(1 + r, y);
+      var finalPop = v * mult;
+      var delta = finalPop - v;
+
+      document.getElementById('metricFinal').textContent = fmtInt(finalPop) + 'M';
+      document.getElementById('metricDelta').textContent = (delta >= 0 ? '+' : '−') + fmtInt(Math.abs(delta)) + 'M';
+      document.getElementById('metricMult').textContent = mult.toFixed(2) + '×';
+
+      var paceLabel = document.getElementById('metricPaceLabel');
+      var paceVal = document.getElementById('metricPace');
+      if (Math.abs(r) < 0.0001) {
+        paceLabel.textContent = 'Doubling time';
+        paceVal.textContent = 'Stable';
+      } else if (r > 0) {
+        paceLabel.textContent = 'Doubling time';
+        paceVal.textContent = (Math.log(2) / Math.log(1 + r)).toFixed(1) + ' yrs';
+      } else {
+        paceLabel.textContent = 'Halving time';
+        paceVal.textContent = (Math.log(0.5) / Math.log(1 + r)).toFixed(1) + ' yrs';
+      }
+
+      document.getElementById('simOut').textContent =
+        'Starting from ' + fmtInt(v) + ' million at ' + rateStr + ' net annual growth, the cohort reaches ' +
+        fmtInt(finalPop) + ' million after ' + y + ' years (' + (delta >= 0 ? 'a gain of ' : 'a decline of ') +
+        fmtInt(Math.abs(delta)) + ' million, or ' + mult.toFixed(2) + '× its starting size).';
+    }
+
+    [base, rate, yrs].forEach(function (el) { el.addEventListener('input', updateSim); });
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var parts = btn.getAttribute('data-preset').split(',');
+        base.value = parts[0];
+        rate.value = parts[1];
+        yrs.value = parts[2];
+        presetBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        updateSim();
+      });
+    });
+
+    updateSim();
+  })();
+})();
+</script>
+</body>
+</html>

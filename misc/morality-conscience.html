@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-size="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morality and the Evolution of Conscience — Rules, Feelings, and Cooperation</title>
+<meta name="description" content="An evidence-based guide to morality and conscience: moral philosophy from Aristotle to Haidt, trolley problems and the Moral Machine, evolution of cooperation and punishment, development, culture, and global values data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('mc_theme');
+    var s = localStorage.getItem('mc_size');
+    if(t && ['light','sepia','dark'].indexOf(t) !== -1) document.documentElement.setAttribute('data-theme', t);
+    if(s && ['sm','md','lg','xl'].indexOf(s) !== -1) document.documentElement.setAttribute('data-size', s);
+  }catch(e){}
+})();
+</script>
+<style>
+:root,
+[data-theme="light"] {
+  --bg: #FAF9F7;
+  --surface: #FFFFFF;
+  --tint: #F3F1ED;
+  --ink: #1C1E21;
+  --muted: #5E6268;
+  --hairline: #E5E3DF;
+  --accent: #1E3A5F;
+  --accent-hover: #142945;
+  --accent-soft: #EDF1F6;
+  --ochre: #A16207;
+  --ochre-soft: #FAF3E3;
+  --slate: #64748B;
+  --slate-light: #CBD5E1;
+  --shadow: 0 1px 2px rgba(28, 30, 33, 0.04);
+  --chart-grid: rgba(28, 30, 33, 0.08);
+  --chart-navy: #1E3A5F;
+  --chart-ochre: #A16207;
+  --chart-slate: #64748B;
+  --chart-muted: #94A3B8;
+  --badge-fav-bg: #FAF3E3;
+  --badge-fav-ink: #7C4A03;
+  --badge-neu-bg: #EDF1F6;
+  --badge-neu-ink: #1E3A5F;
+  --badge-res-bg: #F3ECEB;
+  --badge-res-ink: #7A2E2E;
+}
+
+[data-theme="sepia"] {
+  --bg: #F5EFE2;
+  --surface: #FBF7EE;
+  --tint: #ECE4D3;
+  --ink: #241F19;
+  --muted: #5C5347;
+  --hairline: #DCD3C1;
+  --accent: #1B365D;
+  --accent-hover: #102442;
+  --accent-soft: #E5EAF0;
+  --ochre: #8C5305;
+  --ochre-soft: #F2E6CC;
+  --slate: #5F6875;
+  --slate-light: #C6BEB0;
+  --shadow: 0 1px 2px rgba(36, 31, 25, 0.05);
+  --chart-grid: rgba(36, 31, 25, 0.09);
+  --chart-navy: #1B365D;
+  --chart-ochre: #8C5305;
+  --chart-slate: #5F6875;
+  --chart-muted: #8A8175;
+  --badge-fav-bg: #EFE0BF;
+  --badge-fav-ink: #6B3F04;
+  --badge-neu-bg: #E1E7EF;
+  --badge-neu-ink: #1B365D;
+  --badge-res-bg: #EFE2DF;
+  --badge-res-ink: #742828;
+}
+
+[data-theme="dark"] {
+  --bg: #15181C;
+  --surface: #1D2127;
+  --tint: #242931;
+  --ink: #E8EAED;
+  --muted: #A4ABB5;
+  --hairline: #2F3640;
+  --accent: #82ADE0;
+  --accent-hover: #A4C5EC;
+  --accent-soft: #212C3B;
+  --ochre: #E2A93B;
+  --ochre-soft: #2C2517;
+  --slate: #94A3B8;
+  --slate-light: #475569;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  --chart-grid: rgba(232, 234, 237, 0.09);
+  --chart-navy: #82ADE0;
+  --chart-ochre: #E2A93B;
+  --chart-slate: #94A3B8;
+  --chart-muted: #64748B;
+  --badge-fav-bg: #312714;
+  --badge-fav-ink: #EBC16B;
+  --badge-neu-bg: #1F2C3D;
+  --badge-neu-ink: #9AC0EA;
+  --badge-res-bg: #332022;
+  --badge-res-ink: #E89A9A;
+}
+
+[data-size="sm"] { --body-size: 16px; }
+[data-size="md"] { --body-size: 17.5px; }
+[data-size="lg"] { --body-size: 19.25px; }
+[data-size="xl"] { --body-size: 21px; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Spectral", Georgia, "Times New Roman", serif;
+  font-size: var(--body-size, 17.5px);
+  line-height: 1.78;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--accent-hover); }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 2px;
+}
+
+/* Progress bar */
+.progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: transparent;
+  z-index: 60;
+  pointer-events: none;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.08s linear;
+}
+
+/* Top Reading Comfort Bar */
+.comfort-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.comfort-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 9px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.doc-tag {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comfort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.seg-group {
+  display: inline-flex;
+  background: var(--tint);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  font-weight: 600;
+}
+.size-btn {
+  min-width: 30px;
+  font-variant-numeric: tabular-nums;
+}
+.size-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.toc-mobile-btn {
+  display: none;
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Main two-column layout */
+.page-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 66ch);
+  gap: 56px;
+  justify-content: center;
+}
+
+/* Sticky Left TOC */
+nav.toc {
+  position: sticky;
+  top: 64px;
+  align-self: start;
+  padding: 36px 0 32px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  max-height: calc(100vh - 76px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.toc-heading {
+  margin: 0 0 12px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--ink);
+  padding-left: 11px;
+}
+.toc-group {
+  margin: 16px 0 4px;
+  padding-left: 11px;
+  font-weight: 600;
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+nav.toc a {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 8px 4px 10px;
+  border-left: 2px solid transparent;
+  border-radius: 0 4px 4px 0;
+  transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+}
+nav.toc a:hover {
+  color: var(--ink);
+  border-left-color: var(--hairline);
+}
+nav.toc a.active {
+  color: var(--accent);
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+
+/* Article Column */
+main {
+  min-width: 0;
+  padding: 44px 0 96px;
+}
+
+.doc-header {
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+h1 {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.9rem, 3.8vw, 2.65rem);
+  line-height: 1.16;
+  font-weight: 700;
+  letter-spacing: -0.024em;
+  margin: 0 0 16px;
+  color: var(--ink);
+}
+.dek {
+  font-size: 1.12rem;
+  line-height: 1.62;
+  color: var(--muted);
+  margin: 0 0 18px;
+}
+.meta-line {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+/* Headings & Prose */
+section {
+  scroll-margin-top: 68px;
+}
+h2 {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.48rem;
+  line-height: 1.28;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 56px 0 16px;
+  color: var(--ink);
+}
+section:first-of-type h2 { margin-top: 34px; }
+
+h3 {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.38;
+  font-weight: 600;
+  margin: 30px 0 10px;
+  color: var(--ink);
+}
+p {
+  margin: 0 0 17px;
+  text-align: left;
+}
+ul, ol {
+  margin: 0 0 20px;
+  padding-left: 24px;
+}
+li { margin-bottom: 9px; }
+
+/* KPI Strip */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 26px 0 30px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 15px 15px 14px;
+  box-shadow: var(--shadow);
+}
+.kpi-value {
+  display: block;
+  font-size: 1.52rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-card.accent-ochre .kpi-value { color: var(--ochre); }
+.kpi-label {
+  display: block;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.35;
+  margin-top: 6px;
+}
+.kpi-sub {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.35;
+  margin-top: 4px;
+}
+
+/* Landmark timeline mini-strip */
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 24px 0 26px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.milestone {
+  background: var(--tint);
+  border-radius: 7px;
+  padding: 12px 13px;
+}
+.milestone strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.milestone span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-top: 4px;
+}
+
+/* Callouts & Excerpts */
+.callout {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  margin: 26px 0;
+  border-radius: 0 8px 8px 0;
+}
+.callout.ochre {
+  background: var(--ochre-soft);
+  border-left-color: var(--ochre);
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout-title {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+.quote-block {
+  margin: 26px 0;
+  padding: 18px 22px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 8px 8px 0;
+  box-shadow: var(--shadow);
+}
+.quote-block blockquote {
+  margin: 0 0 10px;
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.quote-block cite {
+  display: block;
+  font-style: normal;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.48;
+}
+
+/* Figures & Charts */
+.figure {
+  margin: 30px 0;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  padding: 20px 22px 16px;
+  box-shadow: var(--shadow);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.figure-title {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.figure-sub {
+  margin: 0 0 16px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.canvas-wrap {
+  position: relative;
+  height: 280px;
+  width: 100%;
+}
+.canvas-wrap.compact { height: 240px; }
+.figure figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--hairline);
+  line-height: 1.5;
+}
+.stat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.stat-pill {
+  font-size: 0.78rem;
+  background: var(--tint);
+  color: var(--ink);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.stat-pill strong { color: var(--accent); font-weight: 600; }
+
+/* Tables */
+.table-block {
+  margin: 28px 0 32px;
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.table-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.table-caption {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.filter-btn:hover { color: var(--ink); border-color: var(--slate); }
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .filter-btn[aria-pressed="true"] {
+  color: #111418;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  min-width: 560px;
+}
+thead th {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--tint);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+th.sortable:hover { color: var(--ink); }
+.sort-ind {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.68rem;
+  opacity: 0.45;
+}
+th.sortable[aria-sort="ascending"] .sort-ind,
+th.sortable[aria-sort="descending"] .sort-ind {
+  opacity: 1;
+  color: var(--accent);
+}
+tbody td {
+  border-bottom: 1px solid var(--hairline);
+  padding: 11px 12px;
+  vertical-align: top;
+  color: var(--ink);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover td { background: color-mix(in srgb, var(--tint) 55%, transparent); }
+.badge {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.badge-fav { background: var(--badge-fav-bg); color: var(--badge-fav-ink); }
+.badge-neu { background: var(--badge-neu-bg); color: var(--badge-neu-ink); }
+.badge-res { background: var(--badge-res-bg); color: var(--badge-res-ink); }
+
+.table-note {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+/* Blueprint numbered list */
+.blueprint-list {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 28px;
+  counter-reset: bp;
+}
+.blueprint-list li {
+  counter-increment: bp;
+  position: relative;
+  padding: 13px 16px 13px 50px;
+  margin-bottom: 10px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+.blueprint-list li::before {
+  content: counter(bp);
+  position: absolute;
+  left: 14px;
+  top: 15px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+.blueprint-list strong {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Interactive Civic Diagnostic Tool */
+.diagnostic {
+  margin: 30px 0 32px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 9px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.diagnostic-head h3 {
+  margin: 0 0 4px;
+  font-size: 1.04rem;
+}
+.diagnostic-head p {
+  margin: 0 0 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.scenario-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.scenario-btn {
+  appearance: none;
+  border: 1px solid var(--hairline);
+  background: var(--tint);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.scenario-btn:hover { border-color: var(--accent); }
+.scenario-btn[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+[data-theme="dark"] .scenario-btn[aria-pressed="true"] { color: #111418; }
+
+.diag-checks {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.diag-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 12px;
+  background: var(--tint);
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.diag-check input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.diag-check strong { display: block; color: var(--ink); font-weight: 600; }
+.diag-check span { color: var(--muted); font-size: 0.8rem; }
+
+.diag-result {
+  border-top: 1px solid var(--hairline);
+  padding-top: 15px;
+  display: grid;
+  gap: 8px;
+}
+.diag-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.diag-verdict {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.diag-verdict.warn { color: var(--ochre); }
+.diag-meter {
+  flex: 1;
+  min-width: 140px;
+  max-width: 240px;
+  height: 7px;
+  background: var(--tint);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.diag-meter-fill {
+  height: 100%;
+  background: var(--accent);
+  width: 0;
+  transition: width 0.2s ease;
+}
+.diag-meter-fill.warn { background: var(--ochre); }
+.diag-summary {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* Sources */
+.divider {
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 48px 0 32px;
+}
+.src-note {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+.refs {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.62;
+  color: var(--muted);
+  padding-left: 22px;
+}
+.refs li { margin-bottom: 9px; }
+.refs em { color: var(--ink); }
+
+/* Mobile & Tablet Responsive */
+@media (max-width: 960px) {
+  .page-grid {
+    grid-template-columns: minmax(0, 66ch);
+    gap: 0;
+  }
+  .toc-mobile-btn { display: inline-flex; align-items: center; gap: 5px; }
+  nav.toc {
+    display: none;
+    position: static;
+    max-height: none;
+    padding: 18px 0 8px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  nav.toc.open { display: block; }
+  main { padding-top: 28px; }
+}
+
+@media (max-width: 680px) {
+  .comfort-inner { padding: 8px 16px; }
+  .doc-tag { display: none; }
+  .page-grid { padding: 0 18px; }
+  .kpi-strip, .milestones { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .figure { padding: 16px 14px 14px; }
+  .diagnostic { padding: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+@media print {
+  .progress-track, .comfort-bar, nav.toc, .filter-pills, .scenario-tabs { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; font-size: 11pt !important; }
+  .page-grid { display: block; max-width: 100%; padding: 0; }
+  main { padding: 0; }
+  .kpi-card, .figure, .table-wrap, .diagnostic, .blueprint-list li {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  a { color: #000000; text-decoration: underline; }
+}
+</style>
+</head>
+<body>
+<div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="comfort-bar" role="banner">
+  <div class="comfort-inner">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <button type="button" class="toc-mobile-btn" id="tocToggle" aria-expanded="false" aria-controls="tocNav">Contents</button>
+      <a href="../index.html" class="home-back-link" style="font:inherit;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;opacity:0.78;margin-right:0.75rem;white-space:nowrap;">&larr; Home</a><span class="doc-tag">Morality &amp; Conscience Guide · Rules, Feelings, Cooperation</span>
+    </div>
+    <div class="comfort-controls" aria-label="Reading comfort settings">
+      <div class="seg-group" role="group" aria-label="Color theme">
+        <button type="button" class="seg-btn" data-theme-set="light" aria-pressed="true">Light</button>
+        <button type="button" class="seg-btn" data-theme-set="sepia" aria-pressed="false">Sepia</button>
+        <button type="button" class="seg-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Text size">
+        <button type="button" class="seg-btn size-btn" id="fontDown" aria-label="Decrease text size">A&minus;</button>
+        <button type="button" class="seg-btn size-btn" id="fontUp" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="page-grid">
+  <nav class="toc" id="tocNav" aria-label="Table of contents">
+    <p class="toc-heading">Contents</p>
+    <a href="#what">What morality is</a>
+    <a href="#history">Schools of moral philosophy</a>
+    <a href="#intuition">Intuition first?</a>
+
+    <p class="toc-group">Dilemmas &amp; deep history</p>
+    <a href="#trolley">Trolley problems</a>
+    <a href="#evolution">Evolution of cooperation</a>
+    <a href="#punishment">Punishment and fairness</a>
+
+    <p class="toc-group">Development &amp; culture</p>
+    <a href="#development">Moral development</a>
+    <a href="#culture">Foundations and culture</a>
+    <a href="#gods">Moralizing gods, big societies</a>
+
+    <p class="toc-group">Evidence &amp; limits</p>
+    <a href="#evidence">What the data show</a>
+    <a href="#glance">Schools at a glance</a>
+    <a href="#limits">Hard cases &amp; limits</a>
+    <a href="#refs">Sources</a>
+  </nav>
+
+  <main id="content">
+    <header class="doc-header">
+      <h1>Morality and the evolution of conscience: rules, feelings, and cooperation</h1>
+      <p class="dek">Conscience feels like a voice. Experiments keep finding machinery underneath it: kinship arithmetic, reputation tracking, anger at cheaters, disgust at contamination, and reasoning that often arrives after the verdict. This guide follows that machinery from ancient virtue ethics to lost wallets in 355 cities.</p>
+      <p class="meta-line">
+        <span>Plain language, schools attributed, sample sizes stated</span>
+        <span>·</span>
+        <span>Data vintages: Moral Machine (2018), PNAS trolley study (2020), wallet field experiment (2019), Integrated Values Surveys</span>
+      </p>
+    </header>
+
+    <div class="kpi-strip" aria-label="Morality data highlights">
+      <div class="kpi-card accent-ochre">
+        <span class="kpi-value">51% vs 40%</span>
+        <span class="kpi-label">Lost wallets returned, money vs none</span>
+        <span class="kpi-sub">More than 17,000 wallets, 40 countries; big money reached 72% in 3 countries (Science 2019)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">39.61M</span>
+        <span class="kpi-label">Moral Machine decisions</span>
+        <span class="kpi-sub">233 countries and territories, 10 languages (Awad et al., Nature 2018)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">81% / 51%</span>
+        <span class="kpi-label">Switch vs footbridge sacrifice</span>
+        <span class="kpi-sub">Country averages, 70,000 participants in 42 countries (PNAS 2020)</span>
+      </div>
+      <div class="kpi-card accent-ochre">
+        <span class="kpi-value">74.2%</span>
+        <span class="kpi-label">Median "bribe never justifiable"</span>
+        <span class="kpi-sub">Median across 92 entities, Integrated Values Surveys labelled 2022</span>
+      </div>
+    </div>
+
+    <section id="what">
+      <h2>What morality is</h2>
+      <p>Morality is the set of norms people use to judge harm, fairness, loyalty, authority, and purity, plus the emotions that enforce them and the reasoning that explains them afterwards. The definition is deliberately untidy, because the phenomenon is. A philosopher's rule, a mother's rebuke, a stranger's insult over a herded insult in a laboratory corridor, and a population's answer on a values survey are all moral data, and they do not always agree with each other.</p>
+      <p>Three questions organize everything that follows. Where do moral judgments come from, reason, sentiment, evolved machinery, or culture? Why would evolution build conscience at all, given that caring about strangers looks expensive? And how much do the answers vary, across childhood, across cultures, and across the gap between what people say in surveys and what they do with a lost wallet?</p>
+
+      <div class="milestones" aria-label="Milestones in moral thought and research">
+        <div class="milestone"><strong>1785</strong><span>Kant publishes the <em>Groundwork</em>: duty, autonomy, and persons as ends.</span></div>
+        <div class="milestone"><strong>1964</strong><span>Hamilton gives kin selection its rule: rB &gt; C.</span></div>
+        <div class="milestone"><strong>2001</strong><span>Haidt argues intuition leads and reasoning follows.</span></div>
+        <div class="milestone"><strong>2018</strong><span>Moral Machine collects 39.61 million dilemma decisions worldwide.</span></div>
+      </div>
+
+      <div class="callout">
+        <p><span class="callout-title">Conscience, in working terms.</span> The felt pressure to conform to internalized norms, powered by guilt, shame, empathy, anger, and disgust, and explained to ourselves afterwards as principle. The explanations are not fake. They are also not usually the cause.</p>
+      </div>
+    </section>
+
+    <section id="history">
+      <h2>Schools of moral philosophy</h2>
+      <p>Aristotle's <em>Nicomachean Ethics</em> (late fourth century BCE) located morality in character. Virtue is a settled disposition hitting the mean between excess and deficiency, and <em>phronesis</em>, practical wisdom, deliberates well about particulars where no rule fully specifies the case. Confucian ethics in the <em>Analects</em> built the same insight relationally: <em>ren</em>, humaneness, realized through <em>lǐ</em>, ritual propriety learned until it becomes disposition. Neither tradition starts from act rules or outcome sums. Both start from what a cultivated person reliably does.</p>
+      <p>David Hume argued in the <em>Treatise</em> (1739 to 1740) that moral distinctions are not derived from reason alone. Reason finds facts and means and remains, in his famous phrase, the slave of the passions. Virtue and vice are marked by moral sentiments of approbation and disapproval felt from a comparatively impartial standpoint, with justice unusual among virtues in being artificial, a convention of property and promises sustained by usefulness. Hume also noticed the slide in moral systems from propositions linked by "is" to conclusions linked by "ought," and asked, in Treatise 3.1.1, how that deduction is justified. The is ought gap still stands at the entrance of every attempt to derive values from facts alone.</p>
+      <p>Immanuel Kant answered from the opposite pole in the <em>Groundwork</em> (1785). A good will is good without qualification, action has moral worth from duty rather than inclination or consequence, and the categorical imperative binds rational agents unconditionally. Its humanity formulation is the one quoted in every textbook:</p>
+
+      <div class="quote-block">
+        <blockquote>&ldquo;Act in such a way that you treat humanity, whether in your own person or the person of any other, never simply as a means but always at the same time as an end.&rdquo;</blockquote>
+        <cite>Kant, <em>Groundwork of the Metaphysics of Morals</em> (1785), 4:429, standard translation.</cite>
+      </div>
+
+      <p>Jeremy Bentham priced morality in happiness in 1789, intensity, duration, certainty, propinquity, fecundity, purity, and extent, the felicific calculus, each person to count for one. John Stuart Mill restated the Greatest Happiness Principle in 1863, added higher and lower pleasures judged by competent judges, and leaned on rights and secondary principles in ways later readers classify closer to rule utilitarianism. Act utilitarianism judges each act by its outcome in the instance. Rule utilitarianism judges by conformity to rules whose general acceptance maximizes utility, protecting promises and rights against case by case calculation, at the price of collapse and exception problems that critics press from both sides. Peter Singer carried equal consideration of interests to sentient beings, species membership alone counting for nothing, in <em>Animal Liberation</em> (1975) and <em>Practical Ethics</em> (1979).</p>
+      <p>Friedrich Nietzsche's <em>On the Genealogy of Morality</em> (1887) asked a different question: not which rule is correct, but where the values came from and what drives they serve. Master morality, on his genealogy, coined good for the noble and strong and bad for the low and weak. Slave morality, born of <em>ressentiment</em>, inverted the pairing and called the powerful evil while recasting humility and pity as good. Lawrence Kohlberg later scored children's moral reasoning up a six stage ladder from punishment avoidance to universal principles, and Carol Gilligan argued in <em>In a Different Voice</em> (1982) that the ladder misheard an ethic of care organized by responsibility and relationship, a critique later research softened into plural orientations found across genders. Underneath the schools sits the meta ethical split: moral realists hold that moral claims can be objectively true independent of attitudes, error theorists such as J. L. Mackie (1977) hold that ordinary moral thought presupposes an objective prescriptivity that does not exist, leaving all positive moral claims false and morality itself a useful invention.</p>
+    </section>
+
+    <section id="intuition">
+      <h2>Intuition first?</h2>
+      <p>Jonathan Haidt's social intuitionist model (2001) proposed that moral judgment usually arrives by fast automatic intuition, with conscious reasoning following after, serving mainly to justify positions to ourselves and others. The emotional dog wags its rational tail. His dumbfounding studies gave the model its signature demonstration: participants condemning a carefully harmless sibling incest vignette kept condemning it after every stated reason was removed by interviewers, some reduced to "I just know it's wrong."</p>
+      <p>The numbers need their definitions printed beside them. In Haidt, Björklund and Murphy (2000), 30 undergraduates called the incest scenario acceptable 20% of the time initially and 32% after pushback, against a Heinz dilemma control moving from 80% to 93%. Under the loose original coding, 68% maintained condemnation without surviving reasons. Royzman and colleagues (2023) added manipulation checks the original lacked: most participants never fully believed the act harmless, and under strict criteria, believes it harmless and holds harm free acts unobjectionable, only 1 of 53, 1.88%, counted as genuinely dumbfounded. Across eight vignettes the loose rate ranged from 7% to 60%. Intuition leading is supported. Unlimited dumbfounding, as a single percentage, is a definitional artifact. The honest chart labels all three numbers.</p>
+      <p>None of this makes reasoning decorative. People do change minds, laws do change, and arguments do persuade, slowly and socially. Haidt's claim, at its defensible core, is about order and usual function, not about impossibility. The tail sometimes wags the dog. It just rarely starts the wag.</p>
+    </section>
+    <section id="trolley">
+      <h2>Trolley problems and the Moral Machine</h2>
+      <p>Philippa Foot invented the runaway tram dilemma in 1967 to probe the doctrine of double effect: steer onto a track killing one to save five, against framing an innocent man to stop a riot. Judith Jarvis Thomson named it the trolley problem in 1976 and made the switch versus direct sacrifice contrast canonical in 1985. The puzzle was never about trams.</p>
+      <p>Survey answers split on contact and intention with remarkable stability. In Hauser and colleagues' Moral Sense Test (2007, disability excluded, denominator 2,646 across 120 countries, English speaking bias noted), 89% called turning the switch permissible and 11% called pushing a man off a footbridge permissible. Isolating intention alone, both cases mere switch throwing, harm intended as a means drew 56% approval against 72% for harm foreseen as a side effect. Cushman, Young and Hauser (2006) decomposed the pattern into three principles: action worse than omission, intended harm worse than foreseen harm, and personal force worse than impersonal. The trolley literature is those three dials being turned one at a time.</p>
+
+      <figure class="figure">
+        <p class="figure-title">Every country puts switch above loop above footbridge</p>
+        <p class="figure-sub">Share choosing sacrifice. Country level averages, 70,000 Moral Machine participants in 42 countries (Awad et al., PNAS 2020), with the earlier Hauser et al. (2007) web sample shown for separate comparison.</p>
+        <div class="canvas-wrap">
+          <canvas id="chartTrolley" role="img" aria-label="Grouped bar chart: PNAS 2020 sacrifice choice switch 81 percent, loop 72 percent, footbridge 51 percent; Hauser 2007 permissible switch 89 percent, footbridge 11 percent. Hauser and PNAS samples, wording, and eras differ and are not a trend line."></canvas>
+        </div>
+        <figcaption>Hauser (2007) asked whether the act was permissible in a self selected web sample. PNAS (2020) asked what the car should do in Moral Machine Classic mode, youth and gender skewed. Different studies, different questions. The shared finding is the ordering, switch over loop over footbridge, present in all 42 countries.</figcaption>
+      </figure>
+
+      <p>Joshua Greene's dual process studies gave the split a brain based story, at small scale. In the 2001 <em>Science</em> fMRI experiments, nine participants per experiment, personal dilemmas preferentially recruited medial prefrontal and posterior cingulate regions associated with emotion and social cognition, while impersonal dilemmas recruited dorsolateral prefrontal and parietal regions associated with working memory and abstract reasoning. Unconventional utilitarian answers to personal dilemmas took significantly longer, consistent with controlled cognition overriding an automatic veto. A 2004 follow up with 41 participants replicated the contrast. Nine person neuroscience is a hypothesis with pictures attached, and the follow up is what earns the picture its place here.</p>
+      <p>The Moral Machine scaled the question to the species. Awad and colleagues (2018) collected 39.61 million decisions across 233 countries and territories in ten languages. The strongest global preferences were sparing humans over animals, sparing more lives, and sparing the young, the young over old effect measured at ΔP = 0.49 in the primary text, more lives and humans over pets reported near 0.51 and 0.58 in secondary summaries of the figure. Babies, little girls, little boys, and pregnant women ranked most spared. Country clustering found a Western group, an Eastern group with much weaker young over old preference, and a Southern group with stronger young over old and higher status preference and weaker humans over pets preference, all on a self selected, young, educated, male skewed sample. It is the largest moral preference dataset ever collected. It is not a world vote.</p>
+    </section>
+
+    <section id="evolution">
+      <h2>Evolution of cooperation</h2>
+      <p>Conscience looks like a luxury evolution could not afford, right up until the arithmetic is written down. W. D. Hamilton (1964) showed altruism spreading when rB &gt; C, relatedness times benefit exceeding cost. Full siblings and parent offspring sit at r = 0.5, cousins at 0.125. Robert Trivers (1971) extended the logic to non kin: repeated interaction, partner recognition, and cheater detection make reciprocal helping pay, and he explicitly listed friendship, trust, gratitude, guilt, and moralistic aggression as the psychological regulators of that system.</p>
+      <p>Robert Axelrod and Hamilton (1981) ran the iterated prisoner's dilemma as a tournament: tit for tat, cooperate first then copy, won both rounds against strategies ranging from always defect to elaborate retaliation. Axelrod's gloss was that tit for tat is nice, retaliatory, forgiving, and clear. Later reanalyses add the caveats that matter: tit for tat is evolutionarily stable only when interaction is likely to continue, always defect never goes extinct, and under noise, generous variants beat strict copying because strict retaliation locks pairs into echoing feuds. Martin Nowak and Karl Sigmund (1998) removed the need to meet again: indirect reciprocity, I help you and somebody helps me, works when reputations are tracked by image scoring and the chance of knowing a reputation exceeds the cost to benefit ratio. Barclay and Willer (2007) found the human version in the lab, giving rose when a future partner could observe and choose, the top contributor chosen as partner 17 times in 18, competitive altruism with partner choice creating a biological market (Barclay 2013). Reputation, gossip, guilt, and shame are not decorations on this machinery. They are the machinery, felt from inside.</p>
+    </section>
+
+    <section id="punishment">
+      <h2>Punishment and fairness</h2>
+      <p>Fehr and Gächter put 240 students in four person public goods games, 20 tokens each, every token contributed returning 1.6 to the group, and a punishment technology costing 1 to subtract 3. Anonymous, reshuffled every round, no reputation to gain. Cooperation without punishment decayed until 58.9% contributed nothing in the final no punishment period. With punishment available, 38.9% contributed the full 20 and 77.8% contributed at least 15 in the final period. About 84% punished at least once, and 74% of punishment acts were above average contributors targeting below average ones, scaling with the size of the free ride. Gintis and colleagues named the disposition strong reciprocity in 2003: cooperate, and punish norm violators at personal cost with no plausible repayment. The open problem sits in the name of the experiment tradition: who punishes the non punishers, and what pays for punishment itself in the long run, remains contested rather than solved.</p>
+      <p>Fairness norms vary wider than textbook averages suggest. Henrich and colleagues in 15 small scale societies found mean ultimatum offers from 26% (Machiguenga) to 58% (Lamelara), against an industrial student mean near 44%. Rejection of offers under 20% ran from 0% in several societies to near total on tiny samples elsewhere, with the Au and Gnau rejecting hyper fair offers over 50% about as often as unfair ones. There is no universal rejection rate to quote. The WEIRD audit behind the warning is Henrich, Heine and Norenzayan (2010): in top psychology journals 2003 to 2007, 68% of subjects were American and 96% from Western industrialized countries comprising 12% of world population, with the rest of the world still accounting for only 5 to 8% of participants in the 2024 update. Most moral psychology is a local ethnography with global ambitions, and the better studies now say so in the abstract.</p>
+    </section>
+    <section id="development">
+      <h2>Moral development: babies, stages, and domains</h2>
+      <p>Hamlin, Wynn and Bloom (2007) reported infants of six and ten months preferring a puppet that helped a climber over one that hindered it, a result marketed as innate morality in miniature. The replication history is a model of how the field now grades itself. Scarf and colleagues (2012) showed bouncing and collision associations could flip the choice. Salvadori and colleagues (2015) replicated at 62.5% and then 50%, neither significant, against 75% in the original box paradigm. The ManyBabies consortium in 2024, 567 included infants across 37 laboratories on five continents, found 49.34% preferring the helper in the social condition and 55.85% preferring an inanimate up pusher in controls, neither different from chance. A box paradigm meta analysis of 15 experiments still finds a modest preference near 58%. Something small may be there, paradigm dependent and measure dependent. Innate moral judgment in newborns, at the advertised strength, is not.</p>
+      <p>Kohlberg's six stages, from punishment avoidance through approval seeking and law and order to social contract and universal principles, scored verbal reasoning about dilemmas such as Heinz and the druggist, not behavior. Elliot Turiel's domain theory found a sharper early signal: by about 42 months children judge hitting wrong independent of rules and authority and generalizable across contexts, while talking out of turn stays rule contingent, with generalizability distinguishing them by 34 months (Smetana and Braeges 1990, meta analysis Yoo and Smetana 2022). Children sort harm from etiquette before they can articulate either. Gilligan's care critique and Turiel's domains together ended the single ladder model: moral life has plural voices from the start, and development rearranges their weights rather than replacing one with the next.</p>
+    </section>
+
+    <section id="culture">
+      <h2>Foundations and culture</h2>
+      <p>Haidt and Graham's moral foundations theory proposed evolved intuitive modules, care, fairness, loyalty, authority, and purity, later joined by liberty in Iyer and colleagues (2012), with a 2023 reformulation splitting fairness into equality and proportionality; do not merge the two sixes in one chart. In Iyer and colleagues' large American sample, liberals scored highest on care (3.68) and fairness (3.76) while conservatives scored more evenly across all five, loyalty 3.12, authority 3.32, purity 3.00 against liberal scores near 2.1, 2.1, and 1.4 on a zero to five scale. A 2021 meta analysis supported the basic pattern with moderate heterogeneity and inflated estimates in self selected samples, and cross cultural measurement invariance remains shaky, which limits how far the questionnaire travels.</p>
+      <p>Culture decides which foundations get exercised. Rozin showed moralization, preferences hardening into values with disgust attached, for vegetarianism and smoking, with purity violations distinctly more moralized in Hindu India than in the United States. Cohen, Nisbett, Bowdle and Schwarz (1996) bumped white male university students in a corridor and called them an asshole: southern raised men showed cortisol up 79% and testosterone up 12% after insult against northern controls near 33% and 6%, with attention primed for aggression and honor defending behavior, a small student sample the authors argued made the test conservative. Benedict's 1946 guilt cultures versus shame cultures distinction survives as a first approximation and fails as a partition, since Indian young adults in Fontaine and colleagues scored higher on both shame and guilt proneness than Italians. And psychopathy research marks the machinery from below: Blair's work ties callous traits to reduced amygdala response to fear, sadness, and pain, with fear and sadness recognition impaired while happiness, anger, and disgust stay relatively intact, a conscience with the alarm disconnected rather than the rulebook missing.</p>
+    </section>
+
+    <section id="gods">
+      <h2>Moralizing gods and big societies</h2>
+      <p>Ara Norenzayan's <em>Big Gods</em> (2013) proposed that powerful, omniscient, moralizing deities expanded cooperation beyond kin and village: watched people are nice people, and big gods let strangers trust at scale while also sharpening conflict with rival groups. Purzycki and colleagues (2016) brought field data, 591 participants and 35,400 observations across eight communities from Fiji to Tanzania, finding that rating one's god as punitive and knowledgeable predicted fairer allocations to distant co religionists over locals and self. Belief in divine reward did not carry the effect in their analysis.</p>
+      <p>History then argued about direction. Whitehouse and colleagues (2019), using the Seshat database, reported moralizing gods appearing only after megasocieties around a million people. Beheim and colleagues (2021) showed 61% of the moralizing god data were missing, mostly for smaller populations, and that coding missing as absent drove the result; with missing handled differently, gods precede complexity. Whitehouse and colleagues retracted the 2019 letter in 2021, three coauthors dissenting, and a 2022 corrected analysis still claims complexity rises preceded big gods by roughly 300 years on average, with warfare and productivity as shared drivers. Both camps now agree the original coding was flawed. They disagree about what survives the repair, which is exactly where a large claim should sit until the databank settles.</p>
+      <p>Scale itself has a candidate limit. Robin Dunbar extrapolated primate neocortex ratios to a human group size near 150, 95% interval roughly 100 to 230, and network studies report actively maintained relationship means near 154 with wide spreads. A 2021 deconstruction argued the extrapolation leaves the primate data range far behind and finds no hard cap. Treat 150 as a contested central tendency for relationships people actively maintain. The number that matters for conscience is smaller and larger at once: kin we favor by Hamilton's arithmetic, strangers we treat fairly when reputation, punishment, or gods are watching, and institutions built to do the watching when none of the three is available.</p>
+    </section>
+
+    <section id="evidence">
+      <h2>What the data show</h2>
+      <p>Behavior beats vignettes here because wallet experiments measure handing over property, not describing a tram. Cohn and colleagues (2019) dropped more than 17,000 wallets in 355 cities across 40 countries. With no money, 40% were reported to their owners. With about US$13.45 equivalent inside, 51% were, an 11 point increase present in 38 of 40 countries and significant in none. In a three country sub experiment, US, UK, and Poland, big money near US$94 raised reporting to 72% from 46% with none. Citizenship was never varied; the assigned foreigner wallet comparison circulating in secondary summaries does not exist in the paper. More money meant more honesty, the opposite of the simple temptation story, consistent with self image costs outweighing cash once the amount makes keeping it feel like stealing.</p>
+
+      <figure class="figure">
+        <p class="figure-title">More cash in the wallet, more often returned</p>
+        <p class="figure-sub">Share of lost wallets reported to the owner within 100 days. Pooled 40 countries for the first two bars (Cohn et al., Science 2019); big money from the US, UK, and Poland sub experiment only.</p>
+        <div class="canvas-wrap compact">
+          <canvas id="chartWallets" role="img" aria-label="Bar chart of wallet return rates: no money 40 percent, about 13.45 dollars equivalent 51 percent across 40 countries; in the three country sub experiment no money 46 percent, small money 61 percent, big money about 94 dollars 72 percent."></canvas>
+        </div>
+        <figcaption>Do not generalize the 72% bar beyond its three countries, and do not splice it onto the 40 country bars as one series. Switzerland reported highest in press summaries of the paper, China lowest, but country values are graphical in the source and were not charted here.</figcaption>
+      </figure>
+
+      <p>Survey morality runs on a different clock. Integrated Values Surveys labelled 2022, pooling World Values Survey wave 7 (final release 66 countries, fieldwork mostly 2018 to 2020) and European Values Study wave 5 fieldwork 2017 to 2022, put the median share calling a bribe never justifiable, score 1 of 10 only, at 74.2% across 92 entities, ranging from 23.5% in Tajikistan to above 90% in several countries. For homosexuality scored 1 to 4, never to rarely justifiable, the median across 89 entities was 58.2%, Iceland at 4.0% against Nigeria at 95.9% and the Maldives at 97.0%. Pew's cleaner 2025 instrument, 25 countries, asked acceptable, not a moral issue, or unacceptable, and got a median 38% acceptable against 28% unacceptable, a reminder that the answer follows the question format as much as the values. Kohlberg's ladder, moral foundations scores, and wallet returns measure three different things. This guide keeps them in separate columns.</p>
+    </section>
+
+    <section id="glance">
+      <h2>Schools at a glance</h2>
+      <div class="table-block">
+        <div class="table-toolbar">
+          <p class="table-caption">Moral frameworks compared</p>
+          <div class="filter-pills" role="group" aria-label="Filter frameworks by family">
+            <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (6)</button>
+            <button type="button" class="filter-btn" data-filter="character" aria-pressed="false">Character &amp; care</button>
+            <button type="button" class="filter-btn" data-filter="duty" aria-pressed="false">Duty &amp; outcomes</button>
+            <button type="button" class="filter-btn" data-filter="mind" aria-pressed="false">Mind &amp; evolution</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table id="glanceTable">
+            <thead>
+              <tr>
+                <th class="sortable" data-col="0" aria-sort="none">Framework<span class="sort-ind" aria-hidden="true">▲▼</span></th>
+                <th class="sortable" data-col="1" aria-sort="none">Central question<span class="sort-ind" aria-hidden="true">▲▼</span></th>
+                <th class="sortable" data-col="2" aria-sort="none">What it explains well<span class="sort-ind" aria-hidden="true">▲▼</span></th>
+                <th class="sortable" data-col="3" aria-sort="none">Blind spot<span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-cat="character">
+                <td><strong>Virtue ethics</strong></td>
+                <td>What would a person of good character do?</td>
+                <td>Habituation, role modeling, practical wisdom in particulars</td>
+                <td>Rule guidance in novel dilemmas; whose character counts as the standard</td>
+              </tr>
+              <tr data-cat="character">
+                <td><strong>Care ethics</strong></td>
+                <td>What do responsibilities in relationship require?</td>
+                <td>Context, dependency, and narrative that justice scoring misses</td>
+                <td>Scaling from close relations to impersonal institutions</td>
+              </tr>
+              <tr data-cat="duty">
+                <td><strong>Deontology</strong></td>
+                <td>What does duty require regardless of outcome?</td>
+                <td>Persons as ends, rights constraints, promise keeping</td>
+                <td>Conflicting duties; cases where consequences plainly should count</td>
+              </tr>
+              <tr data-cat="duty">
+                <td><strong>Consequentialism</strong></td>
+                <td>Which act produces the most overall good?</td>
+                <td>Impartial comparison of outcomes, including distant strangers</td>
+                <td>Integrating intentions, rights, and personal force into the sum</td>
+              </tr>
+              <tr data-cat="mind">
+                <td><strong>Social intuitionism</strong></td>
+                <td>Where does judgment actually come from?</td>
+                <td>Dumbfounding, post hoc reasoning, foundations weighting</td>
+                <td>How reasoning ever changes norms, law, and minds over time</td>
+              </tr>
+              <tr data-cat="mind">
+                <td><strong>Evolutionary cooperation</strong></td>
+                <td>Why would conscience evolve at all?</td>
+                <td>Kin bias, reciprocity, reputation, punishment at personal cost</td>
+                <td>Deriving ought from is; explaining moral change and abolition</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Click any column header to sort. Hume's is ought passage and Mackie's error theory frame the gap every row crosses in its own way.</p>
+      </div>
+    </section>
+
+    <section id="limits">
+      <h2>Hard cases and honest limits</h2>
+      <p>Trolley answers are survey artifacts in part: wording, personal force, and sample moved footbridge approval from 11% in Hauser's web sample to a 51% country average in Moral Machine Classic mode, studies that should never be drawn as one trend line. Moral Machine clusters describe a self selected online population, young, male, and educated, not national characters. Infant morality shrank from 100% headlines to chance in the largest replication. Wallet honesty is real behavior with a missing foreigner condition the secondary literature invented. Values surveys move with question format and wave pooling. Big gods causality hangs on how missing history is coded. Greene's founding brain images rested on eighteen people total.</p>
+      <p>Underneath the measurement problems sits the philosophical one Hume marked in 1739. Evolution can explain why guilt, anger at cheaters, and care for kin feel mandatory from inside. It cannot, without an added premise, certify which obligations are real. Mackie pressed that gap into error theory. Realists answer with natural properties such as harm and flourishing. Constructivists answer with procedures rational agents could endorse. This guide reports the machinery and the dispute together, because conscience is where both are load bearing.</p>
+
+      <div class="diagnostic" id="diagnosticTool" aria-labelledby="diagTitle">
+        <div class="diagnostic-head">
+          <h3 id="diagTitle">Dilemma checker: five filters for moral claims</h3>
+          <p>Pick a preset or toggle the checks. The tool scores the claim, not the conscience.</p>
+        </div>
+        <div class="scenario-tabs" role="group" aria-label="Preset moral claims">
+          <button type="button" class="scenario-btn" data-scenario="switchfoot" aria-pressed="true">Turning the switch is the same act as pushing</button>
+          <button type="button" class="scenario-btn" data-scenario="infant" aria-pressed="false">Babies are born moral judges</button>
+          <button type="button" class="scenario-btn" data-scenario="machine" aria-pressed="false">The Moral Machine is a world vote</button>
+          <button type="button" class="scenario-btn" data-scenario="wallet" aria-pressed="false">Money in the wallet predicts return</button>
+        </div>
+        <div class="diag-checks">
+          <label class="diag-check">
+            <input type="checkbox" id="chkDials">
+            <div><strong>1. Dials separated</strong><span>Action, intention, and personal force are tested one at a time, not bundled.</span></div>
+          </label>
+          <label class="diag-check">
+            <input type="checkbox" id="chkSample">
+            <div><strong>2. Sample stated</strong><span>Who answered, how many, and how selected are named before generalizing.</span></div>
+          </label>
+          <label class="diag-check">
+            <input type="checkbox" id="chkBehavior">
+            <div><strong>3. Behavior, not only words</strong><span>Claims distinguish survey answers from costly action where both exist.</span></div>
+          </label>
+          <label class="diag-check">
+            <input type="checkbox" id="chkReplication">
+            <div><strong>4. Replication survived</strong><span>Effect held at scale or under controls, with caveats attached.</span></div>
+          </label>
+          <label class="diag-check">
+            <input type="checkbox" id="chkGap">
+            <div><strong>5. Is ought gap marked</strong><span>Evolutionary or survey facts are not silently converted into obligations.</span></div>
+          </label>
+        </div>
+        <div class="diag-result" aria-live="polite">
+          <div class="diag-score-row">
+            <span class="diag-verdict" id="diagVerdict">Fails the filters (0 / 5)</span>
+            <div class="diag-meter" aria-hidden="true"><div class="diag-meter-fill" id="diagFill" style="width:0%"></div></div>
+          </div>
+          <p class="diag-summary" id="diagSummary"></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section id="refs">
+      <h2>Sources</h2>
+      <p class="src-note">Primary experiments, datasets, and encyclopedia entries (SEP and IEP). Denominators and waves are stated in text; values surveys pool waves and should be labelled accordingly.</p>
+      <ol class="refs">
+        <li>Aristotle, <em>Nicomachean Ethics</em>; Confucius, <em>Analects</em>. Hume, D. (1739 to 1740). <em>A Treatise of Human Nature</em>, Book 3. Kant, I. (1785). <em>Groundwork of the Metaphysics of Morals</em>, 4:429. SEP entries: Aristotle's Ethics, Virtue Ethics, Hume's Moral Philosophy, Kant's Moral Philosophy.</li>
+        <li>Bentham, J. (1789). <em>An Introduction to the Principles of Morals and Legislation</em>. Mill, J. S. (1863). <em>Utilitarianism</em>. Singer, P. (1975). <em>Animal Liberation</em>; (1979). <em>Practical Ethics</em>. Nietzsche, F. (1887). <em>On the Genealogy of Morality</em>.</li>
+        <li>Mackie, J. L. (1977). <em>Ethics: Inventing Right and Wrong</em>. SEP: Moral Realism, Moral Anti Realism, and error theory. Kohlberg, L. on six stages; Gilligan, C. (1982). <em>In a Different Voice</em>.</li>
+        <li>Haidt, J. (2001). "The Emotional Dog and Its Rational Tail," <em>Psychological Review</em> 108. Haidt, J., Björklund, F. and Murphy, S. (2000) dumbfounding manuscript; Royzman, E. B. et al. (2023) strict criteria reanalysis, <em>Judgment and Decision Making</em>.</li>
+        <li>Foot, P. (1967). Thomson, J. J. (1976, 1985) on the trolley problem. Hauser, M. et al. (2007). Moral Sense Test data, <em>Mind and Language</em> 22. Cushman, F., Young, L. and Hauser, M. (2006), <em>Psychological Science</em> 17.</li>
+        <li>Greene, J. D. et al. (2001). "An fMRI Investigation of Emotional Engagement in Moral Judgment," <em>Science</em> 293 (n = 9 per experiment); (2004) follow up, <em>Neuron</em> (n = 41).</li>
+        <li>Awad, E. et al. (2018). "The Moral Machine Experiment," <em>Nature</em> 563: 59 to 64 (39.61 million decisions, 233 countries). Awad, E. et al. (2020). Universals and variations in 42 countries, <em>PNAS</em> 117 (70,000 participants).</li>
+        <li>Hamilton, W. D. (1964). Kin selection, <em>Journal of Theoretical Biology</em> 7. Trivers, R. L. (1971). Reciprocal altruism, <em>Quarterly Review of Biology</em>. Axelrod, R. and Hamilton, W. D. (1981). "The Evolution of Cooperation," <em>Science</em> 211. Nowak, M. A. and Sigmund, K. (1998), <em>Nature</em> 393.</li>
+        <li>Fehr, E. and Gächter, S. (2002). "Altruistic Punishment in Humans," <em>Nature</em> 415: 137 to 140; (2000) companion study, <em>American Economic Review</em>. Gintis, H. et al. (2003) on strong reciprocity, <em>Evolution and Human Behavior</em>.</li>
+        <li>Henrich, J. et al. (2001) ultimatum offers in small scale societies, <em>American Economic Review</em> 91. Henrich, J., Heine, S. J. and Norenzayan, A. (2010). "The Weirdest People in the World?" <em>Behavioral and Brain Sciences</em> 33; 2024 update on participant geography.</li>
+        <li>Hamlin, J. K., Wynn, K. and Bloom, P. (2007), <em>Nature</em> 450. Scarf, D. et al. (2012), <em>PLOS ONE</em>. Salvadori, E. et al. (2015), <em>PLOS ONE</em>. ManyBabies consortium hill replication (2024), <em>Developmental Science</em> (567 infants, 37 labs).</li>
+        <li>Smetana, J. G. (1981) and Smetana and Braeges (1990) on moral and conventional domains. Yoo, H. N. and Smetana, J. G. (2022) meta analysis, <em>Developmental Psychology</em>.</li>
+        <li>Graham, J., Haidt, J. and Nosek, B. A. (2009) moral foundations, <em>JPSP</em>. Iyer, R. et al. (2012) liberty foundation and US political groups, <em>PLOS ONE</em>. Atari, M. et al. (2023) MFQ 2 reformulation. Meta analysis (2021), <em>Psychological Bulletin</em>.</li>
+        <li>Rozin, P. (1999) on moralization, <em>Psychological Science</em>. Cohen, D. et al. (1996). "Insult, Aggression, and the Southern Culture of Honor," <em>JPSP</em> 70. Blair, R. J. R. (2013) psychopathy neurobiology, <em>Nature Reviews Neuroscience</em>.</li>
+        <li>Norenzayan, A. (2013). <em>Big Gods</em>. Princeton University Press. Purzycki, B. G. et al. (2016), <em>Nature</em> 530 (591 participants, 35,400 observations). Whitehouse, H. et al. (2019) and retraction (2021), <em>Nature</em>; Beheim, B. et al. (2021) critique, <em>Nature</em> 595. Dunbar, R. I. M. (1993) and critiques (2020 to 2021).</li>
+        <li>Cohn, A. et al. (2019). "Civic Honesty Around the Globe," <em>Science</em> 365: 70 to 73 (17,000+ wallets, 40 countries). Integrated Values Surveys labelled 2022 via Our World in Data (bribe median 74.2%, 92 entities; homosexuality median 58.2%, 89 entities). Pew Research Center (2026) 25 country moral acceptability survey.</li>
+      </ol>
+    </section>
+  </main>
+</div>
+<script>
+(function() {
+  'use strict';
+  var progressBar = document.getElementById('progressBar');
+  function updateProgress() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = (max > 0 ? Math.min(100, Math.max(0, (h.scrollTop / max) * 100)) : 0).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
+  var tocToggle = document.getElementById('tocToggle');
+  var tocNav = document.getElementById('tocNav');
+  if (tocToggle && tocNav) {
+    tocToggle.addEventListener('click', function() {
+      var isOpen = tocNav.classList.toggle('open');
+      tocToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    tocNav.addEventListener('click', function(e) {
+      if (e.target.tagName === 'A' && window.innerWidth <= 960) {
+        tocNav.classList.remove('open');
+        tocToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#tocNav a[href^="#"]'));
+  var sections = tocLinks.map(function(link) { return document.getElementById(link.getAttribute('href').slice(1)); }).filter(Boolean);
+  function setActiveToc(id) {
+    tocLinks.forEach(function(link) {
+      var match = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('active', match);
+      if (match) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current');
+    });
+  }
+  if ('IntersectionObserver' in window && sections.length) {
+    var visibleMap = {};
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { visibleMap[entry.target.id] = entry.isIntersecting; });
+      for (var i = 0; i < sections.length; i++) {
+        if (visibleMap[sections[i].id]) { setActiveToc(sections[i].id); return; }
+      }
+    }, { rootMargin: '-12% 0px -68% 0px', threshold: 0 });
+    sections.forEach(function(sec) { observer.observe(sec); });
+  }
+
+  var charts = [];
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function buildCharts() {
+    charts.forEach(function(c) { c.destroy(); });
+    charts = [];
+    if (typeof Chart === 'undefined') return;
+    var ink = cssVar('--ink'), muted = cssVar('--muted'), grid = cssVar('--chart-grid');
+    var navy = cssVar('--chart-navy'), ochre = cssVar('--chart-ochre'), slate = cssVar('--chart-slate');
+    var surface = cssVar('--surface'), hairline = cssVar('--hairline');
+    var fontStack = '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    var tooltipConfig = {
+      backgroundColor: surface, titleColor: ink, bodyColor: muted, borderColor: hairline, borderWidth: 1,
+      padding: 10, cornerRadius: 6,
+      titleFont: { family: fontStack, size: 12, weight: '600' }, bodyFont: { family: fontStack, size: 12 }
+    };
+    var legendConfig = {
+      display: true, position: 'top', align: 'end',
+      labels: { boxWidth: 10, boxHeight: 10, usePointStyle: true, pointStyle: 'circle', color: muted, font: { family: fontStack, size: 11 } }
+    };
+
+    var elTrolley = document.getElementById('chartTrolley');
+    if (elTrolley) {
+      charts.push(new Chart(elTrolley, {
+        type: 'bar',
+        data: {
+          labels: ['Switch', 'Loop', 'Footbridge'],
+          datasets: [
+            { label: 'PNAS 2020, 42 countries (should do)', data: [81, 72, 51], backgroundColor: navy, borderRadius: 4, maxBarThickness: 40 },
+            { label: 'Hauser 2007 web sample (permissible)', data: [89, null, 11], backgroundColor: ochre, borderRadius: 4, maxBarThickness: 40 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: legendConfig, tooltip: Object.assign({}, tooltipConfig, { callbacks: { label: function(ctx) { return ctx.raw === null ? '' : ' ' + ctx.dataset.label + ': ' + ctx.raw + '%'; } } }) },
+          scales: {
+            y: { beginAtZero: true, max: 100, grid: { color: grid }, border: { display: false }, ticks: { color: muted, font: { family: fontStack, size: 11 } }, title: { display: true, text: 'Choosing sacrifice (%)', color: muted, font: { family: fontStack, size: 11 } } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: ink, font: { family: fontStack, size: 12, weight: '500' } } }
+          }
+        }
+      }));
+    }
+
+    var elWallets = document.getElementById('chartWallets');
+    if (elWallets) {
+      charts.push(new Chart(elWallets, {
+        type: 'bar',
+        data: {
+          labels: ['No money', 'About $13.45', 'About $94.15'],
+          datasets: [
+            { label: '40 countries pooled', data: [40, 51, null], backgroundColor: navy, borderRadius: 4, maxBarThickness: 40 },
+            { label: 'US+UK+Poland only', data: [46, 61, 72], backgroundColor: ochre, borderRadius: 4, maxBarThickness: 40 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: legendConfig, tooltip: Object.assign({}, tooltipConfig, { callbacks: { label: function(ctx) { return ctx.raw === null ? '' : ' ' + ctx.dataset.label + ': ' + ctx.raw + '% returned'; } } }) },
+          scales: {
+            y: { beginAtZero: true, max: 100, grid: { color: grid }, border: { display: false }, ticks: { color: muted, font: { family: fontStack, size: 11 } }, title: { display: true, text: 'Wallets reported (%)', color: muted, font: { family: fontStack, size: 11 } } },
+            x: { grid: { display: false }, border: { display: false }, ticks: { color: ink, font: { family: fontStack, size: 12, weight: '500' } } }
+          }
+        }
+      }));
+    }
+  }
+
+  var themeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-theme-set]'));
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    themeBtns.forEach(function(btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-set') === theme)); });
+    try { localStorage.setItem('mc_theme', theme); } catch (e) {}
+    buildCharts();
+  }
+  themeBtns.forEach(function(btn) { btn.addEventListener('click', function() { applyTheme(btn.getAttribute('data-theme-set')); }); });
+  var currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+  themeBtns.forEach(function(btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-set') === currentTheme)); });
+
+  var sizes = ['sm', 'md', 'lg', 'xl'];
+  var fontDown = document.getElementById('fontDown'), fontUp = document.getElementById('fontUp');
+  function getSizeIdx() { var idx = sizes.indexOf(document.documentElement.getAttribute('data-size') || 'md'); return idx === -1 ? 1 : idx; }
+  function updateSizeButtons() { var idx = getSizeIdx(); if (fontDown) fontDown.disabled = idx <= 0; if (fontUp) fontUp.disabled = idx >= sizes.length - 1; }
+  function setSizeIdx(idx) {
+    idx = Math.max(0, Math.min(sizes.length - 1, idx));
+    document.documentElement.setAttribute('data-size', sizes[idx]);
+    try { localStorage.setItem('mc_size', sizes[idx]); } catch (e) {}
+    updateSizeButtons();
+  }
+  if (fontDown) fontDown.addEventListener('click', function() { setSizeIdx(getSizeIdx() - 1); });
+  if (fontUp) fontUp.addEventListener('click', function() { setSizeIdx(getSizeIdx() + 1); });
+  updateSizeButtons();
+
+  function makeSortable(tableId) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var headers = Array.prototype.slice.call(table.querySelectorAll('th.sortable'));
+    var tbody = table.querySelector('tbody');
+    headers.forEach(function(th) {
+      th.addEventListener('click', function() {
+        var col = parseInt(th.getAttribute('data-col'), 10);
+        var asc = th.getAttribute('aria-sort') !== 'ascending';
+        headers.forEach(function(h) {
+          h.setAttribute('aria-sort', 'none');
+          var ind = h.querySelector('.sort-ind'); if (ind) ind.textContent = '▲▼';
+        });
+        th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+        var activeInd = th.querySelector('.sort-ind'); if (activeInd) activeInd.textContent = asc ? '▲' : '▼';
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        rows.sort(function(a, b) {
+          var aText = (a.children[col] ? a.children[col].textContent : '').trim().toLowerCase();
+          var bText = (b.children[col] ? b.children[col].textContent : '').trim().toLowerCase();
+          return asc ? aText.localeCompare(bText) : bText.localeCompare(aText);
+        });
+        rows.forEach(function(row) { tbody.appendChild(row); });
+      });
+    });
+  }
+  makeSortable('glanceTable');
+
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var glanceRows = Array.prototype.slice.call(document.querySelectorAll('#glanceTable tbody tr'));
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var cat = btn.getAttribute('data-filter');
+      filterBtns.forEach(function(b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      glanceRows.forEach(function(row) { row.style.display = (cat === 'all' || row.getAttribute('data-cat') === cat) ? '' : 'none'; });
+    });
+  });
+
+  var scenarios = {
+    switchfoot: {
+      checks: [false, true, false, true, false],
+      note: 'The equation fails on the dials. Switch and footbridge differ in action, intention, and personal force at once, and survey answers are words about hypothetical acts, not behavior. Separate the dials and the headline dissolves into three findings.'
+    },
+    infant: {
+      checks: [false, true, true, false, false],
+      note: 'Born moral judges overstates a contested result. Reaching is behavior and samples are now reported precisely, but large preregistered replication at 567 infants found chance level helper preference, so the strong claim should shrink to a possible modest, paradigm dependent preference.'
+    },
+    machine: {
+      checks: [true, false, false, true, true],
+      note: 'Ordering and clusters replicate inside the dataset, but the sample is self selected, young, male, and educated, and answers are clicks on dilemmas. A world preference map, yes. A world vote, no.'
+    },
+    wallet: {
+      checks: [true, true, true, true, true],
+      note: 'Money predicting wallet return passes the filters. It is observed behavior, 17,000 plus wallets with stated countries and denominators, the wrong popular version is flagged, and no obligation is derived from the description.'
+    }
+  };
+  var diagIds = ['chkDials', 'chkSample', 'chkBehavior', 'chkReplication', 'chkGap'];
+  var diagInputs = diagIds.map(function(id) { return document.getElementById(id); });
+  var scenarioBtns = Array.prototype.slice.call(document.querySelectorAll('[data-scenario]'));
+  var diagVerdict = document.getElementById('diagVerdict');
+  var diagFill = document.getElementById('diagFill');
+  var diagSummary = document.getElementById('diagSummary');
+  var activeScenarioNote = '';
+  function renderDiagnostic(useCustomText) {
+    var score = diagInputs.reduce(function(acc, el) { return acc + (el && el.checked ? 1 : 0); }, 0);
+    diagFill.style.width = (score / 5) * 100 + '%';
+    if (score === 5) {
+      diagVerdict.textContent = 'Claim holds up (5 / 5)';
+      diagVerdict.classList.remove('warn'); diagFill.classList.remove('warn');
+    } else if (score >= 3) {
+      diagVerdict.textContent = 'Mixed, shrink the claim (' + score + ' / 5)';
+      diagVerdict.classList.add('warn'); diagFill.classList.add('warn');
+    } else {
+      diagVerdict.textContent = 'Fails the filters (' + score + ' / 5)';
+      diagVerdict.classList.add('warn'); diagFill.classList.add('warn');
+    }
+    if (!useCustomText && activeScenarioNote) diagSummary.textContent = activeScenarioNote;
+    else if (score === 5) diagSummary.textContent = 'Dials separated, sample stated, behavior observed, replication survived, and the is ought gap respected.';
+    else if (score >= 3) diagSummary.textContent = 'Part of the claim stands. The unchecked filters mark where sample, wording, or scope outruns the evidence.';
+    else diagSummary.textContent = 'Rebuild the claim at the size the evidence supports, starting with separated dials and a stated sample.';
+  }
+  function applyScenario(key) {
+    var sc = scenarios[key]; if (!sc) return;
+    scenarioBtns.forEach(function(b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scenario') === key)); });
+    diagInputs.forEach(function(el, i) { if (el) el.checked = sc.checks[i]; });
+    activeScenarioNote = sc.note;
+    renderDiagnostic(false);
+  }
+  scenarioBtns.forEach(function(btn) { btn.addEventListener('click', function() { applyScenario(btn.getAttribute('data-scenario')); }); });
+  diagInputs.forEach(function(el) {
+    if (!el) return;
+    el.addEventListener('change', function() {
+      scenarioBtns.forEach(function(b) { b.setAttribute('aria-pressed', 'false'); });
+      activeScenarioNote = '';
+      renderDiagnostic(true);
+    });
+  });
+  applyScenario('switchfoot');
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', buildCharts);
+  else buildCharts();
+})();
+</script>
+</body>
+</html>

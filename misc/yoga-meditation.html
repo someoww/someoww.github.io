@@ -1,0 +1,2297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yoga and Meditation: Training Attention, Breath, and the Body</title>
+<meta name="description" content="An evidence-based, practical guide to yoga and meditation: posture, slow breathing, focused attention, body scan, open monitoring, mantra, imagery, kindness practice, and a guided 20-minute session.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.js"></script>
+<script>
+(function(){
+  try {
+    var t = localStorage.getItem('ym_theme');
+    if (t === 'light' || t === 'sepia' || t === 'dark') {
+      document.documentElement.setAttribute('data-theme', t);
+    }
+    var fs = parseFloat(localStorage.getItem('ym_fontsize'));
+    if (fs >= 15 && fs <= 21) {
+      document.documentElement.style.setProperty('--font-size', fs + 'px');
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+:root {
+  --bg: #F7F9F7;
+  --surface: #FFFFFF;
+  --tint: #EEF2EE;
+  --ink: #1E2420;
+  --ink-soft: #36403A;
+  --muted: #5C6860;
+  --line: #DFE6E0;
+  --accent: #2D6354;
+  --accent-hover: #214B3F;
+  --accent-soft: #EBF3F0;
+  --ochre: #9C6F38;
+  --ochre-soft: #F7F0E5;
+  --slate: #53656D;
+  --warn: #8B4635;
+  --warn-soft: #FAF0ED;
+  --shadow: 0 1px 2px rgba(30, 36, 32, 0.04), 0 6px 20px rgba(30, 36, 32, 0.03);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --font-serif: "Literata", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-size: 17.5px;
+}
+
+html[data-theme="sepia"] {
+  --bg: #F4EFE6;
+  --surface: #FCF9F2;
+  --tint: #EAE3D6;
+  --ink: #24201A;
+  --ink-soft: #3D372E;
+  --muted: #60584C;
+  --line: #DDD5C7;
+  --accent: #2A5D4E;
+  --accent-hover: #1E463A;
+  --accent-soft: #E4EFEA;
+  --ochre: #8C602A;
+  --ochre-soft: #F2E8D6;
+  --slate: #536067;
+  --warn: #87412F;
+  --warn-soft: #F6E9E4;
+  --shadow: 0 1px 2px rgba(36, 32, 26, 0.04), 0 6px 20px rgba(36, 32, 26, 0.03);
+}
+
+html[data-theme="dark"] {
+  --bg: #151A17;
+  --surface: #1C231F;
+  --tint: #232B26;
+  --ink: #E6ECE7;
+  --ink-soft: #C5D0C8;
+  --muted: #9BA9A0;
+  --line: #2E3A33;
+  --accent: #6EB59E;
+  --accent-hover: #89C8B4;
+  --accent-soft: #1F342D;
+  --ochre: #D6A76C;
+  --ochre-soft: #2E261B;
+  --slate: #8FA3AD;
+  --warn: #DF8E7A;
+  --warn-soft: #30211D;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: var(--font-size);
+  line-height: 1.8;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--accent-hover); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+  outline: 2px solid var(--ochre);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Top reading progress bar */
+.progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Reading Comfort Bar */
+.comfort-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--bg) 90%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.comfort-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+}
+.brand-note {
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.comfort-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.seg-group {
+  display: inline-flex;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+.seg-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.size-btn {
+  padding: 5px 10px;
+  min-width: 34px;
+  font-variant-numeric: tabular-nums;
+}
+.size-readout {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+
+/* Main two-column studio layout */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+
+/* Sticky slim left TOC */
+aside.toc-rail {
+  position: sticky;
+  top: 68px;
+  padding: 36px 0 32px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  font-family: var(--font-sans);
+}
+.toc-title {
+  margin: 0 0 12px;
+  padding-left: 12px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.toc-grp {
+  margin: 14px 0 4px;
+  padding-left: 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.toc-link {
+  display: block;
+  padding: 5px 10px 5px 12px;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.toc-link:hover {
+  color: var(--ink);
+  border-left-color: var(--line);
+}
+.toc-link.active {
+  color: var(--accent);
+  font-weight: 600;
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Mobile collapsible TOC */
+.mobile-toc {
+  display: none;
+  margin: 0 0 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-family: var(--font-sans);
+}
+.mobile-toc summary {
+  padding: 13px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.mobile-toc summary::-webkit-details-marker { display: none; }
+.mobile-toc summary::after {
+  content: "+";
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+.mobile-toc[open] summary::after { content: "−"; }
+.mobile-toc .toc-list {
+  padding: 4px 12px 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Reading column */
+main {
+  min-width: 0;
+  padding: 42px 0 96px;
+  max-width: 66ch;
+}
+.wide-block {
+  max-width: 760px;
+}
+
+.titleblock {
+  margin-bottom: 32px;
+}
+h1 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.95rem, 4.2vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 18px;
+}
+.dek {
+  font-size: 1.12rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+  margin: 0 0 22px;
+}
+.disclaimer {
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--muted);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin: 0;
+}
+
+/* KPI summary strip */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 28px 0 36px;
+  font-family: var(--font-sans);
+}
+.kpi {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 15px 15px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.kpi-val {
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.kpi-val.ochre { color: var(--ochre); }
+.kpi-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.kpi-note {
+  font-size: 0.77rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Headings & prose */
+section {
+  scroll-margin-top: 76px;
+}
+h2 {
+  font-family: var(--font-sans);
+  font-size: 1.48rem;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  margin: 56px 0 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+section:first-of-type h2 {
+  margin-top: 32px;
+}
+h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  line-height: 1.38;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 10px;
+}
+p { margin: 0 0 16px; }
+ul, ol {
+  margin: 0 0 20px;
+  padding-left: 22px;
+}
+li {
+  margin-bottom: 10px;
+  padding-left: 4px;
+}
+li strong { color: var(--ink); }
+
+.grade-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.grade-pill.moderate {
+  background: var(--ochre-soft);
+  color: var(--ochre);
+  border-color: color-mix(in srgb, var(--ochre) 24%, transparent);
+}
+.grade-pill.weak {
+  background: var(--tint);
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+.src {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Callouts */
+.callout {
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+.callout.caution {
+  background: var(--warn-soft);
+  border-left-color: var(--warn);
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* Figures & Charts */
+.figure {
+  margin: 28px 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px 16px;
+  box-shadow: var(--shadow);
+  font-family: var(--font-sans);
+}
+.figure-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.figure-sub {
+  margin: 0 0 16px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.canvasbox {
+  position: relative;
+  height: 270px;
+  width: 100%;
+}
+.canvasbox.tall { height: 300px; }
+figcaption {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--muted);
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+/* Tables: responsive, sortable, calm */
+.table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 18px 0 10px;
+  font-family: var(--font-sans);
+}
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { color: var(--ink); border-color: var(--accent); }
+.chip.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+html[data-theme="dark"] .chip.active {
+  color: #111613;
+}
+.table-search {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 13px;
+  min-width: 190px;
+}
+.table-search::placeholder { color: var(--muted); }
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 16px 0 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 0.87rem;
+  line-height: 1.55;
+  min-width: 520px;
+}
+thead th {
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  padding: 11px 14px;
+  white-space: nowrap;
+}
+th[data-sort] {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+th[data-sort]:hover { color: var(--ink); }
+.sort-ind {
+  display: inline-block;
+  margin-left: 5px;
+  font-size: 0.7rem;
+  opacity: 0.45;
+}
+th[aria-sort="ascending"] .sort-ind,
+th[aria-sort="descending"] .sort-ind {
+  opacity: 1;
+  color: var(--accent);
+}
+tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--ink-soft);
+}
+tbody td:first-child {
+  font-weight: 600;
+  color: var(--ink);
+}
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: color-mix(in srgb, var(--tint) 45%, transparent); }
+tbody tr[hidden] { display: none; }
+.tag-cell {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Interactive Studio Widgets (Pacer & Session Timer) */
+.widget {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin: 28px 0;
+  box-shadow: var(--shadow);
+  font-family: var(--font-sans);
+}
+.widget-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.widget-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.widget-sub {
+  margin: 3px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Breathing Pacer */
+.pacer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px 0 4px;
+}
+.pacer-visual {
+  position: relative;
+  width: 196px;
+  height: 196px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px 0 18px;
+}
+.pacer-aura {
+  position: absolute;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  transform: scale(0.84);
+  transition: transform 0.6s ease-in-out, border-color 0.3s ease;
+}
+.pacer-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 196px;
+  height: 196px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+.pacer-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.pacer-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 565.48;
+  stroke-dashoffset: 565.48;
+}
+.pacer-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.pacer-phase {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pacer-count {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.pacer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.pacer-meta strong { color: var(--ink); }
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.btn {
+  appearance: none;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background: var(--accent-hover); }
+html[data-theme="dark"] .btn-primary { color: #111613; }
+.btn-ghost {
+  background: var(--tint);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.pacer-footnote {
+  font-size: 0.82rem;
+  color: var(--muted);
+  max-width: 44ch;
+  margin: 14px auto 0;
+  line-height: 1.55;
+}
+
+/* Session Timer */
+.session-readout {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 20px;
+  align-items: center;
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.session-stage-name {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.session-stage-cue {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.45;
+}
+.session-clock {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.session-clock-main {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.1;
+}
+.session-clock-total {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.session-bar {
+  height: 6px;
+  width: 100%;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.session-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  transition: width 0.4s linear;
+}
+.session-steps-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.step-pill {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.step-pill.current {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.step-pill.done {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+.session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chime-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* References */
+.refs {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.refs li { margin-bottom: 10px; }
+
+/* Responsive */
+@media (max-width: 920px) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  aside.toc-rail { display: none; }
+  .mobile-toc { display: block; }
+  main { padding-top: 24px; max-width: 100%; }
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .comfort-inner { padding: 8px 16px; }
+  .brand-note { display: none; }
+  .wrap { padding: 0 16px; }
+  .kpis { grid-template-columns: 1fr; }
+  .session-readout { grid-template-columns: 1fr; }
+  .session-clock { text-align: left; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .pacer-aura, .session-bar-fill, .toc-link { transition: none !important; }
+  .pacer-aura { transform: scale(1) !important; }
+}
+
+@media print {
+  .comfort-bar, aside.toc-rail, .mobile-toc, .progress, .widget, .table-controls { display: none !important; }
+  .wrap { display: block; max-width: 100%; padding: 0; }
+  main { max-width: 100%; padding: 0; }
+  body { background: #FFFFFF !important; color: #111111 !important; font-size: 11pt; line-height: 1.55; }
+  .kpi, .figure, .table-wrap, .callout { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="comfort-bar" role="banner">
+  <div class="comfort-inner">
+    <a href="../index.html" class="home-back-link" style="font:inherit;color:inherit;text-decoration:none;border-bottom:1px solid currentColor;opacity:0.78;margin-right:0.75rem;white-space:nowrap;">&larr; Home</a><span class="brand-note">Yoga &amp; Meditation — Evidence-Based Practice Guide</span>
+    <div class="comfort-controls" aria-label="Reading comfort settings">
+      <div class="seg-group" role="group" aria-label="Color theme">
+        <button type="button" class="seg-btn" data-theme-set="light" aria-pressed="true">Light</button>
+        <button type="button" class="seg-btn" data-theme-set="sepia" aria-pressed="false">Sepia</button>
+        <button type="button" class="seg-btn" data-theme-set="dark" aria-pressed="false">Dark</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Text size">
+        <button type="button" class="seg-btn size-btn" id="fontDown" aria-label="Decrease text size">A−</button>
+        <span class="size-readout" id="fontReadout" aria-live="polite">100%</span>
+        <button type="button" class="seg-btn size-btn" id="fontUp" aria-label="Increase text size">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="toc-rail" aria-label="Table of contents">
+    <p class="toc-title">On this page</p>
+    <nav class="toc-list" id="desktopToc">
+      <a class="toc-link" href="#what">What meditation is</a>
+      <a class="toc-link" href="#evidence">What the evidence shows</a>
+      <a class="toc-link" href="#dose">How much practice</a>
+      <span class="toc-grp">Set up the body</span>
+      <a class="toc-link" href="#posture">Posture you can hold</a>
+      <a class="toc-link" href="#yoga">Yoga movement</a>
+      <a class="toc-link" href="#breath">Breathing slowly</a>
+      <span class="toc-grp">Core practices</span>
+      <a class="toc-link" href="#focus">Focused attention</a>
+      <a class="toc-link" href="#bodyscan">Body scan &amp; circulation</a>
+      <a class="toc-link" href="#open">Open monitoring</a>
+      <a class="toc-link" href="#tantric">Mantra, imagery &amp; senses</a>
+      <a class="toc-link" href="#kindness">Kindness practice</a>
+      <a class="toc-link" href="#walking">Walking meditation</a>
+      <span class="toc-grp">Put it together</span>
+      <a class="toc-link" href="#session">Complete 20-minute session</a>
+      <a class="toc-link" href="#plan">Eight-week progression</a>
+      <span class="toc-grp">Care &amp; limits</span>
+      <a class="toc-link" href="#trouble">Troubleshooting</a>
+      <a class="toc-link" href="#hurt">When practice hurts</a>
+      <a class="toc-link" href="#myths">Common misconceptions</a>
+      <a class="toc-link" href="#refs">Sources</a>
+    </nav>
+  </aside>
+
+  <main>
+    <details class="mobile-toc" id="mobileToc">
+      <summary>Contents</summary>
+      <nav class="toc-list" aria-label="Mobile table of contents">
+        <a class="toc-link" href="#what">What meditation is</a>
+        <a class="toc-link" href="#evidence">What the evidence shows</a>
+        <a class="toc-link" href="#dose">How much practice</a>
+        <span class="toc-grp">Set up the body</span>
+        <a class="toc-link" href="#posture">Posture you can hold</a>
+        <a class="toc-link" href="#yoga">Yoga movement</a>
+        <a class="toc-link" href="#breath">Breathing slowly</a>
+        <span class="toc-grp">Core practices</span>
+        <a class="toc-link" href="#focus">Focused attention</a>
+        <a class="toc-link" href="#bodyscan">Body scan &amp; circulation</a>
+        <a class="toc-link" href="#open">Open monitoring</a>
+        <a class="toc-link" href="#tantric">Mantra, imagery &amp; senses</a>
+        <a class="toc-link" href="#kindness">Kindness practice</a>
+        <a class="toc-link" href="#walking">Walking meditation</a>
+        <span class="toc-grp">Put it together</span>
+        <a class="toc-link" href="#session">Complete 20-minute session</a>
+        <a class="toc-link" href="#plan">Eight-week progression</a>
+        <span class="toc-grp">Care &amp; limits</span>
+        <a class="toc-link" href="#trouble">Troubleshooting</a>
+        <a class="toc-link" href="#hurt">When practice hurts</a>
+        <a class="toc-link" href="#myths">Common misconceptions</a>
+        <a class="toc-link" href="#refs">Sources</a>
+      </nav>
+    </details>
+
+    <div class="titleblock">
+      <h1>Yoga and meditation: training attention, breath, and the body</h1>
+      <p class="dek">Meditation is not emptying your mind. You place attention somewhere on purpose, notice when it has wandered, and bring it back kindly as many times as needed. This guide teaches the core techniques step by step, in plain physiology, and shows honestly how strong the clinical evidence is for each claim.</p>
+      <p class="disclaimer"><strong>Educational guide only</strong> — not medical or psychological treatment. Practise gently, stop anything that causes sharp pain, dizziness, or lasting distress, and consult a clinician for persistent symptoms. Traditions supply the techniques; the evidence sections separate what controlled trials support from what they do not.</p>
+    </div>
+
+    <div class="kpis wide-block" aria-label="Headline clinical benchmarks">
+      <div class="kpi">
+        <span class="kpi-val">0.30–0.38</span>
+        <span class="kpi-label">8-week symptom reduction</span>
+        <span class="kpi-note">Small-to-moderate ES across 47 RCTs (n = 3,515; Goyal et al., 2014): anxiety 0.38, pain 0.33, depression 0.30.</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val ochre">HR 0.69</span>
+        <span class="kpi-label">Depressive relapse risk</span>
+        <span class="kpi-note">~31% lower relapse hazard with MBCT vs. no MBCT across 9 trials (n = 1,258; Kuyken et al., 2016).</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">~6 / min</span>
+        <span class="kpi-label">Resonance slow breathing</span>
+        <span class="kpi-note">~0.1 Hz pacing reliably lifts vagal HRV during practice (223 studies; Laborde et al., 2022).</span>
+      </div>
+      <div class="kpi">
+        <span class="kpi-val">13 min/day</span>
+        <span class="kpi-label">Time to measurable gain</span>
+        <span class="kpi-note">Improved attention &amp; mood at 8 weeks (~12.1 hrs total), not yet at 4 weeks (Basso et al., 2019).</span>
+      </div>
+    </div>
+
+    <section id="what">
+      <h2>What meditation is, and what it is not</h2>
+      <p>Meditation is a family of attention-training exercises built around one simple loop. You pick an anchor — the breath at your belly or nostrils, felt body sensation, a repeated phrase, ambient sounds, or a visualized scene — and rest your attention there.</p>
+      <p>Sooner or later, you catch yourself planning, remembering, or worrying. That moment of noticing is not a failure; it is the repetition that trains the skill. You let the thought pass and return to your anchor. Over weeks of daily practice, returning grows faster and less effortful, building what researchers call <strong>decentering</strong>: seeing thoughts as passing mental events rather than commands or facts.</p>
+
+      <h3>Four main practice families</h3>
+      <ul>
+        <li><strong>Focused attention</strong> holds one anchor and returns to it repeatedly. Breath counting and mantra repetition belong here.</li>
+        <li><strong>Interoceptive (body-based) practice</strong> moves attention systematically through felt internal sensations. The body scan is the standard form.</li>
+        <li><strong>Open monitoring</strong> releases any single anchor and observes whatever arises — sound, sensation, thought, emotion — without chasing or pushing it away.</li>
+        <li><strong>Constructive (kindness and compassion) practice</strong> deliberately warms attention toward yourself and others through repeated phrases and imagery.</li>
+      </ul>
+      <p>Tantric meditation, covered in its own section below, weaves focused attention, vivid imagery, mantra, and intense sensory awareness into one toolkit. Yoga enters alongside meditation in two practical roles: graded physical exercise (stretching, strength, and balance paced to breath) and physical preparation that helps the body sit comfortably. Neither role requires adopting any doctrine or metaphysical belief.</p>
+
+      <div class="callout">
+        <p><strong>The organising idea.</strong> Every technique in this guide runs the same loop in different clothes: anchor attention, notice wandering, and return without scolding yourself. A scattered session usually worked anyway — you noticed scattering repeatedly, which is exactly the skill under training.</p>
+      </div>
+
+      <p>One misconception is worth correcting upfront: a blank mind is not the goal, and rarely the starting state. Human minds wander by default. Brain imaging shows the default-mode network active during self-referential thought; experienced meditators show it quieter <em>during</em> practice, not erased. Chasing silence breeds frustration, whereas catching wandering sooner and returning gently is concrete, learnable, and measurable.</p>
+    </section>
+
+    <section id="evidence">
+      <h2>What the evidence shows, and how big it is</h2>
+      <p>The benchmark clinical synthesis remains Goyal and colleagues' 2014 systematic review in <em>JAMA Internal Medicine</em>: 47 randomised trials covering 3,515 participants, mostly comparing meditation programmes against active controls matched for time and attention. Mindfulness meditation showed <strong>moderate-strength evidence</strong> for small-to-moderate improvements in anxiety (effect size 0.38 at 8 weeks; 0.22 at 3–6 months), depression (0.30 at 8 weeks; 0.23 at 3–6 months), and pain (0.33).</p>
+      <p>Evidence for stress, quality of life, sleep, attention, and substance use was low or insufficient in that review, and meditation did not outperform exercise, medication, or other active therapies. Read that plainly: meditation helps modestly, roughly on par with other reasonable interventions, and is not a superior cure.</p>
+      <p class="src">Interpreting standardized effect sizes: ~0.20 is small, ~0.50 is medium, and ~0.80 is large. Trial effects naturally shrink against active controls compared with passive waiting lists, which reflects honest experimental design.</p>
+
+      <figure class="figure wide-block">
+        <p class="figure-title">Mindfulness effects are small-to-moderate at 8 weeks and soften by 3–6 months</p>
+        <p class="figure-sub">Goyal et al. (2014), <em>JAMA Internal Medicine</em> · 47 RCTs (n = 3,515), mostly active controls · Standardized mean difference (positive = greater symptom reduction vs. control).</p>
+        <div class="canvasbox">
+          <canvas id="chartGoyal" role="img" aria-label="Horizontal bar chart of Goyal et al. 2014 mindfulness effect sizes: Anxiety 8 weeks 0.38, Anxiety 3 to 6 months 0.22, Depression 8 weeks 0.30, Depression 3 to 6 months 0.23, Pain 0.33."></canvas>
+        </div>
+        <figcaption>Both anxiety (0.38 to 0.22) and depression (0.30 to 0.23) effects attenuate over 3–6 months after an 8-week programme ends. Ongoing practice matters more than completing a single course.</figcaption>
+      </figure>
+
+      <p>Two additional findings carry extra weight because they rest on strong designs. First, <strong>mindfulness-based cognitive therapy (MBCT)</strong> prevents depressive relapse in people with recurrent depression. An individual-patient-data meta-analysis of 9 randomised trials (n = 1,258; Kuyken et al., 2016) found MBCT cut relapse hazard by roughly a third versus no MBCT (hazard ratio 0.69), with the clearest benefit for people carrying more residual symptoms; in the large PREVENT trial, it performed comparably to maintenance antidepressants over two years.</p>
+      <p>Second, <strong>voluntary slow breathing</strong> reliably shifts physiology during practice itself. Laborde and colleagues' 2022 systematic review and meta-analysis of 223 studies showed that slow breathing consistently raises vagally mediated heart-rate variability (HRV) — a measurable index of parasympathetic calming — during and shortly after practice.</p>
+      <p><strong>Yoga</strong> as a combined package (postures, breathing, relaxation, and meditation) has its strongest support for chronic non-specific low-back pain. The updated Cochrane review (Wieland et al., 2022) found low-to-moderate certainty evidence for small improvements in pain and back-related function at three months compared with non-exercise controls, and little to no difference compared with other back-focused exercise. Yoga also shows moderate benefits versus inactive controls for balance and mobility in older adults (Youkhana et al., 2016), though effects narrow against matched exercise.</p>
+      <p>For mood symptoms, yoga meta-analyses find weak-to-moderate short-term reductions in symptom <em>scores</em>, with no demonstrated efficacy for diagnosed anxiety disorders (Cramer et al., 2018). Because participants always know they are doing yoga and controls are often passive, yoga trials carry higher bias risk than drug trials. Treat yoga as enjoyable, graded exercise that trains breath and attention, and you will never overclaim it.</p>
+
+      <div class="callout">
+        <p><strong>How to read evidence grades in this guide.</strong> <em>Strong</em>: replicated across meta-analyses of randomised trials. <em>Moderate</em>: multiple trials, some risk of bias or mixed controls. <em>Weak</em>: small, high-bias, passive-control, or laboratory-only studies. Claims lacking adequate evidence are left out rather than presented and debunked.</p>
+      </div>
+    </section>
+
+    <section id="dose">
+      <h2>How much practice, and how soon anything changes</h2>
+      <p>Start smaller than your ambition and prioritise consistency. In a randomised trial at New York University, meditation-naive adults completed a 13-minute guided meditation daily for eight weeks (Basso et al., 2019). At four weeks, they showed no measurable edge over a podcast control. By eight weeks — roughly 12.1 cumulative hours of practice — the meditation group showed improved attention, working memory, and recognition memory, lower negative mood, and reduced anxiety under a laboratory stressor.</p>
+      <p>A dose-response meta-regression of 203 randomised trials (Strohmaier, 2020) found little evidence that larger prescribed doses yield proportionally larger symptom reductions. Regular daily frequency matters at least as much as session length.</p>
+      <p>Translate that simply: aim for 5–10 minutes daily during your first two weeks, building toward 15–20 minutes on most days by weeks six to eight. Even a single brief sitting pays off immediately — eight minutes of mindful breathing measurably trims mind-wandering in lab tests — so a short session on a hard day still counts. Judge your practice at week eight, not day three.</p>
+
+      <div class="table-wrap wide-block">
+        <table class="sortable" aria-label="Practice stages, daily dose, and expected changes">
+          <thead>
+            <tr>
+              <th data-sort="num" aria-sort="none">Stage <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="num" aria-sort="none">Daily dose <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">What to expect <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-sort-val="1">Days 1–14</td>
+              <td data-sort-val="5">5–10 min focused attention</td>
+              <td>Your mind wanders constantly. That is normal; the win is noticing and returning dozens of times.</td>
+            </tr>
+            <tr>
+              <td data-sort-val="2">Weeks 3–4</td>
+              <td data-sort-val="10">10–15 min; add body scan</td>
+              <td>Returning speeds up; sleepiness or restlessness usually become the main hurdles.</td>
+            </tr>
+            <tr>
+              <td data-sort-val="3">Weeks 5–8</td>
+              <td data-sort-val="15">15–20 min; add open monitoring &amp; mantra or imagery</td>
+              <td>The window where trials first detect attention and mood gains (Basso et al., 2019).</td>
+            </tr>
+            <tr>
+              <td data-sort-val="4">After week 8</td>
+              <td data-sort-val="20">20 min most days, or two shorter sits</td>
+              <td>Maintenance. Anxiety and depression gains soften by 3–6 months if practice stops (Goyal et al., 2014).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="posture">
+      <h2>Posture you can hold</h2>
+      <p>Meditation posture has one job: keep you alert and stable without strain. "Spine tall, chin level, shoulders dropped" means <em>upright and balanced</em>, never stiff. Imagine a light thread lifting the crown of your head while your weight settles into your seat. Slumping dulls attention into sleepiness; bracing builds tension and pain. Aim for the middle and adjust gently whenever you notice either extreme.</p>
+
+      <h3>Three seats, in order of practicality</h3>
+      <ul>
+        <li><strong>Chair (best for most beginners).</strong> Sit toward the front half of a firm chair with both feet flat on the floor, knees near right angles, and hands resting on your thighs. Let the backrest support you lightly without leaning heavily into it. A chair is fully legitimate meditation posture — you are training attention, not flexibility.</li>
+        <li><strong>Floor, supported.</strong> Sit cross-legged on a firm cushion or folded blanket high enough to lift your hips above your knees, tucking the outer edges of your feet comfortably. Your knees do not need to touch the floor. If knees or hips complain within minutes, switch to a chair — pain is information to adjust, not an endurance test.</li>
+        <li><strong>Lying down.</strong> Ideal for body scans or when ill or fatigued. Extend your legs (or bend your knees with feet flat if you start drifting off), rest arms at your sides, and place small cushions under your head and knees. Practise lying down when you are reasonably rested so it stays awake practice rather than a nap.</li>
+      </ul>
+      <p>Before starting, feel your contact points — seat, feet, and hands — and let one exhale soften your shoulders. Close your eyes softly, or keep them half-open with a relaxed downward gaze if closing them triggers sleepiness or unease. Rest your hands on your thighs, knees, or lap. If you need to adjust mid-session, move once slowly, then settle back into stillness.</p>
+
+      <div class="callout caution">
+        <p><strong>The pain rule.</strong> Dull ache from sitting still: notice it, shift weight slightly, and continue. Sharp, shooting, or joint pain, numbness that lingers after one adjustment, or pain that restricts breathing: stop immediately and change posture. Listening to joint signals is skilled practice, not quitting.</p>
+      </div>
+    </section>
+
+    <section id="yoga">
+      <h2>Yoga movement: exercise that prepares attention</h2>
+      <p>Use yoga the way clinical trials do: as graded physical exercise paired with breath-paced attention. A brief sequence loosens the hips and spine for sitting and gives restless minds a clear moving anchor. Move slowly enough to breathe comfortably through your nose, letting each transition span one full breath. Aim for a mild stretch sensation — never a contest — and modify or skip any posture that causes sharp pain.</p>
+
+      <div class="table-controls wide-block">
+        <div class="filter-chips" role="group" aria-label="Filter yoga movements" data-filter-table="yogaTable">
+          <button type="button" class="chip active" data-filter="all">All movements</button>
+          <button type="button" class="chip" data-filter="mobility">Spine &amp; mobility</button>
+          <button type="button" class="chip" data-filter="strength">Strength &amp; balance</button>
+          <button type="button" class="chip" data-filter="rest">Rest &amp; release</button>
+        </div>
+      </div>
+
+      <div class="table-wrap wide-block">
+        <table class="sortable" id="yogaTable" aria-label="Foundational yoga movement sequence">
+          <thead>
+            <tr>
+              <th data-sort="text" aria-sort="none">Movement <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">Focus <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">How to do it <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">Breath &amp; attention cue <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="mobility">
+              <td>Cat–cow (all fours)</td>
+              <td><span class="tag-cell">Spine &amp; mobility</span></td>
+              <td>Round your back upward on the exhale; let your belly soften and chest open on the inhale. Repeat for 6–8 slow cycles.</td>
+              <td>Let the breath initiate each wave; warms the spine before sitting.</td>
+            </tr>
+            <tr data-cat="mobility">
+              <td>Downward-facing dog (modified)</td>
+              <td><span class="tag-cell">Spine &amp; mobility</span></td>
+              <td>Hands and feet on the floor, hips lifted, knees bent freely as you pedal your heels. Hands on a sturdy chair seat works just as well.</td>
+              <td>Lengthens backs of legs and shoulders; bring attention to stretch sensation, not depth.</td>
+            </tr>
+            <tr data-cat="strength">
+              <td>Warrior II</td>
+              <td><span class="tag-cell">Strength &amp; balance</span></td>
+              <td>Take a wide stance, bend your front knee over your ankle, extend arms wide, and gaze past your front hand. Hold 5 breaths; switch sides.</td>
+              <td>Builds leg strength and steadiness; if the thigh shakes, notice shaking as simple sensation.</td>
+            </tr>
+            <tr data-cat="strength">
+              <td>Tree balance</td>
+              <td><span class="tag-cell">Strength &amp; balance</span></td>
+              <td>Stand on one leg, placing the opposite foot against your calf or ankle (never directly on the knee). Hands at chest or overhead; switch sides.</td>
+              <td>Balance training is attention training — wobbling and steadying is the whole exercise.</td>
+            </tr>
+            <tr data-cat="mobility">
+              <td>Seated twist</td>
+              <td><span class="tag-cell">Spine &amp; mobility</span></td>
+              <td>Sit tall, cross one leg, and turn your torso gently toward the bent knee with the opposite elbow braced lightly outside it. Hold 5 breaths per side.</td>
+              <td>Lengthen the spine on each inhale, rotate softly on each exhale without forcing.</td>
+            </tr>
+            <tr data-cat="rest">
+              <td>Standing forward fold &amp; rest</td>
+              <td><span class="tag-cell">Rest &amp; release</span></td>
+              <td>Hinge from your hips with soft knees and relaxed arms for a few breaths; then lie down for two quiet minutes of stillness.</td>
+              <td>Rest is part of the training: feel the whole body settling after effort.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Three sessions a week of 15–30 minutes matches the volume used in most trials. If you already exercise vigorously, yoga's added value lies in breath pacing, balance, and carrying bodily awareness into sitting practice. If you are new to exercise or live with cardiovascular disease, uncontrolled hypertension, recent surgery, or balance impairments, consult a clinician before vigorous sequences, inversions, or breath holds — none of which this guide requires.</p>
+    </section>
+
+    <section id="breath">
+      <h2>Breathing slowly: the lever you can feel</h2>
+      <p>Breathing is the one piece of the autonomic stress response you can steer directly. Voluntary slow breathing near each person's baroreflex resonance frequency — typically around <strong>5.5 to 6 breaths per minute (~0.1 Hz)</strong>, especially with a longer exhale — reliably lifts vagally mediated heart-rate variability, eases heart rate, and increases subjective calm (Laborde et al., 2022, 223 studies; Zaccaro et al., 2018).</p>
+      <p>Recent randomised trials reinforce this acute lever. A meta-analysis of breathwork RCTs (Fincham et al., 2023) found a small-to-moderate reduction in self-reported stress (g = −0.35). In a one-month Stanford RCT (N = 108; Balban et al., 2023), five minutes daily of structured breathwork — especially <strong>cyclic sighing</strong> (a full nasal inhale, a brief second nasal top-up inhale, and a long slow exhale) — improved positive mood and lowered resting respiratory rate more than five minutes of mindfulness meditation. Heart-rate-variability biofeedback showed large effects across 24 mostly small studies (g = 0.83; Goessl et al., 2017), though broader reviews grade clinical evidence for biofeedback as weak-to-moderate: the rock-solid effect is the acute physiological calming during slow breathing itself.</p>
+
+      <h3>Three steps to steady slow breathing</h3>
+      <ol>
+        <li><strong>Breathe quietly through your nose</strong> if comfortable, letting your belly and lower ribs widen naturally. Avoid theatrical deep gulps of air; ordinary-sized, unhurried breaths prevent light-headedness from blowing off carbon dioxide.</li>
+        <li><strong>Make the exhale longer than the inhale.</strong> Try inhaling for 4 seconds and exhaling for 6 seconds (6 breaths/minute). If counting feels tight, use 3 and 5, or simply let each out-breath trail smoothly longer than the in-breath. For acute stress relief, try cyclic sighing: inhale comfortably through your nose, add a quick second sniff to top off the lungs, then exhale long and slow.</li>
+        <li><strong>Skip breath holds and rapid hyperventilation.</strong> Smooth inhale into smooth exhale for two to five minutes settles most nervous systems without risk. Prolonged retention and rapid-breathing protocols belong only in supervised settings: they can trigger tingling, dizziness, panic, or fainting, and carry real danger with cardiovascular disease, epilepsy, pregnancy, or panic disorder. <strong>Never</strong> practise forceful or rapid breathing in or near water, while driving, or standing where a faint could cause injury — shallow-water blackout without warning is a documented drowning mechanism.</li>
+      </ol>
+
+      <div class="widget wide-block" aria-label="Interactive slow breathing pacer">
+        <div class="widget-head">
+          <div>
+            <p class="widget-title">Interactive breathing pacer</p>
+            <p class="widget-sub">Choose a verified cadence, sit comfortably, and follow for a 2-minute dose.</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Breathing cadence">
+            <button type="button" class="seg-btn" data-pacer-mode="46" aria-pressed="true">4–6 Exhale (6/min)</button>
+            <button type="button" class="seg-btn" data-pacer-mode="55" aria-pressed="false">5–5 Resonance (6/min)</button>
+            <button type="button" class="seg-btn" data-pacer-mode="sigh" aria-pressed="false">Cyclic sigh (~5.5/min)</button>
+          </div>
+        </div>
+        <div class="pacer-stage">
+          <div class="pacer-visual">
+            <div class="pacer-aura" id="pacerAura"></div>
+            <svg class="pacer-ring-svg" viewBox="0 0 196 196" aria-hidden="true">
+              <circle class="pacer-track" cx="98" cy="98" r="90"></circle>
+              <circle class="pacer-arc" id="pacerArc" cx="98" cy="98" r="90"></circle>
+            </svg>
+            <div class="pacer-center">
+              <span class="pacer-phase" id="pacerPhase">Ready</span>
+              <span class="pacer-count" id="pacerCount">4 : 6</span>
+            </div>
+          </div>
+          <div class="pacer-meta">
+            <span>Elapsed: <strong id="pacerElapsed">0:00</strong> / 2:00</span>
+            <span>Cycles: <strong id="pacerCycles">0</strong></span>
+            <span>Rate: <strong id="pacerRate">6.0 / min</strong></span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="pacerToggle">Start pacing</button>
+            <button type="button" class="btn btn-ghost" id="pacerReset">Reset</button>
+          </div>
+          <p class="pacer-footnote" id="pacerDesc">Inhale quietly through your nose for 4 seconds; exhale slowly for 6 seconds. Stop and breathe naturally if you feel light-headed.</p>
+        </div>
+      </div>
+
+      <p>Use slow breathing as a bridge into meditation rather than the entire practice. Two minutes of paced breathing settles physical arousal so attention training runs more smoothly, and a few slow breaths mid-day are valuable on their own. Because breathing alone does not train noticing and returning, pair it with the anchor practices below.</p>
+    </section>
+
+    <section id="focus">
+      <h2>Focused attention: breath counting, taught properly</h2>
+      <span class="grade-pill">Evidence grade: Strong (core component of mindfulness trials)</span>
+      <p>Focused attention is the foundational exercise behind the clinical trial effect sizes reported above.</p>
+      <ol>
+        <li><strong>Pick one anchor spot.</strong> For most beginners, the rise and fall of the belly is easiest to feel. Alternatively, notice cool air at the nostrils or the breath as one whole sensation. Choose one spot and stick with it for the entire session.</li>
+        <li><strong>Count breaths to ten, then restart.</strong> Count "one" on the first breath cycle (or inhale one, exhale two), up to ten, then begin again at one. Counting gives an active mind a light task and turns wandering into an unmistakable signal: losing your count <em>is</em> the detection.</li>
+        <li><strong>Notice wandering, label lightly, return to one.</strong> Whenever you realise you are planning or ruminating, note "thinking" silently and begin again at one without self-criticism. Every return is one repetition of the exercise; fifty returns in a sitting means fifty repetitions completed.</li>
+        <li><strong>Adjust for the two classic drifts.</strong> If <em>drowsiness</em> blurs the anchor, straighten your spine, open your eyes halfway, take one fuller breath, or stand up. If <em>restlessness</em> pulls constantly at you, shorten the sitting instead of fighting and lean into feeling the physical texture of each breath.</li>
+      </ol>
+      <p>After about two weeks of reliable counting, drop the numbers and follow each breath's full arc — temperature at the nostrils, expansion of the ribs, and the brief pause where each breath turns. Five minutes a day is plenty at first; steady repetition across days beats occasional marathon sits.</p>
+    </section>
+
+    <section id="bodyscan">
+      <h2>Body scan and circulating attention through the body</h2>
+      <span class="grade-pill moderate">Evidence grade: Moderate (interoceptive awareness &amp; MBSR core)</span>
+      <p>Body-based attention anchors mindfulness-based stress reduction. A 2025 meta-analysis of 29 randomised trials (n = 2,191; Treves, Schwartz et al., 2025) found mindfulness training improves self-reported interoception — noticing internal body signals — by a small-to-medium margin (Hedges' g = 0.31 overall; g = 0.41 for mindfulness programmes), and those gains tracked reductions in psychological distress. Laboratory studies add helpful nuance (Khalsa et al., 2008, 2019): meditation boosts <em>self-reported</em> body awareness more clearly than objective heartbeat-counting accuracy. Treat the scan as practical training in noticing and naming everyday bodily signals.</p>
+      <p>During a scan, you sweep attention systematically from feet to head, feeling whatever is actually there — warmth, pressure, tingling, heaviness, or blankness. Traditional systems often describe this as moving a current or energy through the body. In plain physiology, resting steady attention on a region while breathing slowly amplifies sensory signals already travelling along your nerves and shifts local muscle tone and blood flow, creating a vivid sense of warmth or circulation. Train the noticing itself without needing to debate what the sensation "ultimately" is.</p>
+
+      <h3>The 10-minute sweep, step by step</h3>
+      <ol>
+        <li><strong>Settle.</strong> Sit or lie down. Do two minutes of slow paced breathing first and let the surface beneath you take your weight.</li>
+        <li><strong>Feet to pelvis.</strong> Rest attention in both feet — toes, soles, heels — for twenty seconds. Move steadily through calves, knees, thighs, and hips, letting each exhale soften the area by a fraction.</li>
+        <li><strong>Belly and chest.</strong> Feel the abdomen expand and recede with breath, then sense the chest, upper back, and shoulders. Notice how stress and emotion register here earlier than in conscious thought.</li>
+        <li><strong>Arms, neck, and face.</strong> Sweep through upper arms, forearms, palms, and fingers; then neck, jaw, eyes, forehead, and scalp. Most people discover quiet jaw or brow tension only when attention lands there.</li>
+        <li><strong>Circulate whole-body attention.</strong> On each inhale, let awareness widen from your feet up to the crown of your head; on each exhale, let the whole body soften downward. Take three to five breaths in this direction, reverse for a few breaths, and finish by sensing the entire body as one field for one minute before opening your eyes.</li>
+      </ol>
+
+      <p>If a region feels numb or blank, do not invent sensations — note "blank" and move on. If an area holds intense pain or distress, rest attention gently at its outer edge (the breath around it, or the skin nearby) and shorten the scan. People with trauma histories often benefit from keeping eyes open and using an external anchor (room sounds, feet pressing into the floor) rather than prolonged internal scanning.</p>
+
+      <div class="callout">
+        <p><strong>What warmth and tingling mean.</strong> Spreading warmth, pulsing, and gentle flow sensations are normal byproducts of sustained attention, relaxed muscles, and slow breathing. Take them as quiet feedback that attention has landed in the body — neither something to chase nor something to over-interpret.</p>
+      </div>
+    </section>
+
+    <section id="open">
+      <h2>Open monitoring: letting experience come to you</h2>
+      <span class="grade-pill moderate">Evidence grade: Moderate (component of mindfulness programmes)</span>
+      <p>Once two to four weeks of focused attention feel familiar, add brief stretches of open monitoring. Instead of holding one anchor, rest awareness broadly across the body and let sounds, sensations, thoughts, and feelings arrive and fade on their own.</p>
+      <p>When something vivid pulls at you, apply a single quiet label — "sound," "memory," "tightness," "annoyance" — and release it. One word acts as a handle rather than a story. Small shifts mark progress here: hearing a passing bird without commentary, or catching a harsh self-criticism as merely a passing thought. Those everyday moments are decentering in action, the core mechanism proposed to explain how MBCT prevents depressive relapse.</p>
+      <p>Start by placing open monitoring at the end of a session — for instance, ten minutes of breath focus followed by five minutes open. Whenever you notice you have been lost in daydreaming or rumination, step back to the breath. Open monitoring rarely works well when you are exhausted or highly agitated; keep your anchor close.</p>
+    </section>
+
+    <section id="tantric">
+      <h2>Mantra, imagery, and the senses: the tantric toolkit in plain physiology</h2>
+      <p>Tantric meditation traditions combine distinctive tools: silently repeated syllables or phrases (mantra), vivid sensory visualization, sustained awareness of bodily intensity including warmth and sexual arousal, and deliberate cultivation rather than suppression of emotional states. Because direct clinical trial evidence for tantric practice <em>as an integrated system</em> remains sparse — mostly small neuroimaging and physiology studies of advanced practitioners — this section teaches each practical component strictly at the strength its own evidence earns.</p>
+
+      <h3>1. Mantra repetition as a verbal anchor</h3>
+      <span class="grade-pill weak">Evidence grade: Weak for mantra-specific clinical effects</span>
+      <p>Against active controls, Goyal et al. (2014) found insufficient evidence for mantra programmes as a distinct treatment. A subsequent meta-analysis (Álvarez-Pérez et al., 2022) reported small-to-moderate reductions versus mostly inactive controls — anxiety g = −0.46, stress −0.45, depression −0.33, post-traumatic symptoms −0.59 — but most trials carried high risk of bias and cannot separate mantra-specific effects from generic focused attention, expectancy, or group support. Neuroimaging reviews of chanting likewise show engagement of attention and emotion-regulation networks comparable to other focused-attention anchors. Use mantra honestly as a verbal anchor that suits minds prone to inner chatter.</p>
+      <ol>
+        <li><strong>Choose a short, neutral phrase</strong> that triggers no inner debate — one or two syllables, or plain words like "breathing in, breathing out" or "calm, steady." Traditional syllables work identically on an attentional level; steady repetition matters more than the wording.</li>
+        <li><strong>Pair it gently with your breath</strong> — silent inner speech on each inhale and exhale, or quiet humming/chanting at low volume, which adds sound and chest vibration as extra sensory anchors.</li>
+        <li><strong>Return when thought intrudes.</strong> Run the exact same loop as breath counting. Because silent repetition occupies the verbal loop that fuels rumination, busy thinkers often find it easier to hold than breath alone.</li>
+        <li><strong>Use brief bursts in daily life.</strong> Two minutes of quiet repetition in a queue or on a commute builds daily consistency effortlessly.</li>
+      </ol>
+
+      <figure class="figure wide-block">
+        <p class="figure-title">Mantra trials show larger drops against passive controls, but carry high bias risk</p>
+        <p class="figure-sub">Álvarez-Pérez et al. (2022), <em>IJERPH</em> · Meta-analysis vs. mostly inactive controls (absolute Hedges' g). Against active controls, Goyal et al. (2014) found insufficient mantra-specific evidence.</p>
+        <div class="canvasbox">
+          <canvas id="chartMantra" role="img" aria-label="Horizontal bar chart of Alvarez-Perez et al. 2022 mantra effect sizes vs mostly inactive controls: Anxiety 0.46, Stress 0.45, Depression 0.33, Post-traumatic symptoms 0.59."></canvas>
+        </div>
+        <figcaption>Interpret these figures as mantra practice compared with doing nothing in mostly small, high-bias trials — not proof of a unique mantra therapy. Its practical strength is as a verbal anchor within the focused-attention family.</figcaption>
+      </figure>
+
+      <h3>2. Visualization as sustained sensory imagery</h3>
+      <span class="grade-pill weak">Evidence grade: Weak-to-moderate as a concentration technique</span>
+      <p>Tantric visualization trains attention by constructing and holding a detailed mental image — a figure, landscape, or field of light. Small laboratory studies of experienced Vajrayana practitioners show distinct brain-activity shifts consistent with demanding visual-working-memory effort (Amihai &amp; Kozhevnikov, 2014), though no clinical trials prove visualization superior to breath anchors for symptoms. Use it if your mind naturally prefers rich visual focus.</p>
+      <ol>
+        <li><strong>Build one safe scene layer by layer.</strong> Picture a calm place — real or imagined — adding light, temperature, ambient sound, and ground contact across several slow breaths.</li>
+        <li><strong>Hold and rebuild.</strong> Every time the scene blurs or fades, reconstruct it patiently. Rebuilding is the repetition.</li>
+        <li><strong>Link image with breath.</strong> Let light or warmth brighten gently on the inhale and soften on the exhale, coordinating imagery, breath, and bodily sensation into one coherent focus.</li>
+      </ol>
+      <p>A related imagery method with stronger trial backing is <strong>self-compassion imagery</strong> — picturing a steady, kindly presence and feeling its warmth — which belongs to the kindness family below.</p>
+
+      <h3>3. Working with arousal and strong sensation without acting on it</h3>
+      <p>The signature move in tantric training is neither mantra nor image: it is meeting strong bodily arousal — emotional, sensory, or sexual — with steady attention rather than suppressing or immediately discharging it. In clinical terms, this combines <strong>interoceptive exposure</strong> with <strong>urge surfing</strong>. Labelling raw physical sensations weakens their reactive pull, and most urges crest and subside within minutes if fuelled neither by acting nor by fighting.</p>
+      <ol>
+        <li><strong>Pause when intensity rises</strong> — attraction, irritation, grief, or craving — and locate where it sits physically: temperature, pressure, heartbeat, or muscle tightness.</li>
+        <li><strong>Describe it in pure sensation words</strong> for ten slow breaths: "heat in chest, pulse in palms, jaw tight." Dropping the storyline for direct sensation is the pivot.</li>
+        <li><strong>Exhale slowly through the crest.</strong> Let each long out-breath ride the wave down until it settles. You are rehearsing, in calm conditions, the exact regulatory skill needed during everyday temptation, conflict, and stress.</li>
+      </ol>
+      <p>Traditional systems also include partnered exercises such as shared eye contact or synchronised breathing. The non-negotiable baseline for any partnered work is explicit, freely given, revocable consent from every participant, full comfort stopping at any instant, and zero pressure to continue. Solo practice trains the identical attentional circuit with zero interpersonal risk — start there.</p>
+    </section>
+
+    <section id="kindness">
+      <h2>Kindness practice: deliberately warming the attention</h2>
+      <span class="grade-pill moderate">Evidence grade: Moderate (mood, positive affect &amp; self-compassion)</span>
+      <p>Loving-kindness and compassion meditation show moderate benefits in meta-analyses: reduced depression (Hedges' g = −0.61 against passive controls) and increased self-compassion, compassion, and positive emotions (Galante et al., 2014; Kirby et al., 2017). Effects are smaller against active controls and many trials remain modest in size, so treat kindness practice as a real, grounded lever on mood and harsh self-criticism.</p>
+      <ol>
+        <li><strong>Start with yourself, concretely.</strong> Silently repeat simple wishes in rhythm with your breath: <em>"May I be safe. May I be healthy. May I live with ease."</em> Notice whatever appears — warmth, flatness, resistance, or sadness — without arguing with it. Feeling neutral on day one is completely normal.</li>
+        <li><strong>Extend to a benefactor.</strong> Bring to mind someone whose kindness you have felt, offer the same phrases, and notice any shift in your chest or face.</li>
+        <li><strong>Widen gradually to a neutral person, then a difficult person</strong> — in that sequence, and only once earlier steps feel steady. Jumping straight to someone who hurt you usually creates forced performance rather than genuine warmth.</li>
+        <li><strong>Close back on yourself</strong> for one quiet minute, sensing your whole body. Many practitioners find this closing minute the most steadying part of the sit.</li>
+      </ol>
+      <p><strong>Compassion practice</strong> shifts the angle slightly: instead of wishing general well-being, you meet existing difficulty — starting with your own — with steady care: <em>"This is hard. Others feel this too. May I meet myself kindly here."</em> Self-compassion shows the clearest link to lower anxiety and depression in clinical studies and makes an especially effective entry point for self-critical minds.</p>
+    </section>
+
+    <section id="walking">
+      <h2>Walking meditation: attention at two miles an hour</h2>
+      <span class="grade-pill moderate">Evidence grade: Moderate (mindful component + established walking benefits)</span>
+      <p>Walking meditation brings attention training into everyday movement and offers a welcoming alternative whenever sitting still feels impossible.</p>
+      <ol>
+        <li><strong>Pick a quiet, flat stretch</strong> of 5 to 15 metres — a hallway, garden path, or calm stretch of pavement.</li>
+        <li><strong>Walk slower than usual.</strong> Feel each phase of every step: lifting the heel, swinging the foot forward, placing it down, shifting weight. If sensations blur together, slow slightly rather than concentrating harder.</li>
+        <li><strong>Pause at each end and turn deliberately.</strong> Sensing the pivot itself is part of the practice; then walk back.</li>
+        <li><strong>Return when the mind drifts.</strong> Ten minutes at this unhurried pace is a full meditation session and a smart choice on restless days.</li>
+      </ol>
+      <p>If it feels natural, match breath to footsteps — for example, inhaling over three steps and exhaling over three — without forcing counts. Practising outdoors adds the well-documented benefits of daylight and moderate physical activity on top of attention training.</p>
+    </section>
+
+    <section id="session">
+      <h2>A complete 20-minute session, start to finish</h2>
+      <p>This sequence combines the core practices into one balanced 20-minute routine (verified stage sum: 1 + 2 + 5 + 5 + 4 + 2 + 1 = 20 minutes). Use the guided timer below until the flow feels natural, then adapt freely.</p>
+
+      <div class="widget wide-block" aria-label="Interactive guided session timer">
+        <div class="widget-head">
+          <div>
+            <p class="widget-title">Guided session timer</p>
+            <p class="widget-sub">Follow each block with calm stage cues, or switch to the 5-minute short-day routine.</p>
+          </div>
+          <div class="seg-group" role="group" aria-label="Session length">
+            <button type="button" class="seg-btn" data-session-mode="full" aria-pressed="true">Full 20 min</button>
+            <button type="button" class="seg-btn" data-session-mode="short" aria-pressed="false">Short day 5 min</button>
+          </div>
+        </div>
+
+        <div class="session-readout">
+          <div>
+            <div class="session-stage-name" id="sessStageName">1. Arrive (1 min)</div>
+            <div class="session-stage-cue" id="sessStageCue">Sit tall, feel seat, feet, and hands, and set a plain intention: "For twenty minutes, I train attention."</div>
+          </div>
+          <div class="session-clock">
+            <div class="session-clock-main" id="sessStageTime">1:00</div>
+            <div class="session-clock-total" id="sessTotalTime">Total remaining: 20:00</div>
+          </div>
+        </div>
+
+        <div class="session-bar" aria-hidden="true">
+          <div class="session-bar-fill" id="sessBarFill"></div>
+        </div>
+
+        <div class="session-steps-pills" id="sessPills" aria-label="Session stages"></div>
+
+        <div class="session-actions">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="sessToggle">Start session</button>
+            <button type="button" class="btn btn-ghost" id="sessNext">Next stage</button>
+            <button type="button" class="btn btn-ghost" id="sessReset">Reset</button>
+          </div>
+          <label class="chime-toggle">
+            <input type="checkbox" id="sessChime">
+            Soft chime between stages
+          </label>
+        </div>
+      </div>
+
+      <ol>
+        <li><strong>Arrive (1 minute).</strong> Take your seat, feel contact at the chair, feet, and hands, and state one plain intention: "For twenty minutes, I train attention." Simple intentions outperform grand resolutions.</li>
+        <li><strong>Paced breathing (2 minutes).</strong> Breathe quietly through your nose — inhale 4, exhale 6, no holds — letting your shoulders drop on each out-breath.</li>
+        <li><strong>Focused attention with counting (5 minutes).</strong> Rest attention at the belly and count breaths to ten before restarting. Silently note "thinking" when you wander, and return to one. This block is your core attentional training.</li>
+        <li><strong>Body circulation sweep (5 minutes).</strong> Move attention from feet to face, taking two or three breaths per region and softening on each exhale. Close with three whole-body breaths, widening on the inhale and settling on the exhale.</li>
+        <li><strong>Mantra or imagery (4 minutes).</strong> Repeat your chosen phrase in rhythm with your breath, or rebuild your calm visual scene — whichever steadies attention better today.</li>
+        <li><strong>Open monitoring (2 minutes).</strong> Drop the single anchor. Let sounds, sensations, and thoughts pass with light one-word labels whenever something stands out.</li>
+        <li><strong>Close deliberately (1 minute).</strong> Feel the whole seated body again, open your eyes slowly, and move unhurriedly. Carry one grounding phrase into your next task: "feet on the floor, one thing at a time."</li>
+      </ol>
+
+      <div class="callout">
+        <p><strong>Short-day 5-minute version.</strong> When twenty minutes is impossible, run a condensed sequence: 30 seconds to arrive, 1.5 minutes of 4–6 paced breathing, and 3 minutes of breath counting (5 minutes total). Clinical trials reward consistency across days; protecting the daily habit beats protecting session length.</p>
+      </div>
+    </section>
+
+    <section id="plan">
+      <h2>An eight-week progression</h2>
+      <p>Move to the next stage when your current stage feels <em>slightly boring rather than overwhelming</em>. Boredom signals that returning to your anchor has grown reliable; ongoing struggle simply means staying put and practising gentle returns. If life interrupts your routine, restart at whichever stage feels comfortable — there is no streak to guard, only a skill to maintain.</p>
+
+      <div class="table-wrap wide-block">
+        <table class="sortable" aria-label="Eight-week meditation and yoga progression plan">
+          <thead>
+            <tr>
+              <th data-sort="num" aria-sort="none">Weeks <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="num" aria-sort="none">Sitting practice <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">Movement &amp; breath <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">Add when stable <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-sort-val="1">Weeks 1–2</td>
+              <td data-sort-val="5">5–10 min breath counting, daily</td>
+              <td>2 min paced breathing before sitting; yoga sequence twice weekly</td>
+              <td>Nothing extra — learn the gentle return.</td>
+            </tr>
+            <tr>
+              <td data-sort-val="3">Weeks 3–4</td>
+              <td data-sort-val="10">10–15 min; drop counting mid-session; body scan twice weekly</td>
+              <td>4–6 nasal pacing; walking meditation on restless days</td>
+              <td>Whole-body circulation sweep at the close of scans.</td>
+            </tr>
+            <tr>
+              <td data-sort-val="5">Weeks 5–6</td>
+              <td data-sort-val="15">15–20 min; finish with 5 min open monitoring</td>
+              <td>Yoga three times weekly; one mantra session weekly</td>
+              <td>Kindness practice, beginning with yourself.</td>
+            </tr>
+            <tr>
+              <td data-sort-val="7">Weeks 7–8</td>
+              <td data-sort-val="20">20 min complete session; alternate mantra and visualization days</td>
+              <td>One longer yoga session weekly; slow breathing or cyclic sighing in daily stress</td>
+              <td>Urge surfing with strong sensations using sensation-only naming.</td>
+            </tr>
+            <tr>
+              <td data-sort-val="9">Week 9+</td>
+              <td data-sort-val="25">20 min most days, self-directed mix</td>
+              <td>Keep the movement volume you genuinely enjoy</td>
+              <td>Optional 30–40 min weekly sit if appetite grows — earned, never forced.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="trouble">
+      <h2>Troubleshooting the usual obstacles</h2>
+      <p>Every practitioner hits these snags. Filter by category or search below to find the adjustment that matches what you are experiencing right now.</p>
+
+      <div class="table-controls wide-block">
+        <div class="filter-chips" role="group" aria-label="Filter troubleshooting obstacles" data-filter-table="troubleTable">
+          <button type="button" class="chip active" data-filter="all">All obstacles</button>
+          <button type="button" class="chip" data-filter="alertness">Alertness</button>
+          <button type="button" class="chip" data-filter="mind">Mind &amp; emotion</button>
+          <button type="button" class="chip" data-filter="body">Body</button>
+          <button type="button" class="chip" data-filter="breath">Breath</button>
+        </div>
+        <input type="search" class="table-search" id="troubleSearch" placeholder="Search obstacle or cue…" aria-label="Search troubleshooting table">
+      </div>
+
+      <div class="table-wrap wide-block">
+        <table class="sortable" id="troubleTable" aria-label="Common meditation obstacles and practical adjustments">
+          <thead>
+            <tr>
+              <th data-sort="text" aria-sort="none">Obstacle <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">Area <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">What is happening <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+              <th data-sort="text" aria-sort="none">Adjustment that works <span class="sort-ind" aria-hidden="true">▲▼</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="alertness">
+              <td>Sleepiness or drifting off</td>
+              <td><span class="tag-cell">Alertness</span></td>
+              <td>Posture has slumped, you are practising at a tired hour, or the anchor is too faint.</td>
+              <td>Sit taller, open your eyes halfway with a downward gaze, practise standing, splash cool water on your face, or shift practice earlier.</td>
+            </tr>
+            <tr data-cat="alertness">
+              <td>Restlessness or urge to quit</td>
+              <td><span class="tag-cell">Alertness</span></td>
+              <td>Your nervous system is activated; fighting restlessness piles a second struggle on top.</td>
+              <td>Shorten the sit, switch to walking meditation, emphasise a longer exhale, and label "restless" as the object of observation.</td>
+            </tr>
+            <tr data-cat="mind">
+              <td>Mind feels faster than ever</td>
+              <td><span class="tag-cell">Mind &amp; emotion</span></td>
+              <td>Training simply exposes busyness that was always running in the background — progress misread as failure.</td>
+              <td>Return to counting; whisper counts softly for a few breaths. Measure sessions by returns completed, never by silence achieved.</td>
+            </tr>
+            <tr data-cat="body">
+              <td>Physical aches</td>
+              <td><span class="tag-cell">Body</span></td>
+              <td>Stillness reveals postural strain or an underlying joint irritation.</td>
+              <td>Move from floor to chair, add firmer cushioning, shift once slowly mid-sit, and do gentle yoga on alternate days. Have persistent joint pain checked.</td>
+            </tr>
+            <tr data-cat="mind">
+              <td>Strong emotions surfacing</td>
+              <td><span class="tag-cell">Mind &amp; emotion</span></td>
+              <td>Dropping daily distractions lets stored grief, anger, or fear surface; common and usually brief.</td>
+              <td>Shift to external anchors (feet on floor, room sounds), shorten internal scanning, add kindness phrases, and sit quietly before standing. Review stop signals below.</td>
+            </tr>
+            <tr data-cat="body">
+              <td>"I feel nothing" in body scan</td>
+              <td><span class="tag-cell">Body</span></td>
+              <td>Attention is unfamiliar with that region, muscles are guarded, or baseline interoception is low.</td>
+              <td>Press your feet firmly into the floor to feel clear pressure, slow your sweep, and accept "blank" as valid data; sensitivity grows over weeks.</td>
+            </tr>
+            <tr data-cat="breath">
+              <td>Dizziness during breathing</td>
+              <td><span class="tag-cell">Breath</span></td>
+              <td>Breaths are too deep or fast, blowing off carbon dioxide (mild hyperventilation).</td>
+              <td>Take smaller, quieter nasal breaths, drop strict counts, and pause to breathe completely naturally until clear.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="hurt">
+      <h2>When practice hurts: adverse effects and stop signals</h2>
+      <p>Meditation is gentler than many interventions, yet it is not risk-free. In a systematic review of 83 studies (Farias et al., 2020), meditation-related adverse events averaged <strong>8.3%</strong> overall, but varied dramatically by study design: <strong>3.7%</strong> in controlled experimental trials versus <strong>33.2%</strong> in observational studies. Anxiety, low mood, and altered cognitive or perceptual experiences were most common.</p>
+      <p>Active harms monitoring sharpens that picture further. In qualitative work mapping difficult meditative states (Lindahl et al., 2017) and a structured assessment of standard eight-week mindfulness programmes (Britton et al., 2021), 83% of participants reported at least one meditation-related side effect, 58% reported at least one unpleasant experience, 37% reported negative impact on daily functioning, and <strong>6%–14%</strong> reported lasting adverse effects persisting beyond a month — most often dysregulated arousal or dissociation. Those rates sit broadly alongside standard psychotherapy, yet fewer than one in five meditation trials systematically monitor harms at all. Intensive silent retreats, long daily hours, and forceful breathwork carry the highest documented risks; none appear in this guide.</p>
+
+      <figure class="figure wide-block">
+        <p class="figure-title">Reported adverse-effect rates depend sharply on study design and active monitoring</p>
+        <p class="figure-sub">Prevalence across systematic reviews and harms-monitored cohorts: Farias et al. (2020, k = 83), Britton et al. (2021, 8-week MBPs), and Cramer et al. (2018, yoga epidemiology).</p>
+        <div class="canvasbox tall">
+          <canvas id="chartSafety" role="img" aria-label="Horizontal bar chart of reported adverse event rates: Yoga serious adverse events 1.9 percent, Meditation experimental studies 3.7 percent, Yoga any 12-month adverse event 4.6 percent, Meditation pooled 83 studies 8.3 percent, Meditation observational studies 33.2 percent, MBP negative functional impact under active monitoring 37.0 percent."></canvas>
+        </div>
+        <figcaption>Note on Britton et al. (2021): 37.0% reported any negative impact on daily functioning under active probing, while 6%–14% reported lasting negative effects persisting over one month. Yoga rates reflect 12-month practitioner prevalence (Cramer et al., 2018; 95% CIs: 3.8%–5.4% overall, 1.4%–2.4% serious).</figcaption>
+      </figure>
+
+      <div class="callout caution">
+        <p><strong>Stop practising and seek professional support promptly</strong> if sessions repeatedly bring on panic that does not settle after grounding, persistent derealisation or feeling detached from yourself, worsening intrusive distress across days, racing thoughts with decreased need for sleep, or any thoughts of self-harm. These are clear stop signals — never hurdles to push through.</p>
+      </div>
+
+      <p>People experiencing current psychosis, mania, severe trauma symptoms, or unstable cardiovascular disease should work within clinician-guided programmes rather than unsupervised intensive practice. Pregnancy, epilepsy, and panic disorder also warrant sticking strictly to gentle, natural slow breathing with zero breath retention or rapid pacing.</p>
+      <p>Yoga movement carries ordinary physical risks. Across epidemiological surveys reviewed by Cramer et al. (2018), <strong>4.6%</strong> of practitioners (95% CI: 3.8%–5.4%) reported a yoga-related adverse event over 12 months — mainly muscle strains and sprains — with <strong>1.9%</strong> (95% CI: 1.4%–2.4%) reporting serious injuries. Warm up gradually, never force a joint to end-range, adapt inversions and deep forward folds for glaucoma, osteoporosis, recent surgery, or pregnancy, and stop any posture that triggers sharp pain.</p>
+      <p>For transient overwhelm during sitting practice, simple grounding resets work well: open your eyes, name five objects you can see, press your feet firmly into the floor, breathe naturally, splash cool water on your face, or walk outdoors. If closed-eye body scanning reliably spikes anxiety, switch to eyes-open practice with external anchors (room sounds, a visual point, or mantra). Scaling back your dose is competent practice, not avoidance.</p>
+
+      <div class="callout">
+        <p><strong>The moderate-dose principle.</strong> Longer daily sits do not reliably yield larger clinical gains (Strohmaier, 2020), while documented harms cluster at high intensity and high volume. Consistent, moderate practice — stopping while it still feels like steady training rather than grim endurance — captures the benefits clinical trials actually measure.</p>
+      </div>
+    </section>
+
+    <section id="myths">
+      <h2>Common misconceptions</h2>
+      <ul>
+        <li><strong>"A good session means a quiet mind."</strong> Not as a realistic starting bar. Minds wander by default in everyone; experienced meditators show reduced wandering <em>during</em> practice, not permanent silence. Count returns, not blank minutes.</li>
+        <li><strong>"You must sit cross-legged on the floor."</strong> False. Clinical trials routinely use chairs, cushions, and lying postures according to comfort. Posture only needs to keep you stable and awake.</li>
+        <li><strong>"Wandering means I am bad at meditation."</strong> Backwards. Catching wandering <em>is</em> the training repetition. A sit filled with returns is a productive sit.</li>
+        <li><strong>"Deeper breathing is always better."</strong> False, and the main driver of preventable dizziness. Quiet, ordinary-sized slow breaths with a longer exhale outperform forced deep inhaling.</li>
+        <li><strong>"More hours always produce bigger gains."</strong> Unproven. Dose-response analyses show no neat linear curve; daily frequency over eight weeks matters more than marathon sittings.</li>
+        <li><strong>"Meditation replaces clinical treatment."</strong> Overstated. Effects are small-to-moderate and comparable to — not superior to — standard therapies. MBCT's relapse-prevention role is well established, and any medication change belongs in partnership with your clinician.</li>
+        <li><strong>"Body warmth or tingling means something mystical is happening."</strong> Unnecessary assumption. Warmth, pulsing, and gentle flow arise naturally from focused attention, slower breathing, and relaxed muscles, serving cleanly as feedback that attention is anchored in the body.</li>
+        <li><strong>"A session must feel peaceful to count."</strong> False. Boredom, restlessness, and noticing discomfort are routine raw material; calm tends to follow weeks of training rather than precede it.</li>
+      </ul>
+    </section>
+
+    <section id="refs">
+      <h2>Sources</h2>
+      <p class="src">Peer-reviewed systematic reviews, meta-analyses, and randomised trials only. Effect sizes reflect each study's specified control condition; comparisons against passive waiting lists consistently run larger than active-control benchmarks.</p>
+      <ol class="refs">
+        <li>Goyal, M. et al. (2014). Meditation programs for psychological stress and well-being: a systematic review and meta-analysis. <em>JAMA Internal Medicine</em>, 174(3), 357–368. 47 RCTs, n = 3,515; anxiety ES = 0.38 (8 wk) / 0.22 (3–6 mo), depression 0.30 (8 wk) / 0.23 (3–6 mo), pain 0.33.</li>
+        <li>Kuyken, W. et al. (2016). Efficacy of mindfulness-based cognitive therapy in prevention of depressive relapse: an individual patient data meta-analysis from randomized trials. <em>JAMA Psychiatry</em>, 73(6), 565–574. 9 RCTs, n = 1,258; HR = 0.69 vs. no MBCT.</li>
+        <li>Basso, J. C. et al. (2019). Brief, daily meditation enhances attention, memory, mood, and emotional regulation in non-experienced meditators. <em>Behavioural Brain Research</em>, 356, 208–220. 13 min/day; benefits at 8 weeks (~12.1 hrs total), not at 4 weeks.</li>
+        <li>Strohmaier, S. (2020). The relationship between doses of mindfulness-based programs and depression, anxiety, stress, and mindfulness: a dose-response meta-regression of randomized controlled trials. <em>Mindfulness</em>, 11, 1315–1335. 203 RCTs.</li>
+        <li>Laborde, S. et al. (2022). Effects of voluntary slow breathing on heart rate and heart rate variability: a systematic review and a meta-analysis. <em>Neuroscience &amp; Biobehavioral Reviews</em>, 138, 104711. 223 studies.</li>
+        <li>Balban, M. Y., Neri, E., Kogon, M. M., Zeitzer, J. M., Spiegel, D., &amp; Huberman, A. D. (2023). Brief structured respiration practices enhance mood and reduce physiological arousal. <em>Cell Reports Medicine</em>, 4(1), 100895. N = 108; 5 min/day cyclic sighing vs. mindfulness over 1 month.</li>
+        <li>Zaccaro, A. et al. (2018). How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. <em>Frontiers in Human Neuroscience</em>, 12, 353.</li>
+        <li>Goessl, V. C., Curtiss, J. E., &amp; Hofmann, S. G. (2017). The effect of heart rate variability biofeedback training on stress and anxiety: a meta-analysis. <em>Psychological Medicine</em>, 47(15), 2578–2586. 24 studies; Hedges' g = 0.83.</li>
+        <li>Fincham, G. W. et al. (2023). Effect of breathwork on stress and mental health: a meta-analysis of randomised-controlled trials. <em>Scientific Reports</em>, 13, 432. Subjective stress g = −0.35.</li>
+        <li>Álvarez-Pérez, Y. et al. (2022). Effectiveness of mantra-based meditation on mental health: a systematic review and meta-analysis. <em>International Journal of Environmental Research and Public Health</em>, 19(6), 3380. Anxiety g = −0.46, stress −0.45, depression −0.33, PTSD −0.59 vs. mostly inactive controls; predominantly high risk of bias.</li>
+        <li>Treves, I. N., Schwartz, K. et al. (2025). Minding the body: a meta-analysis of the effects of mindfulness meditation training on self-reported interoception. 29 RCTs, n = 2,191; g = 0.31 overall, g = 0.41 for mindfulness programmes.</li>
+        <li>Khalsa, S. S. et al. (2008; 2019). Interoceptive awareness in experienced meditators: higher self-rated awareness without superior objective heartbeat-detection accuracy compared with controls.</li>
+        <li>Amihai, I., &amp; Kozhevnikov, M. (2014). Arousal vs. relaxation: a comparison of the neurophysiological and cognitive correlates of Vajrayana and Theravada meditative practices. <em>PLOS ONE</em>, 9(7), e102990; Kozhevnikov et al. (2013), <em>PLOS ONE</em>, 8(3), e58244 (small expert laboratory samples only).</li>
+        <li>Wieland, L. S. et al. (2022). Yoga for chronic non-specific low back pain. <em>Cochrane Database of Systematic Reviews</em>, (11), CD010671. Small improvements vs. non-exercise controls at 3 months; little to no difference vs. other back-focused exercise.</li>
+        <li>Youkhana, S. et al. (2016). Yoga-based exercise improves balance and mobility in people aged 60 and over: a systematic review and meta-analysis. <em>Age and Ageing</em>, 45(1), 21–29.</li>
+        <li>Cramer, H. et al. (2013, 2018). Yoga for depression and anxiety (<em>Depression and Anxiety</em>, 2013; 2018); Injuries and other adverse events associated with yoga practice: a systematic review of epidemiological studies (<em>Journal of Science and Medicine in Sport</em>, 2018, 21(2), 147–154: 4.6% 12-month prevalence, 1.9% serious).</li>
+        <li>Galante, J. et al. (2014). Effect of kindness-based meditation on health and well-being: a systematic review and meta-analysis. <em>Journal of Consulting and Clinical Psychology</em>, 82(6), 1101–1114. Depression g = −0.61 vs. passive controls.</li>
+        <li>Kirby, J. N., Tellegen, C. L., &amp; Steindl, S. R. (2017). A meta-analysis of compassion-based interventions: current state of knowledge and future directions. <em>Behavior Therapy</em>, 48(6), 778–792.</li>
+        <li>Farias, M. et al. (2020). Adverse events in meditation practices and meditation-based therapies: a systematic review. <em>Acta Psychiatrica Scandinavica</em>, 142(5), 374–393. 83 studies; 8.3% pooled, 3.7% experimental, 33.2% observational.</li>
+        <li>Lindahl, J. R., Fisher, N. E., Cooper, D. J., Rosen, R. K., &amp; Britton, W. B. (2017). The varieties of contemplative experience: a mixed-methods study of meditation-related challenges in Western Buddhists. <em>PLOS ONE</em>, 12(5), e0176239.</li>
+        <li>Britton, W. B., Lindahl, J. R., Cooper, D. J., Canby, N. K., &amp; Palitsky, R. (2021). Defining and measuring meditation-related adverse effects in mindfulness-based programs. <em>Clinical Psychological Science</em>, 9(6), 1185–1204. 83% any side effect, 58% negative valence, 37% negative functional impact, 6%–14% lasting &gt;1 month.</li>
+      </ol>
+      <p class="src">General education only — not a substitute for medical or psychological care. Traditional techniques appear here strictly where they can be taught and evaluated in clear physiological terms.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 1. Reading Progress Bar ---------- */
+  var progressEl = document.getElementById('progress');
+  function updateProgress() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (doc.scrollTop / max) * 100)) : 0;
+    progressEl.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
+  /* ---------- 2. Reading Comfort Bar (Theme + Font Size) ---------- */
+  var themeBtns = document.querySelectorAll('[data-theme-set]');
+  var fontDown = document.getElementById('fontDown');
+  var fontUp = document.getElementById('fontUp');
+  var fontReadout = document.getElementById('fontReadout');
+  var DEFAULT_FS = 17.5;
+  var currentFs = DEFAULT_FS;
+
+  try {
+    var savedFs = parseFloat(localStorage.getItem('ym_fontsize'));
+    if (savedFs >= 15 && savedFs <= 21) currentFs = savedFs;
+  } catch (e) {}
+
+  function applyFontSize(px) {
+    currentFs = Math.round(Math.min(21, Math.max(15, px)) * 2) / 2;
+    document.documentElement.style.setProperty('--font-size', currentFs + 'px');
+    fontReadout.textContent = Math.round((currentFs / DEFAULT_FS) * 100) + '%';
+    try { localStorage.setItem('ym_fontsize', String(currentFs)); } catch (e) {}
+  }
+  applyFontSize(currentFs);
+
+  fontDown.addEventListener('click', function () { applyFontSize(currentFs - 1); });
+  fontUp.addEventListener('click', function () { applyFontSize(currentFs + 1); });
+
+  function syncThemeButtons(theme) {
+    themeBtns.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-theme-set') === theme ? 'true' : 'false');
+    });
+  }
+  syncThemeButtons(document.documentElement.getAttribute('data-theme') || 'light');
+
+  /* ---------- 3. Theme-Aware Chart.js 4.5.1 Visualisations ---------- */
+  var charts = [];
+  function getThemeTokens() {
+    var cs = getComputedStyle(document.documentElement);
+    return {
+      ink: cs.getPropertyValue('--ink').trim(),
+      muted: cs.getPropertyValue('--muted').trim(),
+      line: cs.getPropertyValue('--line').trim(),
+      surface: cs.getPropertyValue('--surface').trim(),
+      accent: cs.getPropertyValue('--accent').trim(),
+      ochre: cs.getPropertyValue('--ochre').trim(),
+      slate: cs.getPropertyValue('--slate').trim(),
+      warn: cs.getPropertyValue('--warn').trim()
+    };
+  }
+
+  function buildCharts() {
+    if (typeof Chart === 'undefined') return;
+    charts.forEach(function (c) { c.destroy(); });
+    charts = [];
+    var t = getThemeTokens();
+    var fontStack = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+    var baseTooltip = {
+      backgroundColor: t.surface,
+      titleColor: t.ink,
+      bodyColor: t.ink,
+      borderColor: t.line,
+      borderWidth: 1,
+      padding: 11,
+      cornerRadius: 8,
+      titleFont: { family: fontStack, weight: '700', size: 12 },
+      bodyFont: { family: fontStack, size: 12 }
+    };
+
+    /* Chart 1: Goyal et al. 2014 */
+    var ctxGoyal = document.getElementById('chartGoyal');
+    if (ctxGoyal) {
+      charts.push(new Chart(ctxGoyal, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Anxiety (8 weeks)',
+            'Anxiety (3–6 months)',
+            'Depression (8 weeks)',
+            'Depression (3–6 months)',
+            'Pain (pooled follow-ups)'
+          ],
+          datasets: [{
+            label: 'Effect size (SMD vs. control)',
+            data: [0.38, 0.22, 0.30, 0.23, 0.33],
+            backgroundColor: [t.accent, t.slate, t.accent, t.slate, t.ochre],
+            borderRadius: 5,
+            barThickness: 24
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: Object.assign({}, baseTooltip, {
+              callbacks: {
+                label: function (ctx) {
+                  var v = ctx.parsed.x.toFixed(2);
+                  var band = ctx.parsed.x >= 0.35 ? 'small-to-moderate' : 'small';
+                  return ' Effect size: ' + v + ' (' + band + ')';
+                }
+              }
+            })
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 0.5,
+              ticks: { color: t.muted, font: { family: fontStack, size: 11 }, stepSize: 0.1 },
+              grid: { color: t.line },
+              border: { display: false },
+              title: {
+                display: true,
+                text: 'Standardized effect size (0.20 = small, 0.50 = medium)',
+                color: t.muted,
+                font: { family: fontStack, size: 11, weight: '600' }
+              }
+            },
+            y: {
+              ticks: { color: t.ink, font: { family: fontStack, size: 12, weight: '500' } },
+              grid: { display: false },
+              border: { display: false }
+            }
+          }
+        }
+      }));
+    }
+
+    /* Chart 2: Álvarez-Pérez et al. 2022 */
+    var ctxMantra = document.getElementById('chartMantra');
+    if (ctxMantra) {
+      charts.push(new Chart(ctxMantra, {
+        type: 'bar',
+        data: {
+          labels: ['Post-traumatic symptoms', 'Anxiety', 'Stress', 'Depression'],
+          datasets: [{
+            label: 'Symptom reduction (absolute Hedges g)',
+            data: [0.59, 0.46, 0.45, 0.33],
+            backgroundColor: [t.ochre, t.accent, t.accent, t.slate],
+            borderRadius: 5,
+            barThickness: 26
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: Object.assign({}, baseTooltip, {
+              callbacks: {
+                label: function (ctx) {
+                  return ' |g| = ' + ctx.parsed.x.toFixed(2) + ' (mostly inactive controls, high bias risk)';
+                }
+              }
+            })
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 0.7,
+              ticks: { color: t.muted, font: { family: fontStack, size: 11 }, stepSize: 0.1 },
+              grid: { color: t.line },
+              border: { display: false },
+              title: {
+                display: true,
+                text: 'Absolute Hedges g vs. mostly inactive controls',
+                color: t.muted,
+                font: { family: fontStack, size: 11, weight: '600' }
+              }
+            },
+            y: {
+              ticks: { color: t.ink, font: { family: fontStack, size: 12, weight: '500' } },
+              grid: { display: false },
+              border: { display: false }
+            }
+          }
+        }
+      }));
+    }
+
+    /* Chart 3: Safety & Harms Monitoring Rates */
+    var ctxSafety = document.getElementById('chartSafety');
+    if (ctxSafety) {
+      charts.push(new Chart(ctxSafety, {
+        type: 'bar',
+        data: {
+          labels: [
+            'Yoga: serious events (12 mo · Cramer 2018)',
+            'Meditation: RCTs / experimental (Farias 2020)',
+            'Yoga: any adverse event (12 mo · Cramer 2018)',
+            'Meditation: pooled 83 studies (Farias 2020)',
+            'Meditation: observational studies (Farias 2020)',
+            'MBP: negative impact on functioning (Britton 2021)'
+          ],
+          datasets: [{
+            label: 'Reported prevalence (%)',
+            data: [1.9, 3.7, 4.6, 8.3, 33.2, 37.0],
+            backgroundColor: [t.slate, t.accent, t.slate, t.accent, t.ochre, t.warn],
+            borderRadius: 5,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: Object.assign({}, baseTooltip, {
+              callbacks: {
+                label: function (ctx) {
+                  var extra = ctx.dataIndex === 5 ? ' (lasting >1 mo: 6%–14%)' : '';
+                  return ' Reported rate: ' + ctx.parsed.x.toFixed(1) + '%' + extra;
+                }
+              }
+            })
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              max: 45,
+              ticks: {
+                color: t.muted,
+                font: { family: fontStack, size: 11 },
+                callback: function (v) { return v + '%'; }
+              },
+              grid: { color: t.line },
+              border: { display: false },
+              title: {
+                display: true,
+                text: 'Percentage of participants reporting an adverse event',
+                color: t.muted,
+                font: { family: fontStack, size: 11, weight: '600' }
+              }
+            },
+            y: {
+              ticks: { color: t.ink, font: { family: fontStack, size: 11.5, weight: '500' } },
+              grid: { display: false },
+              border: { display: false }
+            }
+          }
+        }
+      }));
+    }
+  }
+
+  themeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var theme = btn.getAttribute('data-theme-set');
+      document.documentElement.setAttribute('data-theme', theme);
+      try { localStorage.setItem('ym_theme', theme); } catch (e) {}
+      syncThemeButtons(theme);
+      buildCharts();
+    });
+  });
+
+  buildCharts();
+
+  /* ---------- 4. Scroll-Spy for Sticky TOC + Mobile TOC Auto-Close ---------- */
+  var desktopLinks = Array.prototype.slice.call(document.querySelectorAll('#desktopToc .toc-link'));
+  var sections = desktopLinks.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  function setActiveToc(id) {
+    desktopLinks.forEach(function (a) {
+      var match = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('active', match);
+      if (match) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+  }
+
+  if ('IntersectionObserver' in window && sections.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) setActiveToc(entry.target.id);
+      });
+    }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function (sec) { io.observe(sec); });
+  }
+
+  var mobileToc = document.getElementById('mobileToc');
+  if (mobileToc) {
+    mobileToc.querySelectorAll('.toc-link').forEach(function (a) {
+      a.addEventListener('click', function () { mobileToc.open = false; });
+    });
+  }
+
+  /* ---------- 5. Sortable & Filterable Tables ---------- */
+  document.querySelectorAll('table.sortable').forEach(function (table) {
+    var headers = table.querySelectorAll('thead th[data-sort]');
+    var tbody = table.querySelector('tbody');
+    headers.forEach(function (th, colIdx) {
+      th.setAttribute('tabindex', '0');
+      function doSort() {
+        var current = th.getAttribute('aria-sort');
+        var next = current === 'ascending' ? 'descending' : 'ascending';
+        headers.forEach(function (h) {
+          h.setAttribute('aria-sort', 'none');
+          var ind = h.querySelector('.sort-ind');
+          if (ind) ind.textContent = '▲▼';
+        });
+        th.setAttribute('aria-sort', next);
+        var activeInd = th.querySelector('.sort-ind');
+        if (activeInd) activeInd.textContent = next === 'ascending' ? '▲' : '▼';
+
+        var type = th.getAttribute('data-sort');
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        rows.sort(function (a, b) {
+          var ca = a.children[colIdx];
+          var cb = b.children[colIdx];
+          var va = ca.getAttribute('data-sort-val') || ca.textContent.trim();
+          var vb = cb.getAttribute('data-sort-val') || cb.textContent.trim();
+          if (type === 'num') {
+            var na = parseFloat(va) || 0;
+            var nb = parseFloat(vb) || 0;
+            return next === 'ascending' ? na - nb : nb - na;
+          }
+          return next === 'ascending' ? va.localeCompare(vb) : vb.localeCompare(va);
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      }
+      th.addEventListener('click', doSort);
+      th.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doSort(); }
+      });
+    });
+  });
+
+  /* Filter chips + Search */
+  function applyTableFilters(tableId) {
+    var table = document.getElementById(tableId);
+    if (!table) return;
+    var chipGroup = document.querySelector('[data-filter-table="' + tableId + '"]');
+    var activeChip = chipGroup ? chipGroup.querySelector('.chip.active') : null;
+    var cat = activeChip ? activeChip.getAttribute('data-filter') : 'all';
+    var searchInput = tableId === 'troubleTable' ? document.getElementById('troubleSearch') : null;
+    var q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+
+    table.querySelectorAll('tbody tr').forEach(function (tr) {
+      var matchCat = (cat === 'all') || (tr.getAttribute('data-cat') === cat);
+      var matchText = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+      tr.hidden = !(matchCat && matchText);
+    });
+  }
+
+  document.querySelectorAll('[data-filter-table]').forEach(function (group) {
+    var tableId = group.getAttribute('data-filter-table');
+    group.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        group.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        applyTableFilters(tableId);
+      });
+    });
+  });
+
+  var troubleSearch = document.getElementById('troubleSearch');
+  if (troubleSearch) {
+    troubleSearch.addEventListener('input', function () { applyTableFilters('troubleTable'); });
+  }
+
+  /* ---------- 6. Interactive Breathing Pacer ---------- */
+  var PACER_MODES = {
+    '46': {
+      label: '4 : 6',
+      rate: '6.0 / min',
+      desc: 'Inhale quietly through your nose for 4 seconds; exhale slowly for 6 seconds. Stop and breathe naturally if you feel light-headed.',
+      phases: [
+        { name: 'Breathe in', dur: 4, scale: 1.24 },
+        { name: 'Breathe out', dur: 6, scale: 0.84 }
+      ]
+    },
+    '55': {
+      label: '5 : 5',
+      rate: '6.0 / min',
+      desc: 'Equal 5-second inhale and 5-second exhale (~0.1 Hz resonance rhythm). Keep breaths soft and unforced.',
+      phases: [
+        { name: 'Breathe in', dur: 5, scale: 1.24 },
+        { name: 'Breathe out', dur: 5, scale: 0.84 }
+      ]
+    },
+    'sigh': {
+      label: '3+1.5 : 6.5',
+      rate: '5.5 / min',
+      desc: 'Cyclic sighing (Balban et al., 2023): steady nasal inhale (3s), quick second nasal top-up (1.5s), then a long relaxed exhale (6.5s).',
+      phases: [
+        { name: 'Nasal inhale', dur: 3, scale: 1.14 },
+        { name: 'Top-up inhale', dur: 1.5, scale: 1.28 },
+        { name: 'Long exhale', dur: 6.5, scale: 0.84 }
+      ]
+    }
+  };
+
+  var pacerAura = document.getElementById('pacerAura');
+  var pacerArc = document.getElementById('pacerArc');
+  var pacerPhase = document.getElementById('pacerPhase');
+  var pacerCount = document.getElementById('pacerCount');
+  var pacerElapsed = document.getElementById('pacerElapsed');
+  var pacerCycles = document.getElementById('pacerCycles');
+  var pacerRate = document.getElementById('pacerRate');
+  var pacerDesc = document.getElementById('pacerDesc');
+  var pacerToggle = document.getElementById('pacerToggle');
+  var pacerReset = document.getElementById('pacerReset');
+  var pacerModeBtns = document.querySelectorAll('[data-pacer-mode]');
+
+  var CIRC = 2 * Math.PI * 90;
+  var pacerKey = '46';
+  var pacerRunning = false;
+  var pacerRaf = null;
+  var pacerLastTs = 0;
+  var pacerTotalSec = 0;
+  var pacerPhaseIdx = 0;
+  var pacerPhaseElapsed = 0;
+  var pacerCompletedCycles = 0;
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fmtTime(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    var m = Math.floor(s / 60);
+    var r = s % 60;
+    return m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function applyPacerPhaseVisual(phase) {
+    pacerPhase.textContent = phase.name;
+    if (!reducedMotion) {
+      pacerAura.style.transition = 'transform ' + phase.dur + 's ease-in-out';
+      pacerAura.style.transform = 'scale(' + phase.scale + ')';
+    }
+  }
+
+  function resetPacer() {
+    pacerRunning = false;
+    if (pacerRaf) cancelAnimationFrame(pacerRaf);
+    pacerRaf = null;
+    pacerTotalSec = 0;
+    pacerPhaseIdx = 0;
+    pacerPhaseElapsed = 0;
+    pacerCompletedCycles = 0;
+    var mode = PACER_MODES[pacerKey];
+    pacerPhase.textContent = 'Ready';
+    pacerCount.textContent = mode.label;
+    pacerElapsed.textContent = '0:00';
+    pacerCycles.textContent = '0';
+    pacerRate.textContent = mode.rate;
+    pacerDesc.textContent = mode.desc;
+    pacerToggle.textContent = 'Start pacing';
+    pacerArc.style.strokeDashoffset = String(CIRC);
+    if (!reducedMotion) {
+      pacerAura.style.transition = 'transform 0.4s ease';
+      pacerAura.style.transform = 'scale(0.84)';
+    }
+  }
+
+  function tickPacer(ts) {
+    if (!pacerRunning) return;
+    if (!pacerLastTs) pacerLastTs = ts;
+    var dt = Math.min(0.25, (ts - pacerLastTs) / 1000);
+    pacerLastTs = ts;
+    pacerTotalSec += dt;
+    pacerPhaseElapsed += dt;
+
+    var mode = PACER_MODES[pacerKey];
+    var phase = mode.phases[pacerPhaseIdx];
+    if (pacerPhaseElapsed >= phase.dur) {
+      pacerPhaseElapsed -= phase.dur;
+      pacerPhaseIdx = (pacerPhaseIdx + 1) % mode.phases.length;
+      if (pacerPhaseIdx === 0) {
+        pacerCompletedCycles += 1;
+        pacerCycles.textContent = String(pacerCompletedCycles);
+      }
+      phase = mode.phases[pacerPhaseIdx];
+      applyPacerPhaseVisual(phase);
+    }
+
+    var rem = Math.max(0.1, phase.dur - pacerPhaseElapsed);
+    pacerCount.textContent = Math.ceil(rem) + 's';
+    pacerElapsed.textContent = fmtTime(pacerTotalSec);
+
+    var cycleDur = mode.phases.reduce(function (acc, p) { return acc + p.dur; }, 0);
+    var elapsedInCycle = 0;
+    for (var i = 0; i < pacerPhaseIdx; i++) elapsedInCycle += mode.phases[i].dur;
+    elapsedInCycle += pacerPhaseElapsed;
+    var frac = Math.min(1, elapsedInCycle / cycleDur);
+    pacerArc.style.strokeDashoffset = String(CIRC * (1 - frac));
+
+    pacerRaf = requestAnimationFrame(tickPacer);
+  }
+
+  pacerToggle.addEventListener('click', function () {
+    if (pacerRunning) {
+      pacerRunning = false;
+      if (pacerRaf) cancelAnimationFrame(pacerRaf);
+      pacerToggle.textContent = 'Resume';
+      pacerPhase.textContent = 'Paused';
+    } else {
+      pacerRunning = true;
+      pacerLastTs = 0;
+      pacerToggle.textContent = 'Pause';
+      var phase = PACER_MODES[pacerKey].phases[pacerPhaseIdx];
+      applyPacerPhaseVisual(phase);
+      pacerRaf = requestAnimationFrame(tickPacer);
+    }
+  });
+
+  pacerReset.addEventListener('click', resetPacer);
+
+  pacerModeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      pacerKey = btn.getAttribute('data-pacer-mode');
+      pacerModeBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      resetPacer();
+    });
+  });
+
+  resetPacer();
+
+  /* ---------- 7. Guided 20-Minute & 5-Minute Session Timer ---------- */
+  var SESSION_PLANS = {
+    full: [
+      { name: '1. Arrive', sec: 60, cue: 'Sit tall, feel seat, feet, and hands, and set a plain intention: "For twenty minutes, I train attention."' },
+      { name: '2. Paced breathing', sec: 120, cue: 'Quiet nasal breathing: inhale 4, exhale 6, no holds. Soften your shoulders on every out-breath.' },
+      { name: '3. Focused attention', sec: 300, cue: 'Rest attention at the belly. Count breaths to ten, then restart. Note "thinking" when you wander and return to one.' },
+      { name: '4. Body circulation sweep', sec: 300, cue: 'Sweep attention slowly from feet to face, softening on each exhale; close with three whole-body breaths.' },
+      { name: '5. Mantra or imagery', sec: 240, cue: 'Repeat your neutral phrase silently with the breath, or hold and rebuild your calm visual scene.' },
+      { name: '6. Open monitoring', sec: 120, cue: 'Release the single anchor. Let sounds, sensations, and thoughts pass with gentle one-word labels.' },
+      { name: '7. Close deliberately', sec: 60, cue: 'Feel the whole seated body again, open your eyes slowly, and carry one steady phrase into your next task.' }
+    ],
+    short: [
+      { name: '1. Arrive', sec: 30, cue: 'Sit tall, feel seat and feet, and set one plain intention for five quiet minutes.' },
+      { name: '2. Paced breathing', sec: 90, cue: 'Nasal breathing: inhale 4, exhale 6, letting shoulders soften on every exhale.' },
+      { name: '3. Breath counting', sec: 180, cue: 'Belly anchor, count breaths to ten and restart. Each calm return counts as one repetition.' }
+    ]
+  };
+
+  var sessMode = 'full';
+  var sessStageIdx = 0;
+  var sessStageRem = SESSION_PLANS.full[0].sec;
+  var sessRunning = false;
+  var sessInterval = null;
+
+  var sessStageName = document.getElementById('sessStageName');
+  var sessStageCue = document.getElementById('sessStageCue');
+  var sessStageTime = document.getElementById('sessStageTime');
+  var sessTotalTime = document.getElementById('sessTotalTime');
+  var sessBarFill = document.getElementById('sessBarFill');
+  var sessPills = document.getElementById('sessPills');
+  var sessToggle = document.getElementById('sessToggle');
+  var sessNext = document.getElementById('sessNext');
+  var sessReset = document.getElementById('sessReset');
+  var sessChime = document.getElementById('sessChime');
+  var sessModeBtns = document.querySelectorAll('[data-session-mode]');
+
+  function playSoftChime() {
+    if (!sessChime || !sessChime.checked) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(528, ctx.currentTime);
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.4);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 1.45);
+    } catch (e) {}
+  }
+
+  function renderSession() {
+    var plan = SESSION_PLANS[sessMode];
+    var totalDur = plan.reduce(function (a, s) { return a + s.sec; }, 0);
+    var done = sessStageIdx >= plan.length;
+
+    if (done) {
+      sessStageName.textContent = 'Session complete';
+      sessStageCue.textContent = 'Open your eyes gently, notice the room around you, and move unhurriedly into your next activity.';
+      sessStageTime.textContent = '0:00';
+      sessTotalTime.textContent = 'Total remaining: 0:00';
+      sessBarFill.style.width = '100%';
+      sessToggle.textContent = 'Restart session';
+    } else {
+      var st = plan[sessStageIdx];
+      var remTotal = sessStageRem;
+      for (var i = sessStageIdx + 1; i < plan.length; i++) remTotal += plan[i].sec;
+      var elapsed = totalDur - remTotal;
+      var minLabel = st.sec >= 60 ? (st.sec / 60) + ' min' : st.sec + 's';
+      sessStageName.textContent = st.name + ' (' + minLabel + ')';
+      sessStageCue.textContent = st.cue;
+      sessStageTime.textContent = fmtTime(sessStageRem);
+      sessTotalTime.textContent = 'Total remaining: ' + fmtTime(remTotal);
+      sessBarFill.style.width = ((elapsed / totalDur) * 100).toFixed(1) + '%';
+    }
+
+    sessPills.innerHTML = '';
+    plan.forEach(function (st, idx) {
+      var sp = document.createElement('span');
+      sp.className = 'step-pill' + (idx < sessStageIdx ? ' done' : idx === sessStageIdx ? ' current' : '');
+      var len = st.sec >= 60 ? (st.sec / 60) + 'm' : st.sec + 's';
+      sp.textContent = st.name + ' · ' + len;
+      sessPills.appendChild(sp);
+    });
+  }
+
+  function resetSession() {
+    sessRunning = false;
+    if (sessInterval) clearInterval(sessInterval);
+    sessInterval = null;
+    sessStageIdx = 0;
+    sessStageRem = SESSION_PLANS[sessMode][0].sec;
+    sessToggle.textContent = 'Start session';
+    renderSession();
+  }
+
+  function advanceSessionStage() {
+    var plan = SESSION_PLANS[sessMode];
+    if (sessStageIdx >= plan.length) return;
+    sessStageIdx += 1;
+    playSoftChime();
+    if (sessStageIdx >= plan.length) {
+      sessRunning = false;
+      if (sessInterval) clearInterval(sessInterval);
+      sessInterval = null;
+    } else {
+      sessStageRem = plan[sessStageIdx].sec;
+    }
+    renderSession();
+  }
+
+  sessToggle.addEventListener('click', function () {
+    var plan = SESSION_PLANS[sessMode];
+    if (sessStageIdx >= plan.length) {
+      resetSession();
+    }
+    if (sessRunning) {
+      sessRunning = false;
+      clearInterval(sessInterval);
+      sessInterval = null;
+      sessToggle.textContent = 'Resume';
+    } else {
+      sessRunning = true;
+      sessToggle.textContent = 'Pause';
+      sessInterval = setInterval(function () {
+        if (sessStageRem > 1) {
+          sessStageRem -= 1;
+          renderSession();
+        } else {
+          advanceSessionStage();
+        }
+      }, 1000);
+    }
+  });
+
+  sessNext.addEventListener('click', function () {
+    if (sessStageIdx < SESSION_PLANS[sessMode].length) {
+      advanceSessionStage();
+    }
+  });
+
+  sessReset.addEventListener('click', resetSession);
+
+  sessModeBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      sessMode = btn.getAttribute('data-session-mode');
+      sessModeBtns.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      resetSession();
+    });
+  });
+
+  resetSession();
+})();
+</script>
+</body>
+</html>
