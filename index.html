@@ -5,59 +5,111 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Muktadir Somio (Khondoker Muktadirul Islam), applied statistics and data science undergraduate at the University of Dhaka.">
   <title>Muktadir Somio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23244c38'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fafaf7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+  (function () {
+    try {
+      var t = localStorage.getItem('theme_preference');
+      if (t !== 'dark' && t !== 'light') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    } catch (_) {}
+  })();
+  </script>
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <main id="main" tabindex="-1">
-    <h1>Muktadir Somio</h1>
-    <p>Khondoker Muktadirul Islam · Institute of Applied Statistics and Data Science, University of Dhaka · Dhaka, Bangladesh · <a href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a></p>
+  <header class="chrome-top" aria-label="Site controls">
+    <a class="wordmark" href="#main">Muktadir Somio</a>
+    <div class="controls">
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <span class="theme-label">Dark</span>
+      </button>
+    </div>
+  </header>
 
-    <p>I am a second-year undergraduate in Applied Statistics and Data Science, interested in how statistical methods behave when real data gets messy. I write R for statistical computing and survey modeling, and Python for software tools and data pipelines. Outside coursework, I work on personal research projects, enter datathons, and test ideas through small simulation studies and curated datasets. Away from code and numbers, I play chess.</p>
+  <main id="main" class="stage" tabindex="-1">
+    <div class="hero">
+      <h1>Muktadir Somio</h1>
+      <p class="meta">
+        Khondoker Muktadirul Islam · Institute of Applied Statistics and Data Science, University of Dhaka · Dhaka, Bangladesh<br>
+        <a href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>
+      </p>
+      <p class="lede">I am a second-year undergraduate in Applied Statistics and Data Science, interested in how statistical methods behave when real data gets messy. I write R for statistical computing and survey modeling, and Python for software tools and data pipelines. Outside coursework, I work on personal research projects, enter datathons, and test ideas through small simulation studies and curated datasets. Away from code and numbers, I play chess.</p>
+    </div>
 
-    <h2 id="projects">Projects</h2>
-    <ul>
-      <li>
-        <a href="projects/dhruva.html" target="_blank" rel="noopener noreferrer">Dhruva</a> (<a href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>)
-        <p>Applied survey-methodology research in R for measuring shifting populations in Bangladesh at lower cost. Pairs high-volume phone and web polls with small probability doorstep anchors, separates coverage skew from mode measurement error, and enforces a cost-aware stopping rule across adaptive collection waves. It starts by measuring sexism at work and in social life, household power and phone control, and how men and women answer differently on private screens versus face to face, against Bangladesh demographic benchmarks.</p>
-      </li>
-      <li>
-        <a href="projects/bagangate.html" target="_blank" rel="noopener noreferrer">BaganGate</a>
-        <p>An operational model for year-round farm-gate fruit handling and pre-harvest contracts in Bangladesh. Connects orchards directly with institutional buyers, cuts first-day post-harvest loss through cool-morning picking and crate grading, and rotates two starting sheds across mango, guava, dragon fruit, and winter ber.</p>
-      </li>
-      <li>
-        <a href="projects/data.html" target="_blank" rel="noopener noreferrer">data</a> (<a href="https://github.com/someoww/data" target="_blank" rel="noopener noreferrer">GitHub</a>)
-        <p>A companion archive of raw and cleaned reference tables, synthetic finite populations, data-provenance notes, and analytical reports supporting my active projects and simulation studies.</p>
-      </li>
-    </ul>
+    <section class="section" aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <ul class="project-list">
+        <li class="project">
+          <div class="project-head">
+            <a class="project-title" href="projects/dhruva.html">Dhruva</a>
+            <a class="project-repo" href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <p>Applied survey-methodology research in R for measuring shifting populations in Bangladesh at lower cost. Pairs high-volume phone and web polls with small probability doorstep anchors, separates coverage skew from mode measurement error, and enforces a cost-aware stopping rule across adaptive collection waves. It starts by measuring sexism at work and in social life, household power and phone control, and how men and women answer differently on private screens versus face to face, against Bangladesh demographic benchmarks.</p>
+        </li>
+        <li class="project">
+          <div class="project-head">
+            <a class="project-title" href="projects/bagangate.html">BaganGate</a>
+          </div>
+          <p>An operational model for year-round farm-gate fruit handling and pre-harvest contracts in Bangladesh. Connects orchards directly with institutional buyers, cuts first-day post-harvest loss through cool-morning picking and crate grading, and rotates two starting sheds across mango, guava, dragon fruit, and winter ber.</p>
+        </li>
+        <li class="project">
+          <div class="project-head">
+            <a class="project-title" href="projects/data.html">data</a>
+            <a class="project-repo" href="https://github.com/someoww/data" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+          <p>A companion archive of raw and cleaned reference tables, synthetic finite populations, data-provenance notes, and analytical reports supporting my active projects and simulation studies.</p>
+        </li>
+      </ul>
+    </section>
 
-    <h2 id="working-on">Currently working on</h2>
-    <ul>
-      <li>Statistical computing in Design of Experiments and Demography using R.</li>
-      <li>Agricultural and food supply-chain bottlenecks, post-harvest loss reduction, and coordination failures.</li>
-      <li>AI integration in public-sector governance and service delivery.</li>
-      <li>Methods for detecting and countering coordinated misinformation campaigns.</li>
-    </ul>
+    <section class="section" aria-labelledby="working-on">
+      <h2 id="working-on">Currently working on</h2>
+      <ul class="plain-list">
+        <li>Statistical computing in Design of Experiments and Demography using R.</li>
+        <li>Agricultural and food supply-chain bottlenecks, post-harvest loss reduction, and coordination failures.</li>
+        <li>AI integration in public-sector governance and service delivery.</li>
+        <li>Methods for detecting and countering coordinated misinformation campaigns.</li>
+      </ul>
+    </section>
 
-    <h2 id="notes">Notes &amp; tools</h2>
-    <ul>
-      <li><a href="misc/sampling-atlas.html" target="_blank" rel="noopener noreferrer">Statistical sampling methods and estimators</a></li>
-      <li><a href="misc/faculty-research.html" target="_blank" rel="noopener noreferrer">Research clusters at IASDS</a></li>
-    </ul>
+    <section class="section" aria-labelledby="notes">
+      <h2 id="notes">Notes &amp; tools</h2>
+      <ul class="plain-list">
+        <li><a href="misc/sampling-atlas.html" target="_blank" rel="noopener noreferrer">Statistical sampling methods and estimators</a></li>
+        <li><a href="misc/faculty-research.html" target="_blank" rel="noopener noreferrer">Research clusters at IASDS</a></li>
+      </ul>
+    </section>
 
-    <h2 id="reading">Currently reading</h2>
-    <ul>
-      <li><a href="misc/neuroplasticity.html" target="_blank" rel="noopener noreferrer">Neuroplasticity and how experience rewires the brain</a></li>
-      <li><a href="misc/game-theory.html" target="_blank" rel="noopener noreferrer">Game theory and strategic interaction</a></li>
-      <li><a href="misc/language-thought.html" target="_blank" rel="noopener noreferrer">How language shapes thought</a></li>
-      <li><a href="misc/morality-conscience.html" target="_blank" rel="noopener noreferrer">Morality and the evolution of conscience</a></li>
-      <li><a href="misc/evolution-of-religion.html" target="_blank" rel="noopener noreferrer">The evolution of religion</a></li>
-      <li><a href="misc/comparative-theology.html" target="_blank" rel="noopener noreferrer">Comparative theology</a></li>
-      <li><a href="misc/power-compounds.html" target="_blank" rel="noopener noreferrer">How power and strategy compound</a></li>
-      <li><a href="misc/yoga-meditation.html" target="_blank" rel="noopener noreferrer">Yoga, breath, and attention</a></li>
-    </ul>
+    <section class="section" aria-labelledby="reading">
+      <h2 id="reading">Currently reading</h2>
+      <ul class="plain-list two-col">
+        <li><a href="misc/neuroplasticity.html" target="_blank" rel="noopener noreferrer">Neuroplasticity and how experience rewires the brain</a></li>
+        <li><a href="misc/game-theory.html" target="_blank" rel="noopener noreferrer">Game theory and strategic interaction</a></li>
+        <li><a href="misc/language-thought.html" target="_blank" rel="noopener noreferrer">How language shapes thought</a></li>
+        <li><a href="misc/morality-conscience.html" target="_blank" rel="noopener noreferrer">Morality and the evolution of conscience</a></li>
+        <li><a href="misc/evolution-of-religion.html" target="_blank" rel="noopener noreferrer">The evolution of religion</a></li>
+        <li><a href="misc/comparative-theology.html" target="_blank" rel="noopener noreferrer">Comparative theology</a></li>
+        <li><a href="misc/power-compounds.html" target="_blank" rel="noopener noreferrer">How power and strategy compound</a></li>
+        <li><a href="misc/yoga-meditation.html" target="_blank" rel="noopener noreferrer">Yoga, breath, and attention</a></li>
+      </ul>
+    </section>
+
   </main>
 </body>
 </html>
