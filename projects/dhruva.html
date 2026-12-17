@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Dhruva: mixed-mode survey statistics research in R for measuring fast-changing populations accurately at lower cost.">
+  <meta name="description" content="Dhruva: mixed-mode survey statistics research in R for measuring fast-changing populations accurately at lower cost, starting with sexism at work, at home, and on the phone in Bangladesh.">
   <title>Dhruva - Muktadir Somio</title>
   <link rel="stylesheet" href="../assets/style.css">
   <script src="../assets/site.js" defer></script>
@@ -23,14 +23,14 @@
       <ul>
         <li><strong>Cost and speed limits of doorstep surveys:</strong> face-to-face probability surveys yield reliable answers, but they are slow, costly, and depend on household lists that decay quickly.</li>
         <li><strong>Coverage skew in digital polls:</strong> phone and web polls gather thousands of responses in hours, yet miss offline groups and produce slanted estimates.</li>
-        <li><strong>Bangladesh field realities:</strong> tall city blocks, shifting river islands, shared family phones, and blocked apartment doorways break static survey plans.</li>
+        <li><strong>Bangladesh field realities:</strong> tall city blocks, shifting river islands, shared family phones — where who controls the handset decides who a poll can reach — and blocked apartment doorways break static survey plans.</li>
       </ul>
 
       <h2>Benefits</h2>
       <ul>
         <li><strong>Lower cost per accurate estimate:</strong> uses cheap digital volume for scale while reserving expensive doorstep interviews for correcting bias.</li>
-        <li><strong>Cleaner bias separation:</strong> distinguishes who was left out of digital reach from how people answer screens differently than interviewers in person.</li>
-        <li><strong>Transparent, auditable tooling:</strong> built in open-source R over tested survey packages so weights, error bounds, and stopping choices can be inspected in full.</li>
+        <li><strong>Cleaner bias separation:</strong> distinguishes who was left out of digital reach from how people answer screens differently than interviewers in person — on sensitive items, estimated separately for women and men.</li>
+        <li><strong>Transparent, auditable tooling:</strong> built in open-source R on tested packages (<code>survey</code>, <code>srvyr</code>, <code>nonprobsvy</code>) so weights, error bounds, and stopping choices can be inspected in full, with each method tested first in Bangladesh-calibrated simulations.</li>
       </ul>
 
       <h2>Steps</h2>
@@ -40,6 +40,14 @@
         <li>Separate coverage skew from mode measurement shift and stabilize weights against small-anchor variance blow-up.</li>
         <li>Steer field budget toward under-covered groups and stop adding interviews once extra samples no longer improve accuracy.</li>
       </ol>
+
+      <h2>Starting testbed: sexism at work, at home, and on the phone</h2>
+      <p>Dhruva's opening empirical ground pairs Bangladesh household demography (BBS Census 2022 and MICS6 margins) with sexism as it is lived day to day, where shared-phone coverage skew and screen-versus-doorstep mode shift meet at once:</p>
+      <ul>
+        <li><strong>Workplace and social sexism:</strong> who gets hired, paid, promoted, believed, or heard; harassment and interruptions; whether women are treated as capable leaders and workers in public and social life.</li>
+        <li><strong>Household power and phone access:</strong> who decides about work, spending, and leaving home; who owns or controls the handset and SIM; who shares a phone, who is monitored on it, and who needs permission to use one. With a 38–40% mobile internet gender gap, women on shared family phones are the first to be missed by digital polls.</li>
+        <li><strong>Private screen versus face to face, by sex:</strong> the same sexism items asked on a private screen and by a doorstep interviewer, comparing how men and women answer differently in each mode rather than assuming one common shift.</li>
+      </ul>
     </article>
 
     <hr>
