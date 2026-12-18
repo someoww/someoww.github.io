@@ -1,115 +1,159 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05071f">
   <meta name="description" content="Muktadir Somio (Khondoker Muktadirul Islam), applied statistics and data science undergraduate at the University of Dhaka.">
   <title>Muktadir Somio</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23244c38'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fafaf7'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070c3a'/%3E%3Cg fill='%23a9bcff'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23eef1ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
   <script>
   (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
     try {
       var t = localStorage.getItem('theme_preference');
-      if (t !== 'dark' && t !== 'light') {
-        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.dataset.theme = t;
-    } catch (_) {}
+      root.dataset.theme = t === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      root.dataset.theme = 'dark';
+    }
   })();
   </script>
   <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/bloom.js" defer></script>
   <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body data-bloom="index">
+  <canvas class="bloom" id="bloom" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="chrome-top" aria-label="Site controls">
-    <a class="wordmark" href="#main">Muktadir Somio</a>
-    <div class="controls">
-      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false">
-        <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-        </svg>
-        <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-        <span class="theme-label">Dark</span>
-      </button>
-    </div>
+  <header class="topbar" id="topbar">
+    <a class="wordmark" href="#top" aria-label="Muktadir Somio, back to top">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>
+      Muktadir Somio
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#projects">Projects</a>
+      <a href="#working-on">Working on</a>
+      <a href="#notes">Notes</a>
+      <a href="#reading">Reading</a>
+    </nav>
+    <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to day mode" aria-pressed="true">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.4 8.4 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z"/></svg>
+    </button>
   </header>
 
-  <main id="main" class="stage" tabindex="-1">
-    <div class="hero">
-      <h1>Muktadir Somio</h1>
-      <p class="meta">
-        Khondoker Muktadirul Islam · Institute of Applied Statistics and Data Science, University of Dhaka · Dhaka, Bangladesh<br>
-        <a href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>
-      </p>
-      <p class="lede">I am a second-year undergraduate in Applied Statistics and Data Science, interested in how statistical methods behave when real data gets messy. I write Python for statistical computing and survey modeling, and for software tools and data pipelines. Outside coursework, I work on personal research projects, enter datathons, and test ideas through small simulation studies and curated datasets. Away from code and numbers, I play chess.</p>
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-name">
+      <div class="wrap">
+        <h1 class="hero-name" id="hero-name" aria-label="Muktadir Somio">
+          <span class="line"><span class="word" data-split>Muktadir</span></span>
+          <span class="line"><span class="word" data-split>Somio</span></span>
+        </h1>
+        <div class="hero-rule" aria-hidden="true"></div>
+        <div class="hero-foot">
+          <p class="hero-lede">I am a second-year undergraduate in Applied Statistics and Data Science, interested in how statistical methods behave when real data gets messy. I write Python for statistical computing and survey modeling, and for software tools and data pipelines. Outside coursework, I work on personal research projects, enter datathons, and test ideas through small simulation studies and curated datasets. Away from code and numbers, I play chess.</p>
+          <aside class="hero-aside" aria-label="Affiliation and contact">
+            <p class="hero-affil"><strong>Khondoker Muktadirul Islam</strong><br>Institute of Applied Statistics and Data Science, University of Dhaka<br>Dhaka, Bangladesh</p>
+            <p class="hero-contact">
+              <a class="u-link" href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="u-link" href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <div class="content">
+      <section class="row reveal" id="projects" aria-labelledby="projects-h">
+        <div class="rail">
+          <h2 id="projects-h"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Projects</h2>
+        </div>
+        <div class="body-col">
+          <ul class="project-list">
+            <li class="project">
+              <div class="project-head">
+                <a class="project-title" href="projects/dhruva.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Dhruva</a>
+                <a class="project-repo" href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+              <p>Applied survey-methodology research in Python for measuring shifting populations in Bangladesh at lower cost. Pairs high-volume phone and web polls with small probability doorstep anchors, separates coverage skew from mode measurement error, and enforces a cost-aware stopping rule across adaptive collection waves. It starts by measuring sexism at work and in social life, household power and phone control, and how men and women answer differently on private screens versus face to face, against Bangladesh demographic benchmarks.</p>
+            </li>
+            <li class="project">
+              <div class="project-head">
+                <a class="project-title" href="projects/bagangate.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>BaganGate</a>
+              </div>
+              <p>An operational model for year-round farm-gate fruit handling and pre-harvest contracts in Bangladesh. Connects orchards directly with institutional buyers, cuts first-day post-harvest loss through cool-morning picking and crate grading, and rotates two starting sheds across mango, guava, dragon fruit, and winter ber.</p>
+            </li>
+            <li class="project">
+              <div class="project-head">
+                <a class="project-title" href="projects/data.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>data</a>
+                <a class="project-repo" href="https://github.com/someoww/data" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+              <p>A companion archive of raw and cleaned reference tables, synthetic finite populations, data-provenance notes, and analytical reports supporting my active projects and simulation studies.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row reveal" id="working-on" aria-labelledby="working-on-h">
+        <div class="rail">
+          <h2 id="working-on-h"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Currently working on</h2>
+        </div>
+        <div class="body-col">
+          <ul class="petal-list">
+            <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Statistical computing in Design of Experiments and Demography using Python.</li>
+            <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Agricultural and food supply-chain bottlenecks, post-harvest loss reduction, and coordination failures.</li>
+            <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Simulation studies of AI-powered and AI-driven governance, with a focus on democratic institutions and processes.</li>
+            <li><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Methods for detecting and countering coordinated misinformation campaigns.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row reveal" id="notes" aria-labelledby="notes-h">
+        <div class="rail">
+          <h2 id="notes-h"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Notes &amp; tools</h2>
+        </div>
+        <div class="body-col">
+          <ul class="tool-list">
+            <li><a class="tool-link" href="misc/sampling-atlas.html" target="_blank" rel="noopener noreferrer"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Statistical sampling methods and estimators</a></li>
+            <li><a class="tool-link" href="misc/faculty-research.html" target="_blank" rel="noopener noreferrer"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Research clusters at IASDS</a></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row reveal" id="reading" aria-labelledby="reading-h">
+        <div class="rail">
+          <h2 id="reading-h"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Currently reading</h2>
+        </div>
+        <div class="body-col">
+          <ul class="reading-list">
+            <li><a href="misc/neuroplasticity.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>Neuroplasticity and how experience rewires the brain</a></li>
+            <li><a href="misc/game-theory.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>Game theory and strategic interaction</a></li>
+            <li><a href="misc/language-thought.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>How language shapes thought</a></li>
+            <li><a href="misc/morality-conscience.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>Morality and the evolution of conscience</a></li>
+            <li><a href="misc/evolution-of-religion.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>The evolution of religion</a></li>
+            <li><a href="misc/comparative-theology.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>Comparative theology</a></li>
+            <li><a href="misc/power-compounds.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>How power and strategy compound</a></li>
+            <li><a href="misc/yoga-meditation.html" target="_blank" rel="noopener noreferrer"><span class="tick" aria-hidden="true"></span>Yoga, breath, and attention</a></li>
+          </ul>
+        </div>
+      </section>
     </div>
-
-    <section class="section" aria-labelledby="projects">
-      <h2 id="projects">Projects</h2>
-      <ul class="project-list">
-        <li class="project">
-          <div class="project-head">
-            <a class="project-title" href="projects/dhruva.html">Dhruva</a>
-            <a class="project-repo" href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-          <p>Applied survey-methodology research in Python for measuring shifting populations in Bangladesh at lower cost. Pairs high-volume phone and web polls with small probability doorstep anchors, separates coverage skew from mode measurement error, and enforces a cost-aware stopping rule across adaptive collection waves. It starts by measuring sexism at work and in social life, household power and phone control, and how men and women answer differently on private screens versus face to face, against Bangladesh demographic benchmarks.</p>
-        </li>
-        <li class="project">
-          <div class="project-head">
-            <a class="project-title" href="projects/bagangate.html">BaganGate</a>
-          </div>
-          <p>An operational model for year-round farm-gate fruit handling and pre-harvest contracts in Bangladesh. Connects orchards directly with institutional buyers, cuts first-day post-harvest loss through cool-morning picking and crate grading, and rotates two starting sheds across mango, guava, dragon fruit, and winter ber.</p>
-        </li>
-        <li class="project">
-          <div class="project-head">
-            <a class="project-title" href="projects/data.html">data</a>
-            <a class="project-repo" href="https://github.com/someoww/data" target="_blank" rel="noopener noreferrer">GitHub</a>
-          </div>
-          <p>A companion archive of raw and cleaned reference tables, synthetic finite populations, data-provenance notes, and analytical reports supporting my active projects and simulation studies.</p>
-        </li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="working-on">
-      <h2 id="working-on">Currently working on</h2>
-      <ul class="plain-list">
-        <li>Statistical computing in Design of Experiments and Demography using R.</li>
-        <li>Agricultural and food supply-chain bottlenecks, post-harvest loss reduction, and coordination failures.</li>
-        <li>Simulation studies of AI-powered and AI-driven governance, with a focus on democratic institutions and processes.</li>
-        <li>Methods for detecting and countering coordinated misinformation campaigns.</li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="notes">
-      <h2 id="notes">Notes &amp; tools</h2>
-      <ul class="plain-list">
-        <li><a href="misc/sampling-atlas.html" target="_blank" rel="noopener noreferrer">Statistical sampling methods and estimators</a></li>
-        <li><a href="misc/faculty-research.html" target="_blank" rel="noopener noreferrer">Research clusters at IASDS</a></li>
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="reading">
-      <h2 id="reading">Currently reading</h2>
-      <ul class="plain-list two-col">
-        <li><a href="misc/neuroplasticity.html" target="_blank" rel="noopener noreferrer">Neuroplasticity and how experience rewires the brain</a></li>
-        <li><a href="misc/game-theory.html" target="_blank" rel="noopener noreferrer">Game theory and strategic interaction</a></li>
-        <li><a href="misc/language-thought.html" target="_blank" rel="noopener noreferrer">How language shapes thought</a></li>
-        <li><a href="misc/morality-conscience.html" target="_blank" rel="noopener noreferrer">Morality and the evolution of conscience</a></li>
-        <li><a href="misc/evolution-of-religion.html" target="_blank" rel="noopener noreferrer">The evolution of religion</a></li>
-        <li><a href="misc/comparative-theology.html" target="_blank" rel="noopener noreferrer">Comparative theology</a></li>
-        <li><a href="misc/power-compounds.html" target="_blank" rel="noopener noreferrer">How power and strategy compound</a></li>
-        <li><a href="misc/yoga-meditation.html" target="_blank" rel="noopener noreferrer">Yoga, breath, and attention</a></li>
-      </ul>
-    </section>
-
   </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Muktadir Somio</span>
+      <span class="footer-meta">
+        <a class="u-link" href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="u-link" href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>
+      </span>
+      <p class="footer-affil">Institute of Applied Statistics and Data Science, University of Dhaka, Dhaka, Bangladesh</p>
+    </div>
+  </footer>
 </body>
 </html>

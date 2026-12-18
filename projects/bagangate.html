@@ -1,896 +1,127 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BaganGate</title>
-<meta name="description" content="BaganGate in ten lines: what it is, what it solves, how it improves lives, and how it makes money.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23244c38'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fafaf7'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script>
-(function(){
-  try {
-    var t = localStorage.getItem('theme_preference');
-    if (t !== 'dark' && t !== 'light') {
-      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05071f">
+  <title>BaganGate</title>
+  <meta name="description" content="BaganGate in ten lines: what it is, what it solves, how it improves lives, and how it makes money.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070c3a'/%3E%3Cg fill='%23a9bcff'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23eef1ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme_preference');
+      root.dataset.theme = t === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      root.dataset.theme = 'dark';
     }
-    document.documentElement.dataset.theme = t;
-  } catch (_) {}
-})();
-</script>
-<style>
-:root{
-  color-scheme:light;
-  --paper:#fafaf7;
-  --paper-fade:rgba(250,250,247,0);
-  --glass:rgba(250,250,247,0.86);
-  --surface:#f5f4ee;
-  --ink:#1c241f;
-  --ink-soft:#4a554e;
-  --ink-muted:#7a837b;
-  --ink-dim:rgba(28,36,31,0.22);
-  --sage:#244c38;
-  --sage-wash:rgba(36,76,56,0.08);
-  --on-sage:#fafaf7;
-  --amber:#9e6b21;
-  --amber-wash:rgba(217,155,48,0.16);
-  --line:#e3e2da;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --ease:cubic-bezier(0.22,1,0.36,1);
-}
-
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --paper:#1b201d;
-  --paper-fade:rgba(27,32,29,0);
-  --glass:rgba(32,38,34,0.85);
-  --surface:#212824;
-  --ink:#d9ddd6;
-  --ink-soft:#aeb6ae;
-  --ink-muted:#828b83;
-  --ink-dim:rgba(217,221,214,0.22);
-  --sage:#7fae94;
-  --sage-wash:rgba(127,174,148,0.13);
-  --on-sage:#16201a;
-  --amber:#c79a55;
-  --amber-wash:rgba(199,154,85,0.18);
-  --line:#303834;
-}
-
-*,*::before,*::after{box-sizing:border-box}
-
-html{
-  scroll-behavior:smooth;
-  background:var(--paper);
-}
-
-body{
-  margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--sans);
-  -webkit-font-smoothing:antialiased;
-  text-rendering:optimizeLegibility;
-  font-feature-settings:"kern" 1,"liga" 1;
-  overflow-x:clip;
-  transition:background-color 240ms var(--ease),color 240ms var(--ease);
-}
-
-/* Tactile cotton-paper micro-grain */
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  opacity:0.026;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-html[data-theme="dark"] body::before{
-  opacity:0.03;
-}
-
-a:focus-visible,button:focus-visible{
-  outline:1.5px solid var(--amber);
-  outline-offset:4px;
-  border-radius:3px;
-}
-
-/* Quiet top bar */
-.chrome-top{
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  z-index:40;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  padding:calc(20px + env(safe-area-inset-top)) clamp(16px,4.5vw,56px) 22px;
-  background:linear-gradient(to bottom, var(--paper) 64%, var(--paper-fade));
-  pointer-events:none;
-}
-
-.chrome-top > *{pointer-events:auto}
-
-.wordmark{
-  font-family:var(--serif);
-  font-size:1.18rem;
-  font-weight:500;
-  letter-spacing:-0.015em;
-  color:var(--sage);
-  text-decoration:none;
-  white-space:nowrap;
-}
-
-.controls{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.mode-switch{
-  display:inline-flex;
-  align-items:center;
-  gap:2px;
-  padding:3px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-}
-
-.mode-btn{
-  appearance:none;
-  border:0;
-  background:transparent;
-  color:var(--ink-muted);
-  font-family:var(--sans);
-  font-size:0.78rem;
-  font-weight:500;
-  padding:5px 12px;
-  border-radius:999px;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:color 220ms var(--ease),background 220ms var(--ease);
-}
-
-.mode-btn[aria-pressed="true"]{
-  background:var(--sage);
-  color:var(--on-sage);
-}
-
-.mode-btn:hover:not([aria-pressed="true"]){
-  color:var(--ink);
-}
-
-.theme-btn{
-  appearance:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  border:1px solid var(--line);
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  color:var(--ink-soft);
-  font-family:var(--sans);
-  font-size:0.78rem;
-  font-weight:500;
-  padding:7px 14px;
-  border-radius:999px;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:border-color 220ms var(--ease),color 220ms var(--ease),background 220ms var(--ease);
-}
-
-.theme-btn{
-  padding:7px 12px;
-}
-
-html[data-theme="dark"] .theme-icon-moon{display:none}
-html:not([data-theme="dark"]) .theme-icon-sun{display:none}
-
-.theme-btn:hover{
-  border-color:var(--sage);
-  color:var(--sage);
-}
-
-/* Quiet circular dial counter (bottom-left) */
-.dial{
-  position:fixed;
-  left:clamp(20px,4.5vw,56px);
-  bottom:28px;
-  z-index:35;
-  display:flex;
-  align-items:center;
-  gap:11px;
-  color:var(--ink-muted);
-  font-size:0.8rem;
-  font-variant-numeric:tabular-nums;
-  pointer-events:none;
-  transition:opacity 320ms var(--ease);
-}
-
-.dial svg{
-  width:34px;
-  height:34px;
-  display:block;
-}
-
-.dial-track{
-  fill:none;
-  stroke:var(--line);
-  stroke-width:1.3;
-}
-
-.dial-arc{
-  fill:none;
-  stroke:var(--sage);
-  stroke-width:1.5;
-  stroke-linecap:round;
-  transform:rotate(-90deg);
-  transform-origin:50% 50%;
-  transition:stroke-dashoffset 480ms var(--ease);
-}
-
-.dial-count{
-  letter-spacing:0.03em;
-}
-
-.dial-count strong{
-  color:var(--ink);
-  font-weight:600;
-}
-
-/* Quiet right-edge 10-tick hairline ruler */
-.ruler{
-  position:fixed;
-  right:clamp(16px,3.6vw,44px);
-  top:50%;
-  transform:translateY(-50%);
-  z-index:35;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-end;
-  gap:10px;
-}
-
-.tick{
-  appearance:none;
-  border:0;
-  background:transparent;
-  padding:5px 0 5px 14px;
-  cursor:pointer;
-  display:flex;
-  align-items:center;
-}
-
-.tick span{
-  display:block;
-  width:13px;
-  height:1.5px;
-  background:var(--line);
-  border-radius:1px;
-  transition:width 340ms var(--ease),background 340ms var(--ease);
-}
-
-.tick:hover span{
-  width:22px;
-  background:var(--ink-muted);
-}
-
-.tick.is-active span{
-  width:30px;
-  background:var(--sage);
-}
-
-/* Main editorial reading stage */
-.stage{
-  position:relative;
-  z-index:1;
-  max-width:1040px;
-  margin:0 auto;
-  padding:0 clamp(24px,7vw,120px);
-}
-
-.ledger{
-  position:relative;
-  list-style:none;
-  margin:0;
-  padding:32vh 0 36vh 0;
-}
-
-/* Continuous vertical meridian line (exact dot-01 to dot-10 span via JS) */
-.meridian-track,
-.meridian-fill{
-  position:absolute;
-  left:42px;
-  top:0;
-  height:0;
-  width:1px;
-  pointer-events:none;
-}
-
-.meridian-track{
-  background:var(--line);
-}
-
-.meridian-fill{
-  background:var(--sage);
-  transform-origin:top center;
-  transform:scaleY(0);
-  transition:transform 420ms var(--ease);
-}
-
-/* Subtle bottom veil so receding lines dissolve gently into paper */
-.veil-bottom{
-  position:fixed;
-  left:0;
-  right:0;
-  bottom:0;
-  height:92px;
-  z-index:25;
-  pointer-events:none;
-  background:linear-gradient(to top, var(--paper) 42%, var(--paper-fade));
-}
-
-/* Individual statement */
-.point{
-  position:relative;
-  display:grid;
-  grid-template-columns:42px 1fr;
-  column-gap:42px;
-  align-items:baseline;
-  padding:13vh 0;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  transition:opacity 520ms var(--ease);
-}
-
-.point-index{
-  position:relative;
-  display:block;
-  width:42px;
-  font-family:var(--sans);
-  font-size:0.78rem;
-  font-weight:500;
-  letter-spacing:0.04em;
-  font-variant-numeric:tabular-nums;
-  color:var(--ink-muted);
-  text-align:right;
-  padding-right:16px;
-  transition:color 420ms var(--ease);
-  user-select:none;
-}
-
-/* Delicate meridian node dot centered on left:42px (42.5px center) */
-.point-index::after{
-  content:"";
-  position:absolute;
-  right:-3.5px;
-  top:50%;
-  width:6px;
-  height:6px;
-  border-radius:50%;
-  background:var(--paper);
-  border:1.25px solid var(--line);
-  transform:translateY(-50%) scale(0.95);
-  transition:border-color 420ms var(--ease),background 420ms var(--ease),transform 420ms var(--ease);
-}
-
-.point-text{
-  margin:0;
-  font-family:var(--serif);
-  font-optical-sizing:auto;
-  font-weight:400;
-  font-size:clamp(1.38rem,2.25vw,2.04rem);
-  line-height:1.58;
-  letter-spacing:-0.012em;
-  color:var(--ink);
-  max-width:44ch;
-  text-wrap:pretty;
-}
-
-/* Subtle brush-stroke amber highlight */
-.hi{
-  background-color:transparent;
-  color:inherit;
-  padding:0.04em 0.14em;
-  margin:0 -0.14em;
-  border-radius:2px;
-  background-image:linear-gradient(
-    to bottom,
-    transparent 56%,
-    var(--amber-wash) 56%,
-    var(--amber-wash) 94%,
-    transparent 94%
-  );
-  background-repeat:no-repeat;
-  background-size:0% 100%;
-  background-position:0 100%;
-  transition:background-size 780ms var(--ease);
-}
-
-/* Focus mode spotlight states */
-body[data-mode="focus"] .point{
-  opacity:0.22;
-}
-
-body[data-mode="focus"] .point:hover{
-  opacity:0.52;
-}
-
-body[data-mode="focus"] .point.is-active{
-  opacity:1;
-}
-
-.point.is-active .point-index{
-  color:var(--sage);
-}
-
-.point.is-active .point-index::after{
-  border-color:var(--sage);
-  background:var(--sage);
-  transform:translateY(-50%) scale(1.15);
-}
-
-.point.is-active .hi,
-body[data-mode="all"] .hi{
-  background-size:100% 100%;
-}
-
-/* Full-page reading mode */
-body[data-mode="all"] .ledger{
-  padding:132px 0 120px 0;
-}
-
-body[data-mode="all"] .point{
-  opacity:1;
-  padding:28px 0;
-  cursor:default;
-}
-
-body[data-mode="all"] .point-text{
-  font-size:clamp(1.2rem,1.7vw,1.52rem);
-  line-height:1.68;
-  max-width:52ch;
-}
-
-body[data-mode="all"] .dial{
-  opacity:0;
-}
-
-body[data-mode="all"] .point-index::after{
-  border-color:var(--sage);
-}
-
-/* Subtle scroll whisper tucked cleanly in open bottom-right margin */
-.whisper{
-  position:fixed;
-  right:clamp(20px,4.5vw,56px);
-  bottom:35px;
-  z-index:35;
-  font-size:0.76rem;
-  color:var(--ink-muted);
-  letter-spacing:0.02em;
-  pointer-events:none;
-  transition:opacity 450ms var(--ease);
-}
-
-.whisper.is-hidden{
-  opacity:0;
-}
-
-/* Mobile focus stepper (replaces hidden right ruler on small screens) */
-.mobile-pager{
-  display:none;
-  position:fixed;
-  right:18px;
-  bottom:calc(16px + env(safe-area-inset-bottom));
-  z-index:35;
-  align-items:center;
-  gap:4px;
-  padding:3px;
-  border:1px solid var(--line);
-  border-radius:999px;
-  background:var(--glass);
-  backdrop-filter:blur(8px);
-  transition:opacity 320ms var(--ease);
-}
-
-.pager-btn{
-  appearance:none;
-  border:0;
-  background:transparent;
-  color:var(--ink-soft);
-  width:34px;
-  height:34px;
-  border-radius:999px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:background 180ms var(--ease),color 180ms var(--ease),opacity 180ms var(--ease);
-}
-
-.pager-btn:hover:not(:disabled){
-  background:var(--sage-wash);
-  color:var(--sage);
-}
-
-.pager-btn:disabled{
-  opacity:0.32;
-  cursor:default;
-}
-
-body[data-mode="all"] .mobile-pager{
-  opacity:0;
-  pointer-events:none;
-}
-
-/* Responsive */
-@media (max-width:860px){
-  .ruler{display:none}
-  .mobile-pager{display:inline-flex}
-  .stage{padding:0 20px}
-  .ledger{padding:24vh 0 28vh 0}
-  .meridian-track,.meridian-fill{left:28px}
-  .point{
-    grid-template-columns:28px 1fr;
-    column-gap:20px;
-    padding:9vh 0;
-  }
-  .point-index{width:28px;padding-right:10px;font-size:0.74rem}
-  .point-text{font-size:clamp(1.22rem,5vw,1.58rem);line-height:1.58}
-  .dial{bottom:calc(18px + env(safe-area-inset-bottom));left:20px}
-  .veil-bottom{height:72px}
-  .whisper{display:none}
-  body[data-mode="all"] .ledger{padding:96px 0 88px 0}
-  body[data-mode="all"] .point{padding:20px 0}
-  body[data-mode="all"] .point-text{font-size:clamp(1.12rem,4.5vw,1.38rem);line-height:1.64}
-}
-
-@media (max-width:520px){
-  .chrome-top{padding:calc(14px + env(safe-area-inset-top)) 16px 16px}
-  .wordmark{font-size:1.08rem}
-  .controls{gap:8px}
-  .mode-btn{padding:6px 10px;font-size:0.75rem}
-  .theme-btn{padding:7px 9px;min-width:34px;min-height:34px}
-  .theme-label{display:none}
-}
-
-@media (hover:none){
-  body[data-mode="focus"] .point:hover{opacity:0.22}
-  body[data-mode="focus"] .point.is-active:hover{opacity:1}
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .point,.hi,.tick span,.meridian-fill,.dial-arc{transition:none}
-  body[data-mode="focus"] .point{opacity:0.45}
-  body[data-mode="focus"] .point.is-active{opacity:1}
-}
-
-/* Clean print sheet */
-@media print{
-  body{background:#fff !important;color:#000 !important}
-  body::before,.chrome-top,.dial,.ruler,.mobile-pager,.whisper,.veil-bottom,.meridian-track,.meridian-fill{display:none !important}
-  .stage{max-width:none;padding:0 18pt}
-  .ledger{padding:12pt 0 !important}
-  .point{
-    opacity:1 !important;
-    padding:10pt 0 !important;
-    grid-template-columns:24pt 1fr;
-    column-gap:12pt;
-    break-inside:avoid;
-  }
-  .point-index{color:#555 !important}
-  .point-index::after{display:none}
-  .point-text{
-    color:#000 !important;
-    font-size:12pt !important;
-    line-height:1.5 !important;
-    max-width:none !important;
-  }
-  .hi{
-    background-image:linear-gradient(to bottom,transparent 56%,rgba(217,155,48,0.22) 56%,rgba(217,155,48,0.22) 94%,transparent 94%) !important;
-    background-size:100% 100% !important;
-  }
-}
-</style>
+  })();
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="../assets/ledger.css">
+  <script src="../assets/bloom.js" defer></script>
+  <script src="../assets/site.js" defer></script>
+  <script src="../assets/ledger.js" defer></script>
 </head>
-<body data-mode="focus">
+<body data-bloom="ledger" data-mode="focus">
+  <canvas class="bloom" id="bloom" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="chrome-top" aria-label="Reading controls">
-  <a class="wordmark" href="#p1">BaganGate</a>
-  <div class="controls">
-    <div class="mode-switch" role="group" aria-label="Reading view">
-      <button class="mode-btn" type="button" data-set-mode="focus" aria-pressed="true">Focus</button>
-      <button class="mode-btn" type="button" data-set-mode="all" aria-pressed="false">All</button>
+  <header class="topbar ledger-bar" id="topbar" aria-label="Reading controls">
+    <div class="bar-left">
+      <a class="back-link" href="../index.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+        <span>Muktadir Somio</span>
+      </a>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <span class="project-name">BaganGate</span>
     </div>
-    <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to dark mode" aria-pressed="false">
-      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-      </svg>
-      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-      </svg>
-      <span class="theme-label">Dark</span>
+    <div class="bar-right">
+      <div class="mode-switch" role="group" aria-label="Reading view">
+        <button class="mode-btn" type="button" data-set-mode="focus" aria-pressed="true">Focus</button>
+        <button class="mode-btn" type="button" data-set-mode="all" aria-pressed="false">All</button>
+      </div>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to day mode" aria-pressed="true">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.4 8.4 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="dial" aria-live="polite" aria-label="Reading progress">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle class="dial-track" cx="18" cy="18" r="15"></circle>
+      <circle class="dial-arc" id="dialArc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="84.82"></circle>
+    </svg>
+    <span class="dial-count"><strong id="dialNum">01</strong> / 10</span>
+  </aside>
+
+  <nav class="ruler" aria-label="Jump to point" id="ruler"></nav>
+
+  <main class="stage" id="main">
+    <h1 class="sr-only">BaganGate</h1>
+    <div class="ledger-wrap">
+      <div class="meridian-track" aria-hidden="true"></div>
+      <div class="meridian-fill" id="meridianFill" aria-hidden="true"></div>
+      <ol class="ledger" id="ledger">
+      <li class="point is-active" id="p1" data-index="1">
+        <span class="point-index" aria-hidden="true">01</span>
+        <p class="point-text">BaganGate is a <mark class="hi">year-round farm-gate fruit company in Bangladesh</mark> that connects orchards directly with wholesale, supermarket, and export buyers before harvest begins.</p>
+      </li>
+      <li class="point" id="p2" data-index="2">
+        <span class="point-index" aria-hidden="true">02</span>
+        <p class="point-text">Today, Bangladesh <mark class="hi">loses up to a third of its mangoes after picking</mark> because fruit is harvested in midday heat, stuffed into sacks, bruised in transit, and left uncooled.</p>
+      </li>
+      <li class="point" id="p3" data-index="3">
+        <span class="point-index" aria-hidden="true">03</span>
+        <p class="point-text">At the same time, farmers lose income to <mark class="hi">unfair extra-weight deductions and middleman price squeezes</mark>, while shops and families receive bruised, short-lived fruit.</p>
+      </li>
+      <li class="point" id="p4" data-index="4">
+        <span class="point-index" aria-hidden="true">04</span>
+        <p class="point-text">BaganGate <mark class="hi">fixes the first 24 hours</mark> by picking in the cool morning, packing into plastic crates, washing gently, and cooling fruit quickly at packing sheds near the farms.</p>
+      </li>
+      <li class="point" id="p5" data-index="5">
+        <span class="point-index" aria-hidden="true">05</span>
+        <p class="point-text">In Bangladesh field trials, careful first-day handling <mark class="hi">cut mango losses nearly in half (from 35% down to 18.6%)</mark>, saving fruit that would otherwise rot before reaching buyers.</p>
+      </li>
+      <li class="point" id="p6" data-index="6">
+        <span class="point-index" aria-hidden="true">06</span>
+        <p class="point-text">Farmers improve their livelihoods through written pre-harvest contracts, <mark class="hi">honest kilogram weighing, minimum guaranteed prices</mark>, and higher earnings from clean, graded fruit.</p>
+      </li>
+      <li class="point" id="p7" data-index="7">
+        <span class="point-index" aria-hidden="true">07</span>
+        <p class="point-text">Everyday families and retail buyers get <mark class="hi">fresher, safer, longer-lasting fruit, free from illegal ripening chemicals</mark>, with clear farm-to-crate traceability.</p>
+      </li>
+      <li class="point" id="p8" data-index="8">
+        <span class="point-index" aria-hidden="true">08</span>
+        <p class="point-text">Instead of sitting idle after mango season, BaganGate starts with two packing sheds in Chapainawabganj and Jessore and <mark class="hi">rotates across mango, guava, dragon fruit, and winter ber (plus citrus)</mark> using crop-specific cooling settings.</p>
+      </li>
+      <li class="point" id="p9" data-index="9">
+        <span class="point-index" aria-hidden="true">09</span>
+        <p class="point-text">BaganGate makes money by charging buyers a <mark class="hi">transparent per-kilogram handling and supply fee</mark>, planned at Tk 6–9/kg for wholesale, Tk 12–16/kg for supermarkets, and Tk 18–25/kg for export-ready fruit, turning prevented waste into reliable margin without speculative trading.</p>
+      </li>
+      <li class="point" id="p10" data-index="10">
+        <span class="point-index" aria-hidden="true">10</span>
+        <p class="point-text">Every new crop launches as a <mark class="hi">small paid trial with strict pass/fail rules</mark>, keeping costs disciplined and scaling only what works for both growers and buyers.</p>
+      </li>
+      </ol>
+    </div>
+  </main>
+
+  <div class="veil-bottom" aria-hidden="true"></div>
+  <div class="whisper" id="whisper" aria-hidden="true">Scroll or use arrow keys</div>
+  <div class="mobile-pager" role="group" aria-label="Step between points">
+    <button class="pager-btn" type="button" id="prevPointBtn" aria-label="Previous point">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+    <button class="pager-btn" type="button" id="nextPointBtn" aria-label="Next point">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
   </div>
-</header>
-
-<aside class="dial" aria-live="polite" aria-label="Reading progress">
-  <svg viewBox="0 0 36 36" aria-hidden="true">
-    <circle class="dial-track" cx="18" cy="18" r="15"></circle>
-    <circle class="dial-arc" id="dialArc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="84.82"></circle>
-  </svg>
-  <span class="dial-count"><strong id="dialNum">01</strong> / 10</span>
-</aside>
-
-<nav class="ruler" aria-label="Jump to point" id="ruler"></nav>
-
-<main class="stage">
-  <ol class="ledger" id="ledger">
-    <div class="meridian-track" aria-hidden="true"></div>
-    <div class="meridian-fill" id="meridianFill" aria-hidden="true"></div>
-
-    <li class="point is-active" id="p1" data-index="1">
-      <span class="point-index" aria-hidden="true">01</span>
-      <p class="point-text">BaganGate is a <mark class="hi">year-round farm-gate fruit company in Bangladesh</mark> that connects orchards directly with wholesale, supermarket, and export buyers before harvest begins.</p>
-    </li>
-
-    <li class="point" id="p2" data-index="2">
-      <span class="point-index" aria-hidden="true">02</span>
-      <p class="point-text">Today, Bangladesh <mark class="hi">loses up to a third of its mangoes after picking</mark> because fruit is harvested in midday heat, stuffed into sacks, bruised in transit, and left uncooled.</p>
-    </li>
-
-    <li class="point" id="p3" data-index="3">
-      <span class="point-index" aria-hidden="true">03</span>
-      <p class="point-text">At the same time, farmers lose income to <mark class="hi">unfair extra-weight deductions and middleman price squeezes</mark>, while shops and families receive bruised, short-lived fruit.</p>
-    </li>
-
-    <li class="point" id="p4" data-index="4">
-      <span class="point-index" aria-hidden="true">04</span>
-      <p class="point-text">BaganGate <mark class="hi">fixes the first 24 hours</mark> by picking in the cool morning, packing into plastic crates, washing gently, and cooling fruit quickly at packing sheds near the farms.</p>
-    </li>
-
-    <li class="point" id="p5" data-index="5">
-      <span class="point-index" aria-hidden="true">05</span>
-      <p class="point-text">In Bangladesh field trials, careful first-day handling <mark class="hi">cut mango losses nearly in half—from 35% down to 18.6%</mark>—saving fruit that would otherwise rot before reaching buyers.</p>
-    </li>
-
-    <li class="point" id="p6" data-index="6">
-      <span class="point-index" aria-hidden="true">06</span>
-      <p class="point-text">Farmers improve their livelihoods through written pre-harvest contracts, <mark class="hi">honest kilogram weighing, minimum guaranteed prices</mark>, and higher earnings from clean, graded fruit.</p>
-    </li>
-
-    <li class="point" id="p7" data-index="7">
-      <span class="point-index" aria-hidden="true">07</span>
-      <p class="point-text">Everyday families and retail buyers get <mark class="hi">fresher, safer, longer-lasting fruit—free from illegal ripening chemicals</mark>—with clear farm-to-crate traceability.</p>
-    </li>
-
-    <li class="point" id="p8" data-index="8">
-      <span class="point-index" aria-hidden="true">08</span>
-      <p class="point-text">Instead of sitting idle after mango season, BaganGate starts with two packing sheds in Chapainawabganj and Jessore and <mark class="hi">rotates across mango, guava, dragon fruit, and winter ber (plus citrus)</mark> using crop-specific cooling settings.</p>
-    </li>
-
-    <li class="point" id="p9" data-index="9">
-      <span class="point-index" aria-hidden="true">09</span>
-      <p class="point-text">BaganGate makes money by charging buyers a <mark class="hi">transparent per-kilogram handling and supply fee</mark>—planned at Tk 6–9/kg for wholesale, Tk 12–16/kg for supermarkets, and Tk 18–25/kg for export-ready fruit—turning prevented waste into reliable margin without speculative trading.</p>
-    </li>
-
-    <li class="point" id="p10" data-index="10">
-      <span class="point-index" aria-hidden="true">10</span>
-      <p class="point-text">Every new crop launches as a <mark class="hi">small paid trial with strict pass/fail rules</mark>, keeping costs disciplined and scaling only what works for both growers and buyers.</p>
-    </li>
-  </ol>
-</main>
-
-<div class="veil-bottom" aria-hidden="true"></div>
-<div class="whisper" id="whisper" aria-hidden="true">Scroll or use arrow keys</div>
-<div class="mobile-pager" role="group" aria-label="Step between points">
-  <button class="pager-btn" type="button" id="prevPointBtn" aria-label="Previous point">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"></path></svg>
-  </button>
-  <button class="pager-btn" type="button" id="nextPointBtn" aria-label="Next point">
-    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
-  </button>
-</div>
-
-<script>
-(function(){
-  const ledger = document.getElementById('ledger');
-  const points = Array.from(document.querySelectorAll('.point'));
-  const indices = points.map(p => p.querySelector('.point-index'));
-  const ruler = document.getElementById('ruler');
-  const dialNum = document.getElementById('dialNum');
-  const dialArc = document.getElementById('dialArc');
-  const meridianTrack = document.querySelector('.meridian-track');
-  const meridianFill = document.getElementById('meridianFill');
-  const whisper = document.getElementById('whisper');
-  const modeBtns = Array.from(document.querySelectorAll('[data-set-mode]'));
-  const themeBtn = document.getElementById('themeBtn');
-  const themeLabel = themeBtn ? themeBtn.querySelector('.theme-label') : null;
-  const prevPointBtn = document.getElementById('prevPointBtn');
-  const nextPointBtn = document.getElementById('nextPointBtn');
-
-  function syncThemeUI(theme){
-    const isDark = theme === 'dark';
-    document.documentElement.dataset.theme = theme;
-    if (!themeBtn) return;
-    themeBtn.setAttribute('aria-pressed', String(isDark));
-    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
-    if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
-  }
-
-  syncThemeUI(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
-
-  if (themeBtn){
-    themeBtn.addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem('theme_preference', next); } catch (_) {}
-      syncThemeUI(next);
-    });
-  }
-  const total = points.length;
-  const circumference = 2 * Math.PI * 15; // 94.2477
-  let activeIdx = 0;
-  let dotCenters = [];
-
-  function positionMeridian(){
-    const ledgerTop = ledger.getBoundingClientRect().top + window.scrollY;
-    dotCenters = indices.map(el => {
-      const r = el.getBoundingClientRect();
-      return (r.top + window.scrollY + r.height * 0.5) - ledgerTop;
-    });
-    if (dotCenters.length < 2) return;
-    const start = dotCenters[0];
-    const span = Math.max(1, dotCenters[dotCenters.length - 1] - start);
-    meridianTrack.style.top = start.toFixed(1) + 'px';
-    meridianTrack.style.height = span.toFixed(1) + 'px';
-    meridianFill.style.top = start.toFixed(1) + 'px';
-    meridianFill.style.height = span.toFixed(1) + 'px';
-    updateMeridianFill();
-  }
-
-  function updateMeridianFill(){
-    if (dotCenters.length < 2) return;
-    if (document.body.dataset.mode === 'all'){
-      meridianFill.style.transform = 'scaleY(1)';
-      return;
-    }
-    const start = dotCenters[0];
-    const span = Math.max(1, dotCenters[dotCenters.length - 1] - start);
-    const frac = (dotCenters[activeIdx] - start) / span;
-    meridianFill.style.transform = 'scaleY(' + Math.max(0, Math.min(1, frac)).toFixed(4) + ')';
-  }
-
-  // Build 10-tick right hairline ruler
-  const ticks = points.map((pt, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'tick' + (idx === 0 ? ' is-active' : '');
-    btn.setAttribute('aria-label', 'Go to point ' + (idx + 1));
-    btn.innerHTML = '<span></span>';
-    btn.addEventListener('click', () => focusPoint(idx));
-    ruler.appendChild(btn);
-    return btn;
-  });
-
-  function setActive(idx){
-    const clamped = Math.max(0, Math.min(total - 1, idx));
-    if (clamped === activeIdx && points[clamped].classList.contains('is-active')) return;
-    activeIdx = clamped;
-    points.forEach((p, i) => p.classList.toggle('is-active', i === activeIdx));
-    ticks.forEach((t, i) => t.classList.toggle('is-active', i === activeIdx));
-    dialNum.textContent = String(activeIdx + 1).padStart(2, '0');
-    const frac = (activeIdx + 1) / total;
-    dialArc.style.strokeDashoffset = (circumference * (1 - frac)).toFixed(2);
-    if (prevPointBtn) prevPointBtn.disabled = activeIdx === 0;
-    if (nextPointBtn) nextPointBtn.disabled = activeIdx === total - 1;
-    updateMeridianFill();
-  }
-
-  if (prevPointBtn){
-    prevPointBtn.addEventListener('click', () => focusPoint(activeIdx - 1));
-  }
-  if (nextPointBtn){
-    nextPointBtn.addEventListener('click', () => focusPoint(activeIdx + 1));
-  }
-
-  function focusPoint(idx){
-    const clamped = Math.max(0, Math.min(total - 1, idx));
-    setActive(clamped);
-    points[clamped].scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
-  // Click any dimmed point in focus mode to center it
-  points.forEach((pt, idx) => {
-    pt.addEventListener('click', () => {
-      if (document.body.dataset.mode === 'focus' && idx !== activeIdx){
-        focusPoint(idx);
-      }
-    });
-  });
-
-  // Scroll-driven optical-center detection
-  let rafId = null;
-  function onScroll(){
-    if (window.scrollY > 40) whisper.classList.add('is-hidden');
-    if (rafId) return;
-    rafId = requestAnimationFrame(() => {
-      rafId = null;
-      const targetY = window.innerHeight * 0.44;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      points.forEach((pt, idx) => {
-        const rect = pt.getBoundingClientRect();
-        const mid = rect.top + rect.height * 0.5;
-        const dist = Math.abs(mid - targetY);
-        if (dist < bestDist){
-          bestDist = dist;
-          bestIdx = idx;
-        }
-      });
-      setActive(bestIdx);
-    });
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', () => { positionMeridian(); onScroll(); }, { passive: true });
-
-  // Mode toggle (Focus / All)
-  function setMode(mode){
-    document.body.dataset.mode = mode;
-    modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setMode === mode)));
-    requestAnimationFrame(() => {
-      positionMeridian();
-      if (mode === 'all'){
-        whisper.classList.add('is-hidden');
-      } else {
-        onScroll();
-      }
-    });
-  }
-
-  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.setMode)));
-
-  // Keyboard navigation
-  window.addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (document.activeElement && ['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
-    if (e.key === 'ArrowDown' || e.key === 'j'){
-      if (document.body.dataset.mode === 'focus'){
-        e.preventDefault();
-        focusPoint(activeIdx + 1);
-      }
-    } else if (e.key === 'ArrowUp' || e.key === 'k'){
-      if (document.body.dataset.mode === 'focus'){
-        e.preventDefault();
-        focusPoint(activeIdx - 1);
-      }
-    } else if (e.key === 'f'){
-      setMode(document.body.dataset.mode === 'focus' ? 'all' : 'focus');
-    }
-  });
-
-  // Initialize cleanly at point 1 (and re-measure once webfonts settle)
-  setActive(0);
-  positionMeridian();
-  if (document.fonts && document.fonts.ready){
-    document.fonts.ready.then(positionMeridian);
-  }
-})();
-</script>
 </body>
 </html>
