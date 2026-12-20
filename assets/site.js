@@ -27,9 +27,18 @@
   syncThemeUI(currentTheme());
 
   if (themeBtn) {
+    var spinTimer = 0;
     themeBtn.addEventListener('click', function () {
       var next = currentTheme() === 'dark' ? 'light' : 'dark';
       try { localStorage.setItem('theme_preference', next); } catch (_) {}
+      themeBtn.classList.remove('is-switching');
+      void themeBtn.offsetWidth;
+      themeBtn.classList.add('is-switching');
+      if (spinTimer) window.clearTimeout(spinTimer);
+      spinTimer = window.setTimeout(function () {
+        themeBtn.classList.remove('is-switching');
+        spinTimer = 0;
+      }, 540);
       syncThemeUI(next);
       try {
         window.dispatchEvent(new CustomEvent('themechange', { detail: { theme: next } }));
@@ -73,9 +82,9 @@
 
   /* ---------- reveal on scroll ---------- */
 
+  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (revealEls.length) {
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (calm || !('IntersectionObserver' in window)) {
       revealEls.forEach(function (el) { el.classList.add('in'); });
     } else {
@@ -89,6 +98,26 @@
       }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
       revealEls.forEach(function (el) { io.observe(el); });
     }
+  }
+
+  /* ---------- pointer-tracked project luminance ---------- */
+
+  var projectEls = Array.prototype.slice.call(document.querySelectorAll('.project'));
+  if (projectEls.length && !calm) {
+    projectEls.forEach(function (item) {
+      item.addEventListener('pointermove', function (e) {
+        if (e.pointerType === 'touch') return;
+        var rect = item.getBoundingClientRect();
+        item.style.setProperty('--mx', (e.clientX - rect.left).toFixed(1) + 'px');
+        item.style.setProperty('--my', (e.clientY - rect.top).toFixed(1) + 'px');
+        item.classList.add('is-lit');
+      }, { passive: true });
+      item.addEventListener('pointerleave', function () {
+        item.classList.remove('is-lit');
+        item.style.removeProperty('--mx');
+        item.style.removeProperty('--my');
+      }, { passive: true });
+    });
   }
 
   /* ---------- top bar & nav scroll-spy ---------- */
@@ -131,6 +160,9 @@
     requestAnimationFrame(function () {
       ticking = false;
       var y = window.scrollY || window.pageYOffset || 0;
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var p = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      root.style.setProperty('--scroll-p', p.toFixed(4));
       if (topbar) topbar.classList.toggle('is-scrolled', y > 28);
       if (document.body.dataset.bloom === 'index') {
         document.body.classList.toggle('is-reading', y > window.innerHeight * 0.52);
@@ -139,6 +171,7 @@
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
   /* ---------- skip link ---------- */

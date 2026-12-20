@@ -22,7 +22,21 @@
   if (!total) return;
   var circumference = 2 * Math.PI * 15; // 94.2477
   var activeIdx = 0;
+  var hasActivated = false;
   var dotCenters = [];
+
+  // Ensure every ledger page has a top fade veil beneath the fixed header
+  if (!document.querySelector('.veil-top')) {
+    var veilTop = document.createElement('div');
+    veilTop.className = 'veil-top';
+    veilTop.setAttribute('aria-hidden', 'true');
+    var veilBottom = document.querySelector('.veil-bottom');
+    if (veilBottom && veilBottom.parentNode) {
+      veilBottom.parentNode.insertBefore(veilTop, veilBottom);
+    } else {
+      document.body.appendChild(veilTop);
+    }
+  }
 
   function positionMeridian() {
     if (!meridianTrack || !meridianFill) return;
@@ -57,8 +71,10 @@
   // Build the right-edge hairline ruler
   var ticks = ruler ? points.map(function (pt, idx) {
     var btn = document.createElement('button');
+    var num = String(idx + 1).padStart(2, '0');
     btn.type = 'button';
     btn.className = 'tick' + (idx === 0 ? ' is-active' : '');
+    btn.setAttribute('data-num', num);
     btn.setAttribute('aria-label', 'Go to point ' + (idx + 1));
     btn.innerHTML = '<span></span>';
     btn.addEventListener('click', function () { focusPoint(idx); });
@@ -68,7 +84,8 @@
 
   function setActive(idx) {
     var clamped = Math.max(0, Math.min(total - 1, idx));
-    if (clamped === activeIdx && points[clamped].classList.contains('is-active')) return;
+    var changed = clamped !== activeIdx;
+    if (!changed && points[clamped].classList.contains('is-active')) return;
     activeIdx = clamped;
     points.forEach(function (p, i) { p.classList.toggle('is-active', i === activeIdx); });
     ticks.forEach(function (t, i) { t.classList.toggle('is-active', i === activeIdx); });
@@ -80,12 +97,24 @@
     if (prevPointBtn) prevPointBtn.disabled = activeIdx === 0;
     if (nextPointBtn) nextPointBtn.disabled = activeIdx === total - 1;
     updateMeridianFill();
+    if (hasActivated && changed && window.Bloom && typeof window.Bloom.pulse === 'function') {
+      window.Bloom.pulse((activeIdx + 1) / total);
+    }
+    hasActivated = true;
   }
 
   function focusPoint(idx) {
     var clamped = Math.max(0, Math.min(total - 1, idx));
     setActive(clamped);
-    points[clamped].scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    var pt = points[clamped];
+    var rect = pt.getBoundingClientRect();
+    var behavior = reduceMotion ? 'auto' : 'smooth';
+    if (rect.height > window.innerHeight * 0.62) {
+      var targetTop = Math.max(0, window.scrollY + rect.top - 112);
+      window.scrollTo({ top: targetTop, behavior: behavior });
+    } else {
+      pt.scrollIntoView({ behavior: behavior, block: 'center' });
+    }
   }
 
   if (prevPointBtn) {
