@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-tone="rose">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140b18">
+  <title>Sexism, Phone Control &amp; Survey Mode — Dhruva</title>
+  <meta name="description" content="Dhruva Point 11 evidence summary in twelve findings: household demography, phone ownership and control, workplace and leadership gaps, attitudes, and survey mode shift in Bangladesh.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231a0d20'/%3E%3Cg fill='%23e5b3c9'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23faf0f4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    root.dataset.tone = 'rose';
+    try {
+      var t = localStorage.getItem('theme_preference');
+      root.dataset.theme = t === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      root.dataset.theme = 'dark';
+    }
+  })();
+  </script>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/ledger.css">
+  <script src="../../assets/bloom.js" defer></script>
+  <script src="../../assets/site.js" defer></script>
+  <script src="../../assets/ledger.js" defer></script>
+</head>
+<body data-bloom="ledger" data-mode="focus" data-tone="rose">
+  <canvas class="bloom" id="bloom" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar ledger-bar" id="topbar" aria-label="Reading controls">
+    <div class="bar-left">
+      <a class="back-link" href="../../index.html">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+        <span>Muktadir Somio</span>
+      </a>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <a class="bar-crumb" href="index.html">Dhruva</a>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <span class="project-name">Sexism &amp; Mode</span>
+    </div>
+    <div class="bar-right">
+      <div class="mode-switch" role="group" aria-label="Reading view">
+        <button class="mode-btn" type="button" data-set-mode="focus" aria-pressed="true">Focus</button>
+        <button class="mode-btn" type="button" data-set-mode="all" aria-pressed="false">All</button>
+      </div>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to day mode" aria-pressed="true">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.4 8.4 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <aside class="dial" aria-live="polite" aria-label="Reading progress">
+    <svg viewBox="0 0 36 36" aria-hidden="true">
+      <circle class="dial-track" cx="18" cy="18" r="15"></circle>
+      <circle class="dial-arc" id="dialArc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="86.39"></circle>
+    </svg>
+    <span class="dial-count"><strong id="dialNum">01</strong> / 12</span>
+  </aside>
+
+  <nav class="ruler" aria-label="Jump to point" id="ruler"></nav>
+
+  <main class="stage" id="main">
+    <h1 class="sr-only">Sexism, Phone Control and Survey Mode — Dhruva Point 11 evidence summary</h1>
+    <div class="ledger-wrap">
+      <div class="meridian-track" aria-hidden="true"></div>
+      <div class="meridian-fill" id="meridianFill" aria-hidden="true"></div>
+      <ol class="ledger" id="ledger">
+      <li class="point is-active" id="p1" data-index="1">
+        <span class="point-index" aria-hidden="true">01</span>
+        <p class="point-text">Dhruva&rsquo;s first testbed holds up. Point 11 puts household demography beside sexism at work and in social life, beside power over money and phones at home, and beside the gap between what men and women say on a private screen and what they say at the door. These are the places where <mark class="hi">shared phones push women out of digital samples</mark> and <mark class="hi">sensitive questions get different answers</mark> depending on who is listening, so both errors can be studied together.</p>
+      </li>
+
+      <li class="point" id="p2" data-index="2">
+        <span class="point-index" aria-hidden="true">02</span>
+        <p class="point-text">The coverage gap starts with simple arithmetic. Women are 50.5% of Bangladesh&rsquo;s population, but GSMA&rsquo;s 2025 survey finds that <mark class="hi">68% of women and 85% of men own a mobile phone</mark>, and 26% of women and 42% of men use mobile internet. Applied to the census shares of men and women, <mark class="hi">women are only 38.7% of mobile internet users</mark>. A web poll is already unbalanced before anyone answers a question, and a household phone may be answered by someone other than the woman the survey wants.</p>
+        <figure class="ev-fig">
+          <figcaption class="ev-cap">Coverage gap &middot; Bangladesh, GSMA 2025 &amp; BBS Census 2022</figcaption>
+          <svg class="ev-svg" viewBox="0 0 460 158" role="img" aria-label="Dumbbell chart comparing women and men on phone ownership (68% vs 85%) and mobile internet (26% vs 42%), and women's share of mobile internet users (38.7%) versus population share (50.5%)." style="font-family: var(--sans); font-variant-numeric: tabular-nums;">
+            <!-- Minimal inline legend -->
+            <circle cx="170" cy="10" r="3.4" style="fill: var(--accent);"></circle>
+            <text x="178" y="13.5" style="fill: var(--text-soft); font-size: 10px;">Women</text>
+            <circle cx="236" cy="10" r="3.4" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.4;"></circle>
+            <text x="244" y="13.5" style="fill: var(--text-mute); font-size: 10px;">Men / pop. share</text>
+
+            <!-- Subtle vertical guides: 0%, 50%, 100% -->
+            <line x1="166" y1="28" x2="166" y2="134" style="stroke: var(--hair); stroke-width: 0.8;"></line>
+            <line x1="300" y1="28" x2="300" y2="134" style="stroke: var(--hair); stroke-width: 0.8; stroke-dasharray: 2 3;"></line>
+            <line x1="434" y1="28" x2="434" y2="134" style="stroke: var(--hair); stroke-width: 0.8;"></line>
+
+            <!-- Row 1: Phone ownership (W 68%, M 85%) -->
+            <text x="0" y="51.5" style="fill: var(--text-soft); font-size: 10.5px;">Phone ownership</text>
+            <line x1="166" y1="48" x2="434" y2="48" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <line x1="348.2" y1="48" x2="393.8" y2="48" style="stroke: var(--accent); stroke-width: 1.6; opacity: 0.72;"></line>
+            <circle cx="348.2" cy="48" r="4.1" style="fill: var(--accent);"></circle>
+            <text x="339" y="51.5" text-anchor="end" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">68%</text>
+            <circle cx="393.8" cy="48" r="4.1" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="403" y="51.5" text-anchor="start" style="fill: var(--text-soft); font-size: 10.5px;">85%</text>
+
+            <!-- Row 2: Mobile internet (W 26%, M 42%) -->
+            <text x="0" y="85.5" style="fill: var(--text-soft); font-size: 10.5px;">Mobile internet</text>
+            <line x1="166" y1="82" x2="434" y2="82" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <line x1="235.7" y1="82" x2="278.6" y2="82" style="stroke: var(--accent); stroke-width: 1.6; opacity: 0.72;"></line>
+            <circle cx="235.7" cy="82" r="4.1" style="fill: var(--accent);"></circle>
+            <text x="226.5" y="85.5" text-anchor="end" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">26%</text>
+            <circle cx="278.6" cy="82" r="4.1" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="288" y="85.5" text-anchor="start" style="fill: var(--text-soft); font-size: 10.5px;">42%</text>
+
+            <!-- Row 3: Share of mobile internet users (W 38.7%, Pop 50.5%) -->
+            <text x="0" y="116" style="fill: var(--text-soft); font-size: 10.5px;">Share of mobile</text>
+            <text x="0" y="128" style="fill: var(--text-soft); font-size: 10.5px;">internet users</text>
+            <line x1="166" y1="118" x2="434" y2="118" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <line x1="269.7" y1="118" x2="301.3" y2="118" style="stroke: var(--dot); stroke-width: 1.6; opacity: 0.78;"></line>
+            <circle cx="269.7" cy="118" r="4.1" style="fill: var(--accent);"></circle>
+            <text x="260.5" y="121.5" text-anchor="end" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">38.7%</text>
+            <circle cx="301.3" cy="118" r="4.1" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="311" y="121.5" text-anchor="start" style="fill: var(--text-mute); font-size: 10px;">50.5% pop.</text>
+
+            <!-- Bottom axis labels -->
+            <text x="166" y="149" text-anchor="start" style="fill: var(--text-mute); font-size: 9.5px;">0%</text>
+            <text x="300" y="149" text-anchor="middle" style="fill: var(--text-mute); font-size: 9.5px;">50%</text>
+            <text x="434" y="149" text-anchor="end" style="fill: var(--text-mute); font-size: 9.5px;">100%</text>
+          </svg>
+        </figure>
+      </li>
+
+      <li class="point" id="p3" data-index="3">
+        <span class="point-index" aria-hidden="true">03</span>
+        <p class="point-text">The household frame is large, young and mostly rural. BBS Census 2022 counts <mark class="hi">169.8 million people in 40.3 million general households</mark>, with 68.3% in rural areas, an average household size of 3.98, literacy at 74.8%, and 19.1% of people aged 15 to 24. These are not background details for Dhruva. They are <mark class="hi">the margins any simulated population must match</mark>, and the groups where phone access and response rates will drift apart.</p>
+      </li>
+
+      <li class="point" id="p4" data-index="4">
+        <span class="point-index" aria-hidden="true">04</span>
+        <p class="point-text">Women&rsquo;s phone access looks different depending on who is asked. Five national sources put women&rsquo;s mobile ownership <mark class="hi">between 58.9% and 73.7%</mark> because age ranges, ownership definitions, time windows and survey modes differ. DHS 2022 shows the gradients inside that average: among women aged 15 to 49, <mark class="hi">phone ownership runs from 50.2% in the poorest fifth to 89.0% in the richest fifth</mark>, while internet use runs from 4.7% to 39.7%. Ownership is broad; internet use is narrow and unequal, so the digital sample skews wealthier, more educated, more urban and more male.</p>
+        <figure class="ev-fig">
+          <figcaption class="ev-cap">Wealth gradient &middot; Women 15&ndash;49, DHS 2022</figcaption>
+          <svg class="ev-svg" viewBox="0 0 460 166" role="img" aria-label="Slope chart among women aged 15 to 49 from poorest fifth to richest fifth: phone ownership rises from 50.2% to 89.0%, and internet use rises from 4.7% to 39.7%." style="font-family: var(--sans); font-variant-numeric: tabular-nums;">
+            <!-- Column headers -->
+            <text x="154" y="16" text-anchor="middle" style="fill: var(--text-mute); font-size: 10px;">Poorest fifth</text>
+            <text x="346" y="16" text-anchor="middle" style="fill: var(--text-soft); font-size: 10px; font-weight: 500;">Richest fifth</text>
+
+            <!-- Vertical hairline rails (0% to 100%) -->
+            <line x1="154" y1="28" x2="154" y2="154" style="stroke: var(--hair-strong); stroke-width: 0.9;"></line>
+            <line x1="346" y1="28" x2="346" y2="154" style="stroke: var(--hair-strong); stroke-width: 0.9;"></line>
+            <!-- Faint 0% and 100% end marks -->
+            <line x1="154" y1="32" x2="346" y2="32" style="stroke: var(--hair); stroke-width: 0.7; stroke-dasharray: 2 3;"></line>
+            <line x1="154" y1="152" x2="346" y2="152" style="stroke: var(--hair); stroke-width: 0.7;"></line>
+            <text x="148" y="35" text-anchor="end" style="fill: var(--text-mute); font-size: 9px;">100%</text>
+            <text x="354" y="155" text-anchor="start" style="fill: var(--text-mute); font-size: 9px;">0%</text>
+
+            <!-- Phone ownership: 50.2% (y=91.8) -> 89.0% (y=45.2) -->
+            <line x1="154" y1="91.8" x2="346" y2="45.2" style="stroke: var(--accent); stroke-width: 1.6;"></line>
+            <circle cx="154" cy="91.8" r="4" style="fill: var(--bg); stroke: var(--accent); stroke-width: 1.5;"></circle>
+            <circle cx="346" cy="45.2" r="4" style="fill: var(--accent);"></circle>
+            <text x="142" y="95.3" text-anchor="end" style="font-size: 10.5px;"><tspan style="fill: var(--moon); font-weight: 500;">50.2%</tspan><tspan dx="7" style="fill: var(--text-soft);">Phone</tspan></text>
+            <text x="358" y="48.7" text-anchor="start" style="font-size: 10.5px;"><tspan style="fill: var(--moon); font-weight: 500;">89.0%</tspan><tspan dx="7" style="fill: var(--text-mute); font-size: 9.5px;">+38.8 pp</tspan></text>
+
+            <!-- Internet use: 4.7% (y=146.4) -> 39.7% (y=104.4) -->
+            <line x1="154" y1="146.4" x2="346" y2="104.4" style="stroke: var(--dot); stroke-width: 1.5; stroke-dasharray: 4 3;"></line>
+            <circle cx="154" cy="146.4" r="4" style="fill: var(--bg); stroke: var(--dot); stroke-width: 1.5;"></circle>
+            <circle cx="346" cy="104.4" r="4" style="fill: var(--dot);"></circle>
+            <text x="142" y="149.9" text-anchor="end" style="font-size: 10.5px;"><tspan style="fill: var(--moon); font-weight: 500;">4.7%</tspan><tspan dx="7" style="fill: var(--text-soft);">Internet</tspan></text>
+            <text x="358" y="107.9" text-anchor="start" style="font-size: 10.5px;"><tspan style="fill: var(--moon); font-weight: 500;">39.7%</tspan><tspan dx="7" style="fill: var(--text-mute); font-size: 9.5px;">+35.0 pp</tspan></text>
+          </svg>
+        </figure>
+      </li>
+
+      <li class="point" id="p5" data-index="5">
+        <span class="point-index" aria-hidden="true">05</span>
+        <p class="point-text">Household decision-making has shifted fast on paper. Among currently married women aged 15 to 49, 59.5% say they have a final say in all three decisions DHS asks about, while 14.2% say they have a say in none. Yet most decisions are joint, not mainly the woman&rsquo;s, and <mark class="hi">phone control is a separate gate that national surveys barely measure</mark>. Small interview studies describe husbands inspecting phones and women deleting messages. <mark class="hi">Handset or SIM control, permission and monitoring need their own questions</mark> in the doorstep check.</p>
+      </li>
+
+      <li class="point" id="p6" data-index="6">
+        <span class="point-index" aria-hidden="true">06</span>
+        <p class="point-text">Attitudes also move with the instrument. DHS 2022 reports that 13.8% of women aged 15 to 49 justify wife-beating for at least one of five reasons, down from about a third in 2007, while MICS 2025 reports 26.6% on a different questionnaire and sample. That gap of about 13 points is larger than most policy effects. <mark class="hi">DHS and MICS should be used as separate benchmarks</mark>, not spliced into one trend. Recent DHS rounds did not interview men, so <mark class="hi">men&rsquo;s current share is unknown</mark>.</p>
+      </li>
+
+      <li class="point" id="p7" data-index="7">
+        <span class="point-index" aria-hidden="true">07</span>
+        <p class="point-text">Work shows wide and lasting gaps. In 2024 female labour force participation was <mark class="hi">38.4% against 80.0% for men</mark>; women&rsquo;s monthly wages are about 22% to 25% lower, and men earn 35.8% more per hour, which leaves women about 26% behind on hourly pay. Women spend 5.9 hours a day on unpaid work against 0.8 hours for men. Only 3.6% of firms have a female top manager, 6.2% of managers are women, and women hold 16.4% of parliament seats. These gaps shape who is asked about workplace treatment and <mark class="hi">who can answer freely from a shared handset</mark>.</p>
+        <figure class="ev-fig">
+          <figcaption class="ev-cap">Work &amp; leadership &middot; 2024 national indicators</figcaption>
+          <svg class="ev-svg" viewBox="0 0 460 188" role="img" aria-label="Hairline bar rows for 2024 indicators: female labour force participation 38.4% versus men 80.0%, unpaid daily work 5.9 hours for women versus 0.8 hours for men, female top managers 3.6%, and women's parliament seats 16.4%." style="font-family: var(--sans); font-variant-numeric: tabular-nums;">
+            <!-- Minimal inline legend -->
+            <rect x="166" y="7" width="14" height="3.2" style="fill: var(--accent);"></rect>
+            <text x="186" y="12" style="fill: var(--text-soft); font-size: 10px;">Women</text>
+            <rect x="236" y="8" width="14" height="1.8" style="fill: var(--text-mute);"></rect>
+            <text x="256" y="12" style="fill: var(--text-mute); font-size: 10px;">Men</text>
+
+            <!-- Group 1: Labour force participation (0–100%) -->
+            <text x="0" y="48" style="fill: var(--text-soft); font-size: 10.5px;">Labour force (%)</text>
+            <line x1="166" y1="39.6" x2="412" y2="39.6" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <rect x="166" y="38" width="94.5" height="3.2" style="fill: var(--accent);"></rect>
+            <text x="268" y="43" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">38.4%</text>
+            <line x1="166" y1="53" x2="412" y2="53" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <rect x="166" y="52.1" width="196.8" height="1.8" style="fill: var(--text-mute);"></rect>
+            <text x="370" y="56.5" style="fill: var(--text-soft); font-size: 10.5px;">80.0%</text>
+
+            <!-- Divider -->
+            <line x1="0" y1="71" x2="452" y2="71" style="stroke: var(--hair); stroke-width: 0.75; stroke-dasharray: 2 3;"></line>
+
+            <!-- Group 2: Unpaid daily work (0–8 h/day) -->
+            <text x="0" y="95" style="fill: var(--text-soft); font-size: 10.5px;">Unpaid work (h/day)</text>
+            <text x="0" y="109" style="fill: var(--text-mute); font-size: 9px;">scale: 0&ndash;8 h</text>
+            <line x1="166" y1="88.6" x2="412" y2="88.6" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <rect x="166" y="87" width="181.4" height="3.2" style="fill: var(--accent);"></rect>
+            <text x="355" y="92" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">5.9 h</text>
+            <line x1="166" y1="102" x2="412" y2="102" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <rect x="166" y="101.1" width="24.6" height="1.8" style="fill: var(--text-mute);"></rect>
+            <text x="198" y="105.5" style="fill: var(--text-soft); font-size: 10.5px;">0.8 h</text>
+
+            <!-- Divider -->
+            <line x1="0" y1="120" x2="452" y2="120" style="stroke: var(--hair); stroke-width: 0.75; stroke-dasharray: 2 3;"></line>
+
+            <!-- Group 3: Leadership (0–100%) -->
+            <text x="0" y="142" style="fill: var(--text-soft); font-size: 10.5px;">Female top managers</text>
+            <line x1="166" y1="138.6" x2="412" y2="138.6" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <rect x="166" y="137" width="8.9" height="3.2" style="fill: var(--accent);"></rect>
+            <text x="183" y="142" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">3.6%</text>
+
+            <text x="0" y="164" style="fill: var(--text-soft); font-size: 10.5px;">Parliament seats</text>
+            <line x1="166" y1="160.6" x2="412" y2="160.6" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <rect x="166" y="159" width="40.3" height="3.2" style="fill: var(--accent);"></rect>
+            <text x="214" y="164" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">16.4%</text>
+
+            <!-- Bottom % scale ticks -->
+            <text x="166" y="182" text-anchor="start" style="fill: var(--text-mute); font-size: 9.5px;">0%</text>
+            <text x="289" y="182" text-anchor="middle" style="fill: var(--text-mute); font-size: 9.5px;">50%</text>
+            <text x="412" y="182" text-anchor="end" style="fill: var(--text-mute); font-size: 9.5px;">100%</text>
+          </svg>
+        </figure>
+      </li>
+
+      <li class="point" id="p8" data-index="8">
+        <span class="point-index" aria-hidden="true">08</span>
+        <p class="point-text">Violence and social attitudes make privacy a core design issue. The 2024 Violence Against Women Survey interviewed 27,476 women and found that <mark class="hi">75.9% had faced intimate partner violence in their lifetime</mark> and 48.7% in the past year; 64.0% told no one, and only 7.4% of recent survivors took legal action. Bangladesh&rsquo;s Labour (Amendment) Act 2026 added a mandatory five-member harassment complaints committee and anti-discrimination duties, though the implementing rules are still pending. Attitudes are mixed: 69% support women working outside the home, yet 62% say men should be prioritised for scarce jobs and 55.3% prefer a male MP over an equally qualified woman. <mark class="hi">These are questions where a listener can change the answer</mark>.</p>
+      </li>
+
+      <li class="point" id="p9" data-index="9">
+        <span class="point-index" aria-hidden="true">09</span>
+        <p class="point-text">Survey mode changes sensitive answers. In rural Bangladesh, direct questions found 5.4% support for intimate partner violence, while <mark class="hi">a private list question found 29.7%</mark>; child marriage support rose from 2.1% to 23.9%. Wife-beating justification moved from 1% to 8% under one wording to 38% to 57% under another, and a confidential ballot box raised men&rsquo;s reports of paid sex from 8.1% to 11.7%. In a Nigeria test, phone and in-person answers differed significantly in 14 of 20 outcomes. <mark class="hi">No published randomised phone-versus-face-to-face test on Bangladeshi gender attitudes was found</mark> in this review, which leaves an opening for Dhruva.</p>
+        <figure class="ev-fig">
+          <figcaption class="ev-cap">Survey mode shift &middot; Rural Bangladesh, direct vs private list</figcaption>
+          <svg class="ev-svg" viewBox="0 0 460 124" role="img" aria-label="Dumbbell chart comparing direct questions versus private list in rural Bangladesh: IPV support rises from 5.4% to 29.7% (+24.3 pp), and child marriage support rises from 2.1% to 23.9% (+21.8 pp)." style="font-family: var(--sans); font-variant-numeric: tabular-nums;">
+            <!-- Minimal inline legend -->
+            <circle cx="160" cy="10" r="3.4" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.4;"></circle>
+            <text x="169" y="13.5" style="fill: var(--text-mute); font-size: 10px;">Direct question</text>
+            <circle cx="278" cy="10" r="3.4" style="fill: var(--accent);"></circle>
+            <text x="287" y="13.5" style="fill: var(--text-soft); font-size: 10px;">Private list</text>
+
+            <!-- Subtle vertical guides: 0%, 20%, 40% -->
+            <line x1="156" y1="26" x2="156" y2="100" style="stroke: var(--hair); stroke-width: 0.8;"></line>
+            <line x1="280" y1="26" x2="280" y2="100" style="stroke: var(--hair); stroke-width: 0.8; stroke-dasharray: 2 3;"></line>
+            <line x1="404" y1="26" x2="404" y2="100" style="stroke: var(--hair); stroke-width: 0.8;"></line>
+
+            <!-- Row 1: IPV support (5.4% -> 29.7%) -->
+            <text x="0" y="51.5" style="fill: var(--text-soft); font-size: 10.5px;">IPV support</text>
+            <line x1="156" y1="48" x2="404" y2="48" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <line x1="189.5" y1="48" x2="340.1" y2="48" style="stroke: var(--accent); stroke-width: 1.6; opacity: 0.78;"></line>
+            <circle cx="189.5" cy="48" r="4.1" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="189.5" y="38.5" text-anchor="middle" style="fill: var(--text-soft); font-size: 10px;">5.4%</text>
+            <text x="265" y="38.5" text-anchor="middle" style="fill: var(--text-mute); font-size: 9.5px;">+24.3 pp</text>
+            <circle cx="340.1" cy="48" r="4.1" style="fill: var(--accent);"></circle>
+            <text x="350" y="51.5" text-anchor="start" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">29.7%</text>
+
+            <!-- Row 2: Child marriage support (2.1% -> 23.9%) -->
+            <text x="0" y="91.5" style="fill: var(--text-soft); font-size: 10.5px;">Child marriage support</text>
+            <line x1="156" y1="88" x2="404" y2="88" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <line x1="169.0" y1="88" x2="304.2" y2="88" style="stroke: var(--accent); stroke-width: 1.6; opacity: 0.78;"></line>
+            <circle cx="169.0" cy="88" r="4.1" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="169.0" y="78.5" text-anchor="middle" style="fill: var(--text-soft); font-size: 10px;">2.1%</text>
+            <text x="237" y="78.5" text-anchor="middle" style="fill: var(--text-mute); font-size: 9.5px;">+21.8 pp</text>
+            <circle cx="304.2" cy="88" r="4.1" style="fill: var(--accent);"></circle>
+            <text x="314" y="91.5" text-anchor="start" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">23.9%</text>
+
+            <!-- Bottom axis labels -->
+            <text x="156" y="116" text-anchor="start" style="fill: var(--text-mute); font-size: 9.5px;">0%</text>
+            <text x="280" y="116" text-anchor="middle" style="fill: var(--text-mute); font-size: 9.5px;">20%</text>
+            <text x="404" y="116" text-anchor="end" style="fill: var(--text-mute); font-size: 9.5px;">40%</text>
+          </svg>
+        </figure>
+      </li>
+
+      <li class="point" id="p10" data-index="10">
+        <span class="point-index" aria-hidden="true">10</span>
+        <p class="point-text">An illustrative simulation shows the two errors interacting. Assume a true item at 45% for women and 30% for men, with digital answers shifting +8 points for women and &minus;3 for men. With women at 50.5% of the population the true overall figure is 37.6%. A 3,000-person digital poll whose sample ends up about 39% women and 61% men lands close overall at 37.1%, yet reports a 26-point sex gap instead of 15. <mark class="hi">An 11-point gap error hides behind a correct-looking national number</mark>. Weighting by sex fixes who is in the sample but not how they answer, and the overlap adjustment removes most bias but adds noise because only about 105 people were interviewed both ways. <mark class="hi">This is a stress test, not a Bangladesh estimate</mark>.</p>
+        <figure class="ev-fig">
+          <figcaption class="ev-cap">Illustrative stress test, not a Bangladesh estimate</figcaption>
+          <svg class="ev-svg" viewBox="0 0 460 108" role="img" aria-label="Side-by-side comparison from an illustrative simulation: the national estimate is 37.6% true versus 37.1% in the digital poll (minus 0.5 pp error), while the sex gap is 15 pp true versus 26 pp in the digital poll (plus 11 pp error)." style="font-family: var(--sans); font-variant-numeric: tabular-nums;">
+            <!-- Center hairline divider -->
+            <line x1="230" y1="8" x2="230" y2="96" style="stroke: var(--hair); stroke-width: 0.75;"></line>
+
+            <!-- Left panel: National estimate (0–50%) -->
+            <text x="0" y="18" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">National estimate</text>
+            <text x="210" y="18" text-anchor="end" style="fill: var(--text-mute); font-size: 9.5px;">&minus;0.5 pp</text>
+
+            <text x="0" y="47.5" style="fill: var(--text-mute); font-size: 10px;">True</text>
+            <line x1="54" y1="44" x2="204" y2="44" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <text x="0" y="71.5" style="fill: var(--text-soft); font-size: 10px;">Poll</text>
+            <line x1="54" y1="68" x2="204" y2="68" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+
+            <!-- Tie line between near-identical estimates -->
+            <line x1="166.8" y1="44" x2="165.3" y2="68" style="stroke: var(--hair-strong); stroke-width: 1; stroke-dasharray: 2 2;"></line>
+            <circle cx="166.8" cy="44" r="3.9" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="176" y="47.5" text-anchor="start" style="fill: var(--text-soft); font-size: 10px;">37.6%</text>
+            <circle cx="165.3" cy="68" r="3.9" style="fill: var(--accent);"></circle>
+            <text x="176" y="71.5" text-anchor="start" style="fill: var(--moon); font-size: 10px; font-weight: 500;">37.1%</text>
+
+            <!-- Left axis labels -->
+            <text x="54" y="96" text-anchor="start" style="fill: var(--text-mute); font-size: 9px;">0%</text>
+            <text x="129" y="96" text-anchor="middle" style="fill: var(--text-mute); font-size: 9px;">25%</text>
+            <text x="204" y="96" text-anchor="end" style="fill: var(--text-mute); font-size: 9px;">50%</text>
+
+            <!-- Right panel: Sex gap W - M (0–35 pp) -->
+            <text x="248" y="18" style="fill: var(--moon); font-size: 10.5px; font-weight: 500;">Sex gap (W &minus; M)</text>
+            <text x="456" y="18" text-anchor="end" style="fill: var(--accent); font-size: 9.5px; font-weight: 500;">+11 pp error</text>
+
+            <text x="248" y="47.5" style="fill: var(--text-mute); font-size: 10px;">True</text>
+            <line x1="286" y1="44" x2="426" y2="44" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+            <text x="248" y="71.5" style="fill: var(--text-soft); font-size: 10px;">Poll</text>
+            <line x1="286" y1="68" x2="426" y2="68" style="stroke: var(--hair); stroke-width: 0.9;"></line>
+
+            <!-- Error span bracket from 15 pp (346) to 26 pp (390) -->
+            <path d="M346 48 V56 H390 V64" fill="none" style="stroke: var(--accent); stroke-width: 1.3; opacity: 0.8;"></path>
+            <text x="368" y="52.5" text-anchor="middle" style="fill: var(--accent); font-size: 9px; font-weight: 500;">+11 pp</text>
+
+            <circle cx="346" cy="44" r="3.9" style="fill: var(--bg); stroke: var(--text-soft); stroke-width: 1.5;"></circle>
+            <text x="337" y="47.5" text-anchor="end" style="fill: var(--text-soft); font-size: 10px;">15 pp</text>
+            <circle cx="390" cy="68" r="3.9" style="fill: var(--accent);"></circle>
+            <text x="399" y="71.5" text-anchor="start" style="fill: var(--moon); font-size: 10px; font-weight: 500;">26 pp</text>
+
+            <!-- Right axis labels -->
+            <text x="286" y="96" text-anchor="start" style="fill: var(--text-mute); font-size: 9px;">0</text>
+            <text x="346" y="96" text-anchor="middle" style="fill: var(--text-mute); font-size: 9px;">15</text>
+            <text x="426" y="96" text-anchor="end" style="fill: var(--text-mute); font-size: 9px;">35 pp</text>
+          </svg>
+        </figure>
+      </li>
+
+      <li class="point" id="p11" data-index="11">
+        <span class="point-index" aria-hidden="true">11</span>
+        <p class="point-text">Study 1 should let coverage and answer shifts differ by sex, collect phone-control items in the doorstep check, run both DHS-style and MICS-style wording, and record interviewer sex and whether anyone could overhear. The roadmap&rsquo;s default of 180 doorstep check interviews yields only <mark class="hi">about 47 people interviewed both ways, roughly 24 per sex</mark>, so each sex-specific shift carries a 95% interval near plus or minus 28 points. A five-point sex-specific shift would need about 740 people interviewed both ways per sex if estimated alone, so <mark class="hi">pool items, shrink toward a common shift, or enlarge the overlap</mark>. A pilot with 50 to 100 people interviewed both ways per sex fits the six-week plan.</p>
+      </li>
+
+      <li class="point" id="p12" data-index="12">
+        <span class="point-index" aria-hidden="true">12</span>
+        <p class="point-text">The planned workspace carries these choices into its design. Survey Setup takes the doorstep weights through the Weight Lab plugin and adds a Mixed-Method Adjustment plugin for screen-versus-doorstep responses. Calculations runs the sex-specific comparison with weights on or off, Report Making locks each estimate with its column names, interval and run ID, and an Adaptive Stop Check plugin maps when more doorstep interviews no longer pay for themselves. Report Packages, Self-Design Builder and Calculation Pull stay optional, and the Command Palette jumps between screens. <mark class="hi">The core workspace stays small and calm</mark>, every plugin shows where it acts, and <mark class="hi">switching one off folds its interface away without touching your data</mark>. Every step change and removal stays in project history.</p>
+      </li>
+      </ol>
+    </div>
+
+    <footer class="ledger-foot">
+      <span>Point 11 evidence summary &middot; twelve findings</span>
+      <nav aria-label="Related pages">
+        <a href="index.html">Dhruva</a>
+        <a href="../../index.html">Muktadir Somio</a>
+        <a href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </footer>
+  </main>
+
+  <div class="veil-bottom" aria-hidden="true"></div>
+  <div class="whisper" id="whisper" aria-hidden="true">Scroll or use arrow keys</div>
+  <div class="mobile-pager" role="group" aria-label="Step between points">
+    <button class="pager-btn" type="button" id="prevPointBtn" aria-label="Previous point">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
+    </button>
+    <button class="pager-btn" type="button" id="nextPointBtn" aria-label="Next point">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </div>
+</body>
+</html>

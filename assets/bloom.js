@@ -19,12 +19,14 @@
 
   var W = 0, H = 0, DPR = 1, S = 900;
   var theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+  var isRose = root.dataset.tone === 'rose' || body.dataset.tone === 'rose';
   var scene = null;
   var bgGrad = null;
   var vignette = null;
 
   var px = 0, py = 0, tx = 0, ty = 0;
   var t0 = performance.now();
+  var pausedAt = 0;
   var rafId = 0;
   var running = false;
 
@@ -83,6 +85,47 @@
       comp: 'source-over'
     }
   };
+
+  var PAL_ROSE = {
+    dark: {
+      bg: [[0, '#2a122a'], [0.46, '#1b0d21'], [1, '#110815']],
+      petal: [
+        { base: '#4a2138', mid: '#783b59', tip: '#b87693', vein: 'rgba(244,210,226,0.34)', rib: 'rgba(250,224,236,0.42)', shade: 'rgba(18,6,20,' },
+        { base: '#5a2944', mid: '#8c4869', tip: '#ca8aa6', vein: 'rgba(248,218,232,0.40)', rib: 'rgba(252,232,241,0.46)', shade: 'rgba(18,6,20,' },
+        { base: '#6e3453', mid: '#a45b7d', tip: '#dda5be', vein: 'rgba(250,228,238,0.46)', rib: 'rgba(254,238,245,0.52)', shade: 'rgba(18,6,20,' },
+        { base: '#7f3e60', mid: '#b76e90', tip: '#ecc0d4', vein: 'rgba(252,236,243,0.50)', rib: 'rgba(255,244,249,0.58)', shade: 'rgba(18,6,20,' }
+      ],
+      silhouette: { base: '#2c142c', tip: '#180b1d', rim: 'rgba(232,182,206,0.22)' },
+      silhouetteAlpha: 0.96,
+      glow: ['rgba(188,108,146,0.34)', 'rgba(128,64,98,0.16)', 'rgba(42,16,36,0)'],
+      star: { base: '#fff7fa', tip: '#e2b0c6', glow: 'rgba(238,186,210,' },
+      line: '226,174,198',
+      veil: '22,10,26',
+      vignette: 'rgba(12,5,16,0.54)',
+      comp: 'lighter'
+    },
+    light: {
+      bg: [[0, '#fdf7fa'], [0.5, '#f6e9ef'], [1, '#ebdbe3']],
+      petal: [
+        { base: '#cf9fb4', mid: '#dfb8c8', tip: '#f3dfe8', vein: 'rgba(255,250,252,0.62)', rib: 'rgba(112,54,84,0.20)', shade: 'rgba(92,40,68,' },
+        { base: '#c48ea6', mid: '#d6a9bd', tip: '#edd4df', vein: 'rgba(255,250,252,0.64)', rib: 'rgba(112,54,84,0.22)', shade: 'rgba(92,40,68,' },
+        { base: '#b87e98', mid: '#cc9bb1', tip: '#e6c8d5', vein: 'rgba(255,250,252,0.66)', rib: 'rgba(104,48,78,0.24)', shade: 'rgba(92,40,68,' },
+        { base: '#ab6e89', mid: '#c18ba4', tip: '#dfbccb', vein: 'rgba(255,250,252,0.68)', rib: 'rgba(98,44,72,0.26)', shade: 'rgba(92,40,68,' }
+      ],
+      silhouette: { base: '#d6b8c6', tip: '#e5ced9', rim: 'rgba(255,248,251,0.86)' },
+      silhouetteAlpha: 0.64,
+      glow: ['rgba(255,248,251,0.72)', 'rgba(255,244,249,0.28)', 'rgba(255,244,249,0)'],
+      star: { base: '#fffcfd', tip: '#a6587b', glow: 'rgba(255,244,249,' },
+      line: '112,54,84',
+      veil: '247,236,241',
+      vignette: 'rgba(218,186,201,0.34)',
+      comp: 'source-over'
+    }
+  };
+
+  function activePalette() {
+    return (isRose ? PAL_ROSE : PAL)[theme];
+  }
 
   /* ---------- sprite builders ---------- */
 
@@ -280,7 +323,7 @@
   /* ---------- scene ---------- */
 
   function buildScene() {
-    var pal = PAL[theme];
+    var pal = activePalette();
     var rnd = mulberry32(20261218);
 
     var sprites = [];
@@ -394,20 +437,21 @@
   /* ---------- sizing ---------- */
 
   function layout() {
+    var pal = activePalette();
     W = Math.max(1, window.innerWidth);
     H = Math.max(1, window.innerHeight);
-    DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = Math.max(1, Math.round(W * DPR));
     canvas.height = Math.max(1, Math.round(H * DPR));
     S = Math.max(W * 0.64, H * 0.60);
 
     bgGrad = ctx.createLinearGradient(0, 0, W * 0.28, H);
-    var b = PAL[theme].bg;
+    var b = pal.bg;
     for (var i = 0; i < b.length; i++) bgGrad.addColorStop(b[i][0], b[i][1]);
 
     vignette = ctx.createRadialGradient(W * 0.5, H * 0.46, Math.min(W, H) * 0.24, W * 0.5, H * 0.46, Math.max(W, H) * 0.78);
-    vignette.addColorStop(0, 'rgba(3,5,20,0)');
-    vignette.addColorStop(1, PAL[theme].vignette);
+    vignette.addColorStop(0, 'rgba(' + pal.veil + ',0)');
+    vignette.addColorStop(1, pal.vignette);
   }
 
   /* ---------- projection ---------- */
@@ -619,23 +663,27 @@
   }
 
   function start() {
-    if (reduce) {
+    if (reduce || document.hidden) {
       running = false;
       cancelAnimationFrame(rafId);
-      render(0);
+      if (reduce) render(0);
       return;
     }
     if (running) return;
     running = true;
-    t0 = performance.now();
+    if (pausedAt) {
+      t0 += performance.now() - pausedAt;
+      pausedAt = 0;
+    }
     rafId = requestAnimationFrame(frame);
   }
 
   function rebuild() {
     theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+    isRose = root.dataset.tone === 'rose' || body.dataset.tone === 'rose';
     scene = buildScene();
     layout();
-    if (reduce) render(0);
+    if (reduce || document.hidden) render(0);
   }
 
   /* ---------- events ---------- */
@@ -659,6 +707,16 @@
   window.addEventListener('themechange', function () {
     rebuild();
     if (!reduce) start();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (running) pausedAt = performance.now();
+      running = false;
+      cancelAnimationFrame(rafId);
+    } else if (!reduce) {
+      start();
+    }
   });
 
   var onReduceChange = function () {

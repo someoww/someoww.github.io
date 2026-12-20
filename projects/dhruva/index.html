@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05071f">
-  <title>BaganGate</title>
-  <meta name="description" content="BaganGate in ten lines: what it is, what it solves, how it improves lives, and how it makes money.">
+  <title>Dhruva</title>
+  <meta name="description" content="Dhruva in twelve lines: what it is, what it solves, how it improves survey accuracy, how it works, where it starts, and the planned plugin-first workspace.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070c3a'/%3E%3Cg fill='%23a9bcff'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23eef1ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +22,11 @@
     }
   })();
   </script>
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="../assets/ledger.css">
-  <script src="../assets/bloom.js" defer></script>
-  <script src="../assets/site.js" defer></script>
-  <script src="../assets/ledger.js" defer></script>
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/ledger.css">
+  <script src="../../assets/bloom.js" defer></script>
+  <script src="../../assets/site.js" defer></script>
+  <script src="../../assets/ledger.js" defer></script>
 </head>
 <body data-bloom="ledger" data-mode="focus">
   <canvas class="bloom" id="bloom" aria-hidden="true"></canvas>
@@ -34,12 +34,12 @@
 
   <header class="topbar ledger-bar" id="topbar" aria-label="Reading controls">
     <div class="bar-left">
-      <a class="back-link" href="../index.html">
+      <a class="back-link" href="../../index.html">
         <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
         <span>Muktadir Somio</span>
       </a>
       <span class="bar-sep" aria-hidden="true"></span>
-      <span class="project-name">BaganGate</span>
+      <span class="project-name">Dhruva</span>
     </div>
     <div class="bar-right">
       <div class="mode-switch" role="group" aria-label="Reading view">
@@ -56,61 +56,80 @@
   <aside class="dial" aria-live="polite" aria-label="Reading progress">
     <svg viewBox="0 0 36 36" aria-hidden="true">
       <circle class="dial-track" cx="18" cy="18" r="15"></circle>
-      <circle class="dial-arc" id="dialArc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="84.82"></circle>
+      <circle class="dial-arc" id="dialArc" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="86.39"></circle>
     </svg>
-    <span class="dial-count"><strong id="dialNum">01</strong> / 10</span>
+    <span class="dial-count"><strong id="dialNum">01</strong> / 12</span>
   </aside>
 
   <nav class="ruler" aria-label="Jump to point" id="ruler"></nav>
 
   <main class="stage" id="main">
-    <h1 class="sr-only">BaganGate</h1>
+    <h1 class="sr-only">Dhruva</h1>
     <div class="ledger-wrap">
       <div class="meridian-track" aria-hidden="true"></div>
       <div class="meridian-fill" id="meridianFill" aria-hidden="true"></div>
       <ol class="ledger" id="ledger">
       <li class="point is-active" id="p1" data-index="1">
         <span class="point-index" aria-hidden="true">01</span>
-        <p class="point-text">BaganGate is a <mark class="hi">year-round farm-gate fruit company in Bangladesh</mark> that connects orchards directly with wholesale, supermarket, and export buyers before harvest begins.</p>
+        <p class="point-text">Dhruva is an <mark class="hi">applied survey-statistics project in Python</mark> designed to measure fast-changing populations in Bangladesh accurately at a fraction of traditional field cost.</p>
       </li>
       <li class="point" id="p2" data-index="2">
         <span class="point-index" aria-hidden="true">02</span>
-        <p class="point-text">Today, Bangladesh <mark class="hi">loses up to a third of its mangoes after picking</mark> because fruit is harvested in midday heat, stuffed into sacks, bruised in transit, and left uncooled.</p>
+        <p class="point-text">Today, <mark class="hi">doorstep probability surveys are slow and expensive</mark>, and the household lists they depend on go stale quickly between census cycles.</p>
       </li>
       <li class="point" id="p3" data-index="3">
         <span class="point-index" aria-hidden="true">03</span>
-        <p class="point-text">At the same time, farmers lose income to <mark class="hi">unfair extra-weight deductions and middleman price squeezes</mark>, while shops and families receive bruised, short-lived fruit.</p>
+        <p class="point-text">Meanwhile, <mark class="hi">low-cost phone and web polls gather thousands of answers in hours</mark>, but leave out large offline groups and produce slanted estimates.</p>
       </li>
       <li class="point" id="p4" data-index="4">
         <span class="point-index" aria-hidden="true">04</span>
-        <p class="point-text">BaganGate <mark class="hi">fixes the first 24 hours</mark> by picking in the cool morning, packing into plastic crates, washing gently, and cooling fruit quickly at packing sheds near the farms.</p>
+        <p class="point-text">Static sampling schedules break down across Bangladesh because of <mark class="hi">tall city blocks, shifting river chars, shared family phones, and blocked urban doorways</mark>.</p>
       </li>
       <li class="point" id="p5" data-index="5">
         <span class="point-index" aria-hidden="true">05</span>
-        <p class="point-text">In Bangladesh field trials, careful first-day handling <mark class="hi">cut mango losses nearly in half (from 35% down to 18.6%)</mark>, saving fruit that would otherwise rot before reaching buyers.</p>
+        <p class="point-text">Dhruva pairs <mark class="hi">high-volume digital polling with small doorstep probability checks</mark> inside one self-correcting collection loop.</p>
       </li>
       <li class="point" id="p6" data-index="6">
         <span class="point-index" aria-hidden="true">06</span>
-        <p class="point-text">Farmers improve their livelihoods through written pre-harvest contracts, <mark class="hi">honest kilogram weighing, minimum guaranteed prices</mark>, and higher earnings from clean, graded fruit.</p>
+        <p class="point-text">Using a small overlap sample, it separates <mark class="hi">who was missed from how people answer differently on a screen versus in person</mark> at the doorstep.</p>
       </li>
       <li class="point" id="p7" data-index="7">
         <span class="point-index" aria-hidden="true">07</span>
-        <p class="point-text">Everyday families and retail buyers get <mark class="hi">fresher, safer, longer-lasting fruit, free from illegal ripening chemicals</mark>, with clear farm-to-crate traceability.</p>
+        <p class="point-text">As responses and refusals arrive, it <mark class="hi">steers field budget toward under-covered groups and stops spending</mark> once extra interviews no longer improve accuracy.</p>
       </li>
       <li class="point" id="p8" data-index="8">
         <span class="point-index" aria-hidden="true">08</span>
-        <p class="point-text">Instead of sitting idle after mango season, BaganGate starts with two packing sheds in Chapainawabganj and Jessore and <mark class="hi">rotates across mango, guava, dragon fruit, and winter ber (plus citrus)</mark> using crop-specific cooling settings.</p>
+        <p class="point-text">Survey teams, researchers, and public-interest analysts get <mark class="hi">timely, auditable population estimates</mark> without waiting months or burning scarce field funds.</p>
       </li>
       <li class="point" id="p9" data-index="9">
         <span class="point-index" aria-hidden="true">09</span>
-        <p class="point-text">BaganGate makes money by charging buyers a <mark class="hi">transparent per-kilogram handling and supply fee</mark>, planned at Tk 6–9/kg for wholesale, Tk 12–16/kg for supermarkets, and Tk 18–25/kg for export-ready fruit, turning prevented waste into reliable margin without speculative trading.</p>
+        <p class="point-text">Built in open-source Python on tested packages like <span class="mono">svy</span> and <span class="mono">inps</span>. Dhruva's own overlap, donor-imputation, and doubly robust variance estimators are being written in Python and checked against published simulation benchmarks, so <mark class="hi">every weight, error bound, and stopping threshold can be inspected and reproduced</mark>.</p>
       </li>
       <li class="point" id="p10" data-index="10">
         <span class="point-index" aria-hidden="true">10</span>
-        <p class="point-text">Every new crop launches as a <mark class="hi">small paid trial with strict pass/fail rules</mark>, keeping costs disciplined and scaling only what works for both growers and buyers.</p>
+        <p class="point-text">Each method is <mark class="hi">tested first in small Bangladesh-calibrated simulations</mark> before moving to field trials or software packaging, letting verified math guide every next step.</p>
+      </li>
+      <li class="point" id="p11" data-index="11">
+        <span class="point-index" aria-hidden="true">11</span>
+        <p class="point-text">Its opening empirical ground pairs household demography with <mark class="hi">sexism at work and in social life, in household power and phone control, and in how men and women answer differently on private screens versus face to face</mark>, where shared-phone coverage skew and screen-versus-doorstep mode shift meet at once.</p>
+        <div class="ledger-links">
+          <a class="ledger-link" href="sexism-phone-control-survey-mode.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg><span>Sexism, phone control &amp; survey mode evidence summary</span></a>
+        </div>
+      </li>
+      <li class="point" id="p12" data-index="12">
+        <span class="point-index" aria-hidden="true">12</span>
+        <p class="point-text">Once those checks pass, the planned Dhruva workspace turns the method into <mark class="hi">one calm local tool with eight linked screens</mark>, built plugin-first: a small core always stays at hand, and seven optional plugins in the Settings Plugin Bay add depth one at a time (Weight Lab, Mixed-Method Adjustment, Adaptive Stop Check, Report Packages, Self-Design Builder, Calculation Pull, Command Palette), each showing exactly where it acts and folding away cleanly when switched off. Any survey CSV attaches as it is, columns are picked on the fly inside each function, and only confirmed calculations reach reports.</p>
       </li>
       </ol>
     </div>
+    <footer class="ledger-foot">
+      <a class="u-link" href="../../index.html">Muktadir Somio</a>
+      <span>
+        <a class="u-link" href="sexism-phone-control-survey-mode.html">Sexism &amp; Mode</a>
+        &nbsp;&nbsp;
+        <a class="u-link" href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </footer>
   </main>
 
   <div class="veil-bottom" aria-hidden="true"></div>

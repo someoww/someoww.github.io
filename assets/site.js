@@ -13,9 +13,12 @@
 
   function syncThemeUI(theme) {
     var isDark = theme !== 'light';
+    var isRose = root.dataset.tone === 'rose' || (document.body && document.body.dataset.tone === 'rose');
     root.dataset.theme = isDark ? 'dark' : 'light';
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#05071f' : '#e9eeff');
+    if (meta) {
+      meta.setAttribute('content', isRose ? (isDark ? '#140b18' : '#f6eaef') : (isDark ? '#05071f' : '#e9eeff'));
+    }
     if (!themeBtn) return;
     themeBtn.setAttribute('aria-pressed', String(isDark));
     themeBtn.setAttribute('aria-label', isDark ? 'Switch to day mode' : 'Switch to night mode');
@@ -88,9 +91,39 @@
     }
   }
 
-  /* ---------- top bar state ---------- */
+  /* ---------- top bar & nav scroll-spy ---------- */
 
   var topbar = document.querySelector('.topbar');
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'))
+    .map(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var target = id ? document.getElementById(id) : null;
+      return target ? { link: link, target: target } : null;
+    })
+    .filter(Boolean);
+
+  function updateNavSpy(y) {
+    if (!navLinks.length) return;
+    var threshold = window.innerHeight * 0.36;
+    var nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 24;
+    var active = null;
+    if (nearBottom) {
+      active = navLinks[navLinks.length - 1];
+    } else {
+      for (var i = 0; i < navLinks.length; i++) {
+        if (navLinks[i].target.getBoundingClientRect().top <= threshold) {
+          active = navLinks[i];
+        }
+      }
+    }
+    navLinks.forEach(function (item) {
+      var current = item === active;
+      item.link.classList.toggle('is-current', current);
+      if (current) item.link.setAttribute('aria-current', 'location');
+      else item.link.removeAttribute('aria-current');
+    });
+  }
+
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -102,6 +135,7 @@
       if (document.body.dataset.bloom === 'index') {
         document.body.classList.toggle('is-reading', y > window.innerHeight * 0.52);
       }
+      updateNavSpy(y);
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });

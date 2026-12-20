@@ -19,13 +19,16 @@
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var total = points.length;
+  if (!total) return;
   var circumference = 2 * Math.PI * 15; // 94.2477
   var activeIdx = 0;
   var dotCenters = [];
 
   function positionMeridian() {
+    if (!meridianTrack || !meridianFill) return;
     var ledgerTop = ledger.getBoundingClientRect().top + window.scrollY;
     dotCenters = indices.map(function (el) {
+      if (!el) return 0;
       var r = el.getBoundingClientRect();
       return (r.top + window.scrollY + r.height * 0.5) - ledgerTop;
     });
@@ -40,7 +43,7 @@
   }
 
   function updateMeridianFill() {
-    if (dotCenters.length < 2) return;
+    if (!meridianFill || dotCenters.length < 2) return;
     if (document.body.dataset.mode === 'all') {
       meridianFill.style.transform = 'scaleY(1)';
       return;
@@ -52,7 +55,7 @@
   }
 
   // Build the right-edge hairline ruler
-  var ticks = points.map(function (pt, idx) {
+  var ticks = ruler ? points.map(function (pt, idx) {
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'tick' + (idx === 0 ? ' is-active' : '');
@@ -61,7 +64,7 @@
     btn.addEventListener('click', function () { focusPoint(idx); });
     ruler.appendChild(btn);
     return btn;
-  });
+  }) : [];
 
   function setActive(idx) {
     var clamped = Math.max(0, Math.min(total - 1, idx));
@@ -69,9 +72,11 @@
     activeIdx = clamped;
     points.forEach(function (p, i) { p.classList.toggle('is-active', i === activeIdx); });
     ticks.forEach(function (t, i) { t.classList.toggle('is-active', i === activeIdx); });
-    dialNum.textContent = String(activeIdx + 1).padStart(2, '0');
-    var frac = (activeIdx + 1) / total;
-    dialArc.style.strokeDashoffset = (circumference * (1 - frac)).toFixed(2);
+    if (dialNum) dialNum.textContent = String(activeIdx + 1).padStart(2, '0');
+    if (dialArc) {
+      var frac = (activeIdx + 1) / total;
+      dialArc.style.strokeDashoffset = (circumference * (1 - frac)).toFixed(2);
+    }
     if (prevPointBtn) prevPointBtn.disabled = activeIdx === 0;
     if (nextPointBtn) nextPointBtn.disabled = activeIdx === total - 1;
     updateMeridianFill();
@@ -92,7 +97,8 @@
 
   // Click a dimmed statement in focus mode to bring it to the centre
   points.forEach(function (pt, idx) {
-    pt.addEventListener('click', function () {
+    pt.addEventListener('click', function (e) {
+      if (e.target && e.target.closest && e.target.closest('a')) return;
       if (document.body.dataset.mode === 'focus' && idx !== activeIdx) {
         focusPoint(idx);
       }
@@ -102,7 +108,7 @@
   // Scroll-driven optical-centre detection
   var rafId = null;
   function onScroll() {
-    if (window.scrollY > 40) whisper.classList.add('is-hidden');
+    if (whisper && window.scrollY > 40) whisper.classList.add('is-hidden');
     if (rafId) return;
     rafId = requestAnimationFrame(function () {
       rafId = null;
@@ -137,7 +143,7 @@
     requestAnimationFrame(function () {
       positionMeridian();
       if (mode === 'all') {
-        whisper.classList.add('is-hidden');
+        if (whisper) whisper.classList.add('is-hidden');
       } else {
         onScroll();
       }
