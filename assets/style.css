@@ -533,6 +533,9 @@ html.js .hero-name .ch {
   filter: blur(5px);
 }
 html.is-ready .hero-name .ch {
+  opacity: 1;
+  transform: none;
+  filter: none;
   animation: char-rise 1.3s var(--ease) both;
   animation-delay: calc(180ms + var(--i) * 46ms);
 }
@@ -570,7 +573,7 @@ html.is-ready .hero-name .ch {
   will-change: left, opacity, transform;
 }
 html.js .hero-rule::before { transform: scaleX(0); }
-html.is-ready .hero-rule::before { animation: rule-draw 1.6s var(--ease) 0.62s both; }
+html.is-ready .hero-rule::before { transform: scaleX(1); animation: rule-draw 1.6s var(--ease) 0.62s both; }
 html.is-ready .hero-rule::after { animation: rule-glint 1.6s var(--ease) 0.62s both; }
 @keyframes rule-draw {
   from { transform: scaleX(0); }
@@ -625,8 +628,8 @@ html.is-ready .hero-rule::after { animation: rule-glint 1.6s var(--ease) 0.62s b
 
 html.js .hero-lede,
 html.js .hero-aside { opacity: 0; transform: translateY(16px); }
-html.is-ready .hero-lede { animation: fade-up 1.15s var(--ease) 0.78s both; }
-html.is-ready .hero-aside { animation: fade-up 1.15s var(--ease) 0.96s both; }
+html.is-ready .hero-lede { opacity: 1; transform: none; animation: fade-up 1.15s var(--ease) 0.78s both; }
+html.is-ready .hero-aside { opacity: 1; transform: none; animation: fade-up 1.15s var(--ease) 0.96s both; }
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }

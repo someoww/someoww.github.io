@@ -87,6 +87,7 @@
   } else {
     ready();
   }
+  window.setTimeout(function () { root.classList.add('is-ready'); }, 1600);
 
   /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
