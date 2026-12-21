@@ -903,6 +903,15 @@
       { x: 0.04, y: 0.73, r: 0.22, par: 0.30, dim: 0.70, rings: 2, glow: 0.56, seed: 67, delay: 0.32 },
       { x: 0.83, y: 0.43, r: 0.16, par: 0.20, dim: 0.64, rings: 2, glow: 0.52, seed: 79, delay: 0.36 }
     ];
+    if (pageMode === 'projects') {
+      /* The projects page carries three foreground blooms, so the garden
+         canvas steps back to a few quiet corner flowers. */
+      defs = [
+        { x: -0.03, y: 0.14, r: 0.30, par: 0.55, dim: 0.74, rings: 3, glow: 0.58, seed: 11, delay: 0.00 },
+        { x: 1.03, y: 0.80, r: 0.31, par: 0.68, dim: 0.70, rings: 3, glow: 0.54, seed: 37, delay: 0.16 },
+        { x: 0.50, y: 1.08, r: 0.22, par: 0.82, dim: 0.52, rings: 2, glow: 0.42, seed: 41, delay: 0.24 }
+      ];
+    }
 
     var clusters = defs.map(function (d, idx) {
       var cr = mulberry32(d.seed * 7 + 3);
@@ -1012,7 +1021,10 @@
     }
 
     /* Translucent double-ring notched silk blossoms */
-    var flowerDefs = [
+    var flowerDefs = pageMode === 'projects' ? [
+      [0.91, 0.22, 0.086, 0.062, 1.15, 0],
+      [0.09, 0.84, 0.078, -0.072, 1.20, 1]
+    ] : [
       [0.72, 0.26, 0.128, 0.068, 1.15, 0],
       [0.21, 0.88, 0.108, -0.078, 1.25, 1],
       [0.93, 0.62, 0.088, 0.088, 1.05, 0],
@@ -1031,7 +1043,7 @@
     /* Continuous drifting petal stream (16 petals across depth layers 0.5..1.5) */
     var dr = mulberry32(9001);
     var drifters = [];
-    var driftCount = 16;
+    var driftCount = pageMode === 'projects' ? 11 : 16;
     for (var di = 0; di < driftCount; di++) {
       var par = 0.50 + (di / (driftCount - 1)) * 1.00;
       var len = 0.038 + par * 0.044 + dr() * 0.016;
@@ -1059,7 +1071,7 @@
     /* Bioluminescent pollen / firefly motes (38 motes) */
     var mr = mulberry32(1337);
     var motes = [];
-    var moteCount = 38;
+    var moteCount = pageMode === 'projects' ? 28 : 38;
     for (var mi = 0; mi < moteCount; mi++) {
       var mPar = 0.42 + mr() * 0.96;
       motes.push({
@@ -1828,6 +1840,7 @@
     var veilA;
     if (pageMode === 'ledger') veilA = 0.06 + sc * 0.05;
     else if (pageMode === 'article') veilA = 0.08 + sc * 0.10;
+    else if (pageMode === 'projects') veilA = 0.03 + sc * 0.06;
     else veilA = sc * 0.28;
     if (veilA > 0.002) {
       ctx.globalAlpha = veilA;
@@ -1845,10 +1858,23 @@
     rafId = requestAnimationFrame(frame);
   }
 
+  /* Reduced motion: paint one calm, fully settled frame and stop the loop. */
+  function renderStatic() {
+    if (!scene) return;
+    lastFrame = t0 + 3400;
+    render(t0 + 3400);
+  }
+
   function start() {
     if (document.hidden) {
       running = false;
       cancelAnimationFrame(rafId);
+      return;
+    }
+    if (reduce) {
+      running = false;
+      cancelAnimationFrame(rafId);
+      renderStatic();
       return;
     }
     if (running) return;
@@ -1867,11 +1893,14 @@
     isRose = root.dataset.tone === 'rose' || body.dataset.tone === 'rose';
     scene = buildScene();
     layout();
-    if (document.hidden) render(performance.now());
+    if (document.hidden) {
+      if (reduce) renderStatic();
+      else render(performance.now());
+    }
   }
 
   function pulse(progress) {
-    if (!scene) return;
+    if (!scene || reduce) return;
     var p = typeof progress === 'number' ? clamp(progress, 0, 1) : 0.5;
     pulseEnergy = Math.max(pulseEnergy, reduce ? 0.45 : 0.78);
     pulseAge = 0;
@@ -1892,6 +1921,7 @@
 
   window.addEventListener('resize', function () {
     layout();
+    if (reduce) renderStatic();
   }, { passive: true });
 
   window.addEventListener('pointermove', function (e) {
@@ -1911,7 +1941,7 @@
       var now = performance.now();
       var wdx = e.clientX - lastWakeX;
       var wdy = e.clientY - lastWakeY;
-      if (now - lastWakeTime > 175 && (wdx * wdx + wdy * wdy) > 2304) {
+      if (!reduce && now - lastWakeTime > 175 && (wdx * wdx + wdy * wdy) > 2304) {
         lastWakeTime = now;
         lastWakeX = e.clientX;
         lastWakeY = e.clientY;
@@ -1925,7 +1955,7 @@
   }, { passive: true });
 
   window.addEventListener('pointerdown', function (e) {
-    if (!scene) return;
+    if (!scene || reduce) return;
     var zoom = 1.045 + clamp(scrollYSmooth, 0, 1.5) * 0.036;
     var wx = screenToWorldX(e.clientX, zoom);
     var wy = screenToWorldY(e.clientY, zoom, scrollYSmooth);

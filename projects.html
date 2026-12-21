@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05071f">
+  <meta name="description" content="Three projects by Muktadir Somio, each drawn as a flower: Dhruva, BaganGate, and data.">
+  <title>Projects in bloom - Muktadir Somio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070c3a'/%3E%3Cg fill='%23a9bcff'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23eef1ff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"></noscript>
+  <script>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme_preference');
+      root.dataset.theme = t === 'light' ? 'light' : 'dark';
+    } catch (_) {
+      root.dataset.theme = 'dark';
+    }
+  })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/projects.css">
+  <script src="assets/bloom.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/projects.js" defer></script>
+</head>
+<body data-bloom="projects">
+  <canvas class="bloom" id="bloom" aria-hidden="true"></canvas>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar site-bar" id="topbar">
+    <a class="wordmark" href="index.html" aria-label="Muktadir Somio, home">
+      <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>
+      Muktadir Somio
+    </a>
+    <nav class="nav" id="primaryNav" aria-label="Sections">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="is-current" aria-current="page">Projects</a>
+      <a href="index.html#working-on">Working on</a>
+      <a href="index.html#notes">Notes</a>
+      <a href="index.html#reading">Reading</a>
+    </nav>
+    <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to day mode">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.4 8.4 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z"/></svg>
+    </button>
+    <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="projects-hero" aria-labelledby="projects-title">
+      <div class="projects-hero-top">
+        <h1 class="projects-title" id="projects-title" aria-label="Projects in bloom">
+          <span class="line"><span class="word" data-split>Projects</span></span>
+          <span class="line"><span class="word sub" data-split>in bloom</span></span>
+        </h1>
+        <div class="projects-intro">
+          <p class="projects-lede">Each project here grows as a flower. I took the shape from the work itself: a night-opening bloom for a survey that needs a fixed doorstep anchor, a mango panicle over a gate that turns through four crops, and a pressed archive bloom whose seeds follow a measured pattern. Pick one to read its ledger or open its archive.</p>
+        </div>
+      </div>
+      <nav class="bloom-index" aria-label="Jump to a project">
+            <a class="bloom-chip bloom-chip--dhruva" href="#dhruva" data-chip="dhruva">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor" opacity="0.9"><path d="M12 11.2C10.6 8.6 10.8 5.4 12 3.2c1.2 2.2 1.4 5.4 0 8Z"/><path d="M12.8 12c2.6-1.4 5.8-1.2 8 0-2.2 1.2-5.4 1.4-8 0Z"/><path d="M11.2 12c-2.6 1.4-5.8 1.2-8 0 2.2-1.2 5.4-1.4 8 0Z"/><path d="M12 12.8c1.4 2.6 1.2 5.8 0 8-1.2-2.2-1.4-5.4 0-8Z"/></g><circle cx="12" cy="12" r="2.5" fill="var(--chip-core)"/></svg>
+              <strong>Dhruva</strong><span>survey method</span>
+            </a>
+            <a class="bloom-chip bloom-chip--bagangate" href="#bagangate" data-chip="bagangate">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 21V5M18 21V5"/><path d="M6 17.6h12M6 20.6h12" opacity="0.7"/></g><path d="M12 14.4c-2.5-1.7-3.3-3.6-2-4.6 1-.7 1.9 0 2 1 .1-1 1-1.7 2-1 1.3 1 .5 2.9-2 4.6Z" fill="var(--chip-core)"/></svg>
+              <strong>BaganGate</strong><span>fruit chain</span>
+            </a>
+            <a class="bloom-chip bloom-chip--data" href="#data" data-chip="data">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2.8v4M12 17.2v4M2.8 12h4M17.2 12h4M5.5 5.5l2.8 2.8M15.7 15.7l2.8 2.8M18.5 5.5l-2.8 2.8M8.3 15.7l-2.8 2.8"/></g><circle cx="12" cy="12" r="3" fill="var(--chip-core)"/></svg>
+              <strong>data</strong><span>archive</span>
+            </a>
+      </nav>
+    </section>
+
+    <section class="garden" aria-label="Three projects as flowers">
+      <div class="garden-grid">
+
+        <article class="specimen specimen--dhruva" id="dhruva" data-specimen="dhruva" aria-labelledby="dhruva-name">
+          <div class="bloom-stage">
+            <a class="bloom-link" href="projects/dhruva/index.html" aria-label="Dhruva: open the project ledger">
+      <svg class="flower-svg flower-svg--dhruva" viewBox="0 0 360 420" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="dh-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--dh-halo-0)"/>
+            <stop offset="48%" stop-color="var(--dh-halo-1)"/>
+            <stop offset="100%" stop-color="var(--dh-halo-2)"/>
+          </radialGradient>
+          <linearGradient id="dh-lobe" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--dh-petal-0)"/>
+            <stop offset="56%" stop-color="var(--dh-petal-1)"/>
+            <stop offset="100%" stop-color="var(--dh-petal-2)"/>
+          </linearGradient>
+          <linearGradient id="dh-lobe-side" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--dh-side-0)"/>
+            <stop offset="60%" stop-color="var(--dh-side-1)"/>
+            <stop offset="100%" stop-color="var(--dh-petal-2)"/>
+          </linearGradient>
+          <linearGradient id="dh-inner" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--dh-eye-2)"/>
+            <stop offset="52%" stop-color="var(--dh-eye-1)"/>
+            <stop offset="100%" stop-color="var(--dh-eye-0)"/>
+          </linearGradient>
+          <radialGradient id="dh-eye" cx="42%" cy="38%" r="64%">
+            <stop offset="0%" stop-color="var(--dh-eye-0)"/>
+            <stop offset="56%" stop-color="var(--dh-eye-1)"/>
+            <stop offset="100%" stop-color="var(--dh-eye-2)"/>
+          </radialGradient>
+          <radialGradient id="dh-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--dh-glow-0)"/>
+            <stop offset="100%" stop-color="var(--dh-glow-1)"/>
+          </radialGradient>
+          <linearGradient id="dh-leaf" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--dh-leaf-0)"/>
+            <stop offset="100%" stop-color="var(--dh-leaf-1)"/>
+          </linearGradient>
+          <path id="dh-petal" d="M0 0 C -15 -12 -20 -38 -10 -54 C -5 -62 5 -62 10 -54 C 20 -38 15 -12 0 0 Z"/>
+          <path id="dh-petal-vein" d="M0 -6 C -2 -22 1 -38 0 -52"/>
+          <path id="dh-petal-inner" d="M0 0 C -9 -6 -12 -22 -6 -31 C -3 -36 3 -36 6 -31 C 12 -22 9 -6 0 0 Z"/>
+          <path id="dh-petal-inner-vein" d="M0 -5 C -1 -14 1 -22 0 -30"/>
+        </defs>
+
+        <g transform="translate(180 412) scale(1.06) translate(-180 -412)">
+        <circle class="flower-halo dh-halo" cx="180" cy="138" r="152" fill="url(#dh-halo)"/>
+
+        <!-- stem and twigs -->
+        <path class="dh-stem draw" pathLength="1" d="M180 410 C 172 340 188 240 180 158"/>
+        <path class="dh-twig draw" pathLength="1" d="M179 296 C 196 264 226 224 252 200"/>
+        <path class="dh-twig dh-twig--right draw" pathLength="1" d="M176 336 C 158 312 132 262 112 206"/>
+
+        <!-- leaves -->
+        <g class="dh-leaf dh-leaf--left">
+          <path d="M174 322 C 150 296 112 288 86 300 C 106 328 146 338 174 322 Z"/>
+          <path class="dh-leaf-vein" d="M170 320 C 142 311 112 304 92 301"/>
+        </g>
+        <g class="dh-leaf dh-leaf--right">
+          <path d="M184 352 C 210 326 248 322 280 338 C 256 362 214 368 184 352 Z"/>
+          <path class="dh-leaf-vein" d="M190 351 C 218 344 248 339 272 339"/>
+        </g>
+
+        <!-- buds -->
+        <g transform="translate(112 206) rotate(-22)">
+          <g class="dh-bud" style="--i:0"><path d="M0 0 C -8 -10 -7 -24 0 -34 C 7 -24 8 -10 0 0 Z"/></g>
+        </g>
+        <g transform="translate(96 242) rotate(-34) scale(0.82)">
+          <g class="dh-bud" style="--i:1"><path d="M0 0 C -8 -10 -7 -24 0 -34 C 7 -24 8 -10 0 0 Z"/></g>
+        </g>
+        <g transform="translate(226 226) rotate(34) scale(0.88)">
+          <g class="dh-bud" style="--i:2"><path d="M0 0 C -8 -10 -7 -24 0 -34 C 7 -24 8 -10 0 0 Z"/></g>
+        </g>
+
+        <!-- main bloom: eight pale outer petals, four warm fixed inner petals -->
+        <g class="dh-main-bloom">
+          <circle class="dh-wave dh-wave--1" cx="180" cy="132" r="52"/>
+          <circle class="dh-wave dh-wave--2" cx="180" cy="132" r="52"/>
+          <circle class="dh-wave dh-wave--3" cx="180" cy="132" r="52"/>
+          <circle class="dh-answer" cx="180" cy="132" r="52"/>
+          <g class="bloom-head">
+            <g transform="translate(180 132)">
+          <g transform="rotate(22.5)"><g class="open petal-open" style="--i:0"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(67.5)"><g class="open petal-open" style="--i:1"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(112.5)"><g class="open petal-open" style="--i:2"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(157.5)"><g class="open petal-open" style="--i:3"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(202.5)"><g class="open petal-open" style="--i:4"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(247.5)"><g class="open petal-open" style="--i:5"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(292.5)"><g class="open petal-open" style="--i:6"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(337.5)"><g class="open petal-open" style="--i:7"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(0)"><g class="open petal-open dh-lobe--inner" style="--i:8"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(90)"><g class="open petal-open dh-lobe--inner" style="--i:9"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(180)"><g class="open petal-open dh-lobe--inner" style="--i:10"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(270)"><g class="open petal-open dh-lobe--inner" style="--i:11"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+            </g>
+            <g transform="translate(180 132)">
+              <circle class="dh-eye-glow" r="42" fill="url(#dh-glow)"/>
+              <circle class="dh-eye-disc" r="15.5" fill="url(#dh-eye)" stroke="var(--dh-eye-edge)" stroke-width="1"/>
+              <path class="dh-star" d="M0 -22 C 2.2 -7.6 7.6 -2.2 22 0 C 7.6 2.2 2.2 7.6 0 22 C -2.2 7.6 -7.6 2.2 -22 0 C -7.6 -2.2 -2.2 -7.6 0 -22 Z"/>
+              <circle class="dh-star-dot" r="3.4"/>
+            <circle class="dh-pollen" style="--i:0" cx="0" cy="-30" r="1.9"/>
+            <circle class="dh-pollen" style="--i:1" cx="23" cy="-20" r="1.6"/>
+            <circle class="dh-pollen" style="--i:2" cx="29" cy="4" r="1.8"/>
+            <circle class="dh-pollen" style="--i:3" cx="15" cy="26" r="1.5"/>
+            <circle class="dh-pollen" style="--i:4" cx="-14" cy="27" r="1.8"/>
+            <circle class="dh-pollen" style="--i:5" cx="-27" cy="7" r="1.6"/>
+            <circle class="dh-pollen" style="--i:6" cx="-24" cy="-18" r="1.9"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- side bloom -->
+        <g class="dh-side-bloom">
+          <g class="bloom-head">
+            <g transform="translate(256 198) scale(0.6)">
+          <g transform="rotate(22.5)"><g class="open petal-open dh-lobe--side" style="--i:0"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(67.5)"><g class="open petal-open dh-lobe--side" style="--i:1"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(112.5)"><g class="open petal-open dh-lobe--side" style="--i:2"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(157.5)"><g class="open petal-open dh-lobe--side" style="--i:3"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(202.5)"><g class="open petal-open dh-lobe--side" style="--i:4"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(247.5)"><g class="open petal-open dh-lobe--side" style="--i:5"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(292.5)"><g class="open petal-open dh-lobe--side" style="--i:6"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(337.5)"><g class="open petal-open dh-lobe--side" style="--i:7"><g class="petal-body"><use href="#dh-petal" class="dh-lobe-path"/><use href="#dh-petal-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(0)"><g class="open petal-open dh-lobe--inner" style="--i:8"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(90)"><g class="open petal-open dh-lobe--inner" style="--i:9"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(180)"><g class="open petal-open dh-lobe--inner" style="--i:10"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+          <g transform="rotate(270)"><g class="open petal-open dh-lobe--inner" style="--i:11"><g class="petal-body"><use href="#dh-petal-inner" class="dh-lobe-path"/><use href="#dh-petal-inner-vein" class="dh-vein"/></g></g></g>
+            </g>
+            <g transform="translate(256 198) scale(0.6)">
+              <circle class="dh-eye-glow" r="42" fill="url(#dh-glow)"/>
+              <circle class="dh-eye-disc" r="15.5" fill="url(#dh-eye)" stroke="var(--dh-eye-edge)" stroke-width="1"/>
+              <path class="dh-star" d="M0 -22 C 2.2 -7.6 7.6 -2.2 22 0 C 7.6 2.2 2.2 7.6 0 22 C -2.2 7.6 -7.6 2.2 -22 0 C -7.6 -2.2 -2.2 -7.6 0 -22 Z"/>
+              <circle class="dh-star-dot" r="3.4"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- fallen blooms at dawn -->
+        <g transform="translate(92 386) rotate(-18)">
+          <g class="dh-fallen dh-fallen--1">
+            <g fill="url(#dh-lobe)" stroke="var(--dh-edge)" stroke-width="1.2">
+              <use href="#dh-petal" transform="rotate(0) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(60) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(120) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(180) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(240) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(300) scale(0.34)"/>
+            </g>
+            <circle r="4.2" fill="url(#dh-eye)"/>
+          </g>
+        </g>
+        <g transform="translate(270 396) rotate(26) scale(0.82)">
+          <g class="dh-fallen dh-fallen--2">
+            <g fill="url(#dh-lobe)" stroke="var(--dh-edge)" stroke-width="1.3">
+              <use href="#dh-petal" transform="rotate(0) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(60) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(120) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(180) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(240) scale(0.34)"/>
+              <use href="#dh-petal" transform="rotate(300) scale(0.34)"/>
+            </g>
+            <circle r="4.2" fill="url(#dh-eye)"/>
+          </g>
+        </g>
+
+        <!-- one petal drifting down -->
+        <g transform="translate(268 62)">
+          <g class="dh-drift"><use href="#dh-petal" transform="rotate(118) scale(0.3)" fill="var(--dh-drift)" stroke="var(--dh-edge)" stroke-width="2.4"/></g>
+        </g>
+        </g>
+      </svg>
+            </a>
+          </div>
+          <div class="specimen-body">
+            <div class="specimen-head">
+              <h2 class="specimen-name" id="dhruva-name"><a href="projects/dhruva/index.html">Dhruva</a></h2>
+              <span class="specimen-kind">Survey methodology</span>
+            </div>
+            <p class="field-note">Shiuli opens at night and falls by morning. The eight pale petals are the fast phone and web waves. Four warm petals stay fixed as the doorstep anchor, the amber eye is the estimate, and each ring is one adaptive wave.</p>
+            <p class="specimen-desc">Applied survey-methodology research in Python for measuring shifting populations in Bangladesh at lower cost. It pairs high-volume phone and web polls with a small probability doorstep anchor, separates coverage skew from mode measurement error, and uses a cost-aware stopping rule across adaptive waves. It opens with a study of sexism at work and in social life, household power and phone control, and how answers shift between screen and doorstep. From there it heads toward a calm, plugin-first local workspace.</p>
+            <div class="specimen-actions">
+              <a class="specimen-open" href="projects/dhruva/index.html" aria-label="Read the Dhruva ledger"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Read the ledger</a>
+              <a class="specimen-action" href="projects/dhruva/sexism-phone-control-survey-mode.html" aria-label="Dhruva evidence summary: Sexism, phone control and survey mode">Evidence summary</a>
+              <a class="specimen-action" href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer" aria-label="Dhruva on GitHub">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="specimen specimen--bagangate" id="bagangate" data-specimen="bagangate" aria-labelledby="bagangate-name">
+          <div class="bloom-stage">
+            <a class="bloom-link" href="projects/bagangate/index.html" aria-label="BaganGate: open the project ledger">
+      <svg class="flower-svg flower-svg--bagangate" viewBox="0 0 360 420" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="bg-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--bg-halo-0)"/>
+            <stop offset="48%" stop-color="var(--bg-halo-1)"/>
+            <stop offset="100%" stop-color="var(--bg-halo-2)"/>
+          </radialGradient>
+          <linearGradient id="bg-leaf" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--bg-leaf-1)"/>
+            <stop offset="100%" stop-color="var(--bg-leaf-0)"/>
+          </linearGradient>
+          <linearGradient id="bg-copper" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--bg-copper-1)"/>
+            <stop offset="100%" stop-color="var(--bg-copper-0)"/>
+          </linearGradient>
+          <linearGradient id="bg-heart" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--bg-gold-0)"/>
+            <stop offset="38%" stop-color="var(--bg-gold-1)"/>
+            <stop offset="72%" stop-color="var(--bg-gold-2)"/>
+            <stop offset="100%" stop-color="var(--bg-gold-3)"/>
+          </linearGradient>
+          <linearGradient id="bg-heart-fill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--bg-gold-1)"/>
+            <stop offset="100%" stop-color="var(--bg-gold-2)"/>
+          </linearGradient>
+          <clipPath id="bg-heart-clip"><path d="M180 292 C 150 272 142 252 156 242 C 168 234 178 242 180 254 C 182 242 192 234 204 242 C 218 252 210 272 180 292 Z"/></clipPath>
+          <path id="bg-leaf-shape" d="M0 0 C -11 -14 -10 -33 0 -46 C 10 -33 11 -14 0 0 Z"/>
+          <path id="bg-leaf-vein" d="M0 -5 L0 -38 M0 -16 L-5.5 -24 M0 -16 L5.5 -24 M0 -27 L-4 -33 M0 -27 L4 -33"/>
+          <g id="bg-floret-shape">
+            <g fill="var(--floret)" stroke="var(--bg-floret-edge)" stroke-width="0.8">
+              <path d="M0 0 C -3.4 -4.6 -4.2 -9.6 0 -11.4 C 4.2 -9.6 3.4 -4.6 0 0 Z"/>
+              <path d="M0 0 C -3.4 -4.6 -4.2 -9.6 0 -11.4 C 4.2 -9.6 3.4 -4.6 0 0 Z" transform="rotate(72)"/>
+              <path d="M0 0 C -3.4 -4.6 -4.2 -9.6 0 -11.4 C 4.2 -9.6 3.4 -4.6 0 0 Z" transform="rotate(144)"/>
+              <path d="M0 0 C -3.4 -4.6 -4.2 -9.6 0 -11.4 C 4.2 -9.6 3.4 -4.6 0 0 Z" transform="rotate(216)"/>
+              <path d="M0 0 C -3.4 -4.6 -4.2 -9.6 0 -11.4 C 4.2 -9.6 3.4 -4.6 0 0 Z" transform="rotate(288)"/>
+            </g>
+            <circle r="2.5" fill="var(--bg-floret-core)"/>
+            <g stroke="var(--bg-floret-core)" stroke-width="0.7" stroke-linecap="round">
+              <path d="M0 0 L0 -5.4 M0 0 L5.1 -1.7 M0 0 L3.2 4.4 M0 0 L-3.2 4.4 M0 0 L-5.1 -1.7"/>
+            </g>
+            <circle r="1.2" fill="var(--bg-floret-core)"/>
+          </g>
+        </defs>
+
+        <circle class="flower-halo bg-halo" cx="180" cy="176" r="156" fill="url(#bg-halo)"/>
+
+        <!-- base leaves -->
+          <g class="bg-base-leaves" transform="translate(122 404)">
+            <g class="open" style="--i:0"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(-64) scale(0.8)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(-64) scale(0.8)"/></g></g>
+            <g class="open" style="--i:1"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-copper-leaf" transform="rotate(-96) scale(0.62)"/><use href="#bg-leaf-vein" class="bg-copper-vein" transform="rotate(-96) scale(0.62)"/></g></g>
+            <g class="open" style="--i:2"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(-36) scale(0.56)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(-36) scale(0.56)"/></g></g>
+          </g>
+          <g class="bg-base-leaves" transform="translate(238 404)">
+            <g class="open" style="--i:3"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(64) scale(0.8)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(64) scale(0.8)"/></g></g>
+            <g class="open" style="--i:4"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-copper-leaf" transform="rotate(96) scale(0.62)"/><use href="#bg-leaf-vein" class="bg-copper-vein" transform="rotate(96) scale(0.62)"/></g></g>
+            <g class="open" style="--i:5"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(36) scale(0.56)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(36) scale(0.56)"/></g></g>
+          </g>
+
+        <!-- the gate: two leaf posts for the two starting sheds -->
+        <path class="bg-post draw" style="--i:0" pathLength="1" d="M122 408 C 119 360 121 300 122 250"/>
+        <path class="bg-post draw" style="--i:1" pathLength="1" d="M238 408 C 241 360 239 300 238 250"/>
+
+        <!-- four crop rungs: mango, guava, dragon fruit, winter ber -->
+        <path class="bg-rung bg-rung--mango draw" style="--i:2" pathLength="1" d="M122 320 H238"/>
+        <path class="bg-rung bg-rung--guava draw" style="--i:3" pathLength="1" d="M122 346 H238"/>
+        <path class="bg-rung bg-rung--dragon draw" style="--i:4" pathLength="1" d="M122 372 H238"/>
+        <path class="bg-rung bg-rung--ber draw" style="--i:5" pathLength="1" d="M122 397 H238"/>
+
+        <!-- leaves at the post tops -->
+          <g class="bg-top-leaves" transform="translate(122 252)">
+            <g class="open" style="--i:0"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(-60) scale(0.62)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(-60) scale(0.62)"/></g></g>
+            <g class="open" style="--i:1"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(-26) scale(0.74)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(-26) scale(0.74)"/></g></g>
+            <g class="open" style="--i:2"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(16) scale(0.58)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(16) scale(0.58)"/></g></g>
+            <g class="open" style="--i:3"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-copper-leaf" transform="rotate(-86) scale(0.62)"/><use href="#bg-leaf-vein" class="bg-copper-vein" transform="rotate(-86) scale(0.62)"/></g></g>
+          </g>
+          <g class="bg-top-leaves" transform="translate(238 252)">
+            <g class="open" style="--i:4"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(60) scale(0.62)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(60) scale(0.62)"/></g></g>
+            <g class="open" style="--i:5"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(26) scale(0.74)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(26) scale(0.74)"/></g></g>
+            <g class="open" style="--i:6"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-sage-leaf" transform="rotate(-16) scale(0.58)"/><use href="#bg-leaf-vein" class="bg-sage-vein" transform="rotate(-16) scale(0.58)"/></g></g>
+            <g class="open" style="--i:7"><g class="petal-body"><use href="#bg-leaf-shape" class="bg-copper-leaf" transform="rotate(86) scale(0.62)"/><use href="#bg-leaf-vein" class="bg-copper-vein" transform="rotate(86) scale(0.62)"/></g></g>
+          </g>
+
+        <!-- mango panicle -->
+        <g class="bloom-head">
+        <path class="bg-stem draw" style="--i:0" pathLength="1" d="M180 256 C 177 210 183 140 180 56"/>
+        <path class="bg-branch draw" style="--i:0" pathLength="1" d="M180 244 Q150 232 96 186" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:1" pathLength="1" d="M180 240 Q210 228 264 182" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:2" pathLength="1" d="M180 212 Q152 198 108 140" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:3" pathLength="1" d="M180 208 Q208 194 252 136" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:4" pathLength="1" d="M180 178 Q160 158 132 104" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:5" pathLength="1" d="M180 174 Q200 154 228 100" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:6" pathLength="1" d="M180 140 Q168 120 150 78" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:7" pathLength="1" d="M180 136 Q192 116 210 74" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:8" pathLength="1" d="M180 108 Q173 92 170 62" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:9" pathLength="1" d="M180 104 Q187 88 190 58" stroke-width="2"/>
+        <path class="bg-branch draw" style="--i:10" pathLength="1" d="M150.6 227.9 Q139.7 219.5 128.9 199.7" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:11" pathLength="1" d="M131.8 214.7 Q122 209 105.9 195.7" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:12" pathLength="1" d="M209.4 223.9 Q219.1 218.4 236.8 205.6" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:13" pathLength="1" d="M228.2 210.7 Q233.7 204 244.1 188.3" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:14" pathLength="1" d="M153.7 192.5 Q145.9 184.5 129.4 165.8" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:15" pathLength="1" d="M137.6 176.1 Q129.8 168.9 123.5 152" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:16" pathLength="1" d="M206.3 188.5 Q217.7 182 224.8 166.9" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:17" pathLength="1" d="M222.4 172.1 Q231.9 168.1 237.4 159" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:18" pathLength="1" d="M161.8 155.2 Q150.9 148.7 139.1 133.5" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:19" pathLength="1" d="M151.1 138.5 Q145.5 133.6 135 122.1" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:20" pathLength="1" d="M198.2 151.2 Q211.2 143.4 226.3 125.2" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:21" pathLength="1" d="M208.9 134.5 Q218.5 128.7 227.9 115.2" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:22" pathLength="1" d="M166.5 114.5 Q158.8 106.1 146.7 86.4" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:23" pathLength="1" d="M193.5 110.5 Q198.9 102.9 213.2 85.1" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:24" pathLength="1" d="M174 88.5 Q165 80.6 151.2 62.2" stroke-width="1.25"/>
+        <path class="bg-branch draw" style="--i:25" pathLength="1" d="M186 84.5 Q194.5 77.7 211.5 61.7" stroke-width="1.25"/>
+        <g class="bg-floret open" style="--i:0"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(144.9 217.5) rotate(18) scale(0.68)"/></g></g>
+        <g class="bg-floret open" style="--i:1"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(222.8 216.9) rotate(38) scale(0.56)"/></g></g>
+        <g class="bg-floret open" style="--i:2"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(224.5 214.3) rotate(50) scale(0.73)"/></g></g>
+        <g class="bg-floret open" style="--i:3"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(137.1 213.1) rotate(19) scale(0.66)"/></g></g>
+        <g class="bg-floret open" style="--i:4"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(119.5 210.5) rotate(53) scale(0.68)"/></g></g>
+        <g class="bg-floret open" style="--i:5"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(236.8 205.6) rotate(61) scale(0.90)"/></g></g>
+        <g class="bg-floret open" style="--i:6"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(117.2 204.7) rotate(63) scale(0.70)"/></g></g>
+        <g class="bg-floret open" style="--i:7"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(236.9 201.6) rotate(24) scale(0.63)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:8"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(128.9 199.7) rotate(51) scale(0.88)"/></g></g>
+        <g class="bg-floret open" style="--i:9"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(236.9 198.9) rotate(9) scale(0.72)"/></g></g>
+        <g class="bg-floret open" style="--i:10"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(244.1 198.3) rotate(35) scale(0.66)"/></g></g>
+        <g class="bg-floret open" style="--i:11"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(116.4 197.6) rotate(11) scale(0.65)"/></g></g>
+        <g class="bg-floret open" style="--i:12"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(92.7 197.2) rotate(35) scale(0.70)"/></g></g>
+        <g class="bg-floret open" style="--i:13"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(105.9 195.7) rotate(60) scale(0.88)"/></g></g>
+        <g class="bg-floret open" style="--i:14"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(259.9 195.1) rotate(13) scale(0.70)"/></g></g>
+        <g class="bg-floret open" style="--i:15"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(244.1 188.3) rotate(3) scale(0.98)"/></g></g>
+        <g class="bg-floret open" style="--i:16"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(96 186) rotate(50) scale(1.03)"/></g></g>
+        <g class="bg-floret open" style="--i:17"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(90 186) rotate(51) scale(0.66)"/></g></g>
+        <g class="bg-floret open" style="--i:18"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(142 185.6) rotate(63) scale(0.58)"/></g></g>
+        <g class="bg-floret open" style="--i:19"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(214.8 184.1) rotate(22) scale(0.63)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:20"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(264 182) rotate(71) scale(1.02)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:21"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(270 182) rotate(62) scale(0.64)"/></g></g>
+        <g class="bg-floret open" style="--i:22"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(140.7 178.4) rotate(66) scale(0.67)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:23"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(218.8 177.1) rotate(12) scale(0.62)"/></g></g>
+        <g class="bg-floret open" style="--i:24"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(231 170.4) rotate(68) scale(0.60)"/></g></g>
+        <g class="bg-floret open" style="--i:25"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(129.8 167.8) rotate(44) scale(0.64)"/></g></g>
+        <g class="bg-floret open" style="--i:26"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(224.8 166.9) rotate(22) scale(0.91)"/></g></g>
+        <g class="bg-floret open" style="--i:27"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(129.4 165.8) rotate(67) scale(0.92)"/></g></g>
+        <g class="bg-floret open" style="--i:28"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(232.7 165.2) rotate(29) scale(0.71)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:29"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(128.5 163.4) rotate(62) scale(0.62)"/></g></g>
+        <g class="bg-floret open" style="--i:30"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(125.9 162.2) rotate(71) scale(0.67)"/></g></g>
+        <g class="bg-floret open" style="--i:31"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(237.4 159) rotate(3) scale(0.95)"/></g></g>
+        <g class="bg-floret open" style="--i:32"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(237 157.4) rotate(71) scale(0.64)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:33"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(110.9 154.5) rotate(34) scale(0.74)"/></g></g>
+        <g class="bg-floret open" style="--i:34"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(123.5 152) rotate(49) scale(0.80)"/></g></g>
+        <g class="bg-floret open" style="--i:35"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(252.7 148.1) rotate(30) scale(0.67)"/></g></g>
+        <g class="bg-floret open" style="--i:36"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(153.9 146.3) rotate(58) scale(0.66)"/></g></g>
+        <g class="bg-floret open" style="--i:37"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(148 143.8) rotate(4) scale(0.67)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:38"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(100 142) rotate(24) scale(0.70)"/></g></g>
+        <g class="bg-floret open" style="--i:39"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(206.7 141.7) rotate(7) scale(0.59)"/></g></g>
+        <g class="bg-floret open" style="--i:40"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(108 140) rotate(2) scale(1.00)"/></g></g>
+        <g class="bg-floret open" style="--i:41"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(262 138) rotate(45) scale(0.68)"/></g></g>
+        <g class="bg-floret open" style="--i:42"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(215.1 137.5) rotate(25) scale(0.68)"/></g></g>
+        <g class="bg-floret open" style="--i:43"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(252 136) rotate(19) scale(0.97)"/></g></g>
+        <g class="bg-floret open" style="--i:44"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(139.1 133.5) rotate(1) scale(0.85)"/></g></g>
+        <g class="bg-floret open" style="--i:45"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(147 132.1) rotate(35) scale(0.62)"/></g></g>
+        <g class="bg-floret open" style="--i:46"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(142.3 129.9) rotate(8) scale(0.66)"/></g></g>
+        <g class="bg-floret open" style="--i:47"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(220.4 126.1) rotate(38) scale(0.58)"/></g></g>
+        <g class="bg-floret open" style="--i:48"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(136 126) rotate(34) scale(0.58)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:49"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(226.3 125.2) rotate(37) scale(0.88)"/></g></g>
+        <g class="bg-floret open" style="--i:50"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(220.7 124.4) rotate(29) scale(0.73)"/></g></g>
+        <g class="bg-floret open" style="--i:51"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(141.8 122.8) rotate(48) scale(0.65)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:52"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(135 122.1) rotate(25) scale(0.93)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:53"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(226 122) rotate(18) scale(0.58)"/></g></g>
+        <g class="bg-floret open" style="--i:54"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(220.8 117.3) rotate(29) scale(0.71)"/></g></g>
+        <g class="bg-floret open" style="--i:55"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(227.9 115.2) rotate(70) scale(0.86)"/></g></g>
+        <g class="bg-floret open" style="--i:56"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(136.4 115.1) rotate(40) scale(0.72)"/></g></g>
+        <g class="bg-floret open" style="--i:57"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(229.1 113.6) rotate(6) scale(0.71)"/></g></g>
+        <g class="bg-floret open" style="--i:58"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(132 104) rotate(34) scale(0.97)"/></g></g>
+        <g class="bg-floret open" style="--i:59"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(159 103.8) rotate(14) scale(0.59)"/></g></g>
+        <g class="bg-floret open" style="--i:60"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(201.7 103.6) rotate(62) scale(0.66)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:61"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(118 102) rotate(9) scale(0.66)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:62"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(228 100) rotate(58) scale(1.01)"/></g></g>
+        <g class="bg-floret open" style="--i:63"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(155.2 99.7) rotate(48) scale(0.62)"/></g></g>
+        <g class="bg-floret open" style="--i:64"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(244 98) rotate(47) scale(0.68)"/></g></g>
+        <g class="bg-floret open" style="--i:65"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(203.6 97.1) rotate(1) scale(0.73)"/></g></g>
+        <g class="bg-floret open" style="--i:66"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(155.7 95.3) rotate(9) scale(0.68)"/></g></g>
+        <g class="bg-floret open" style="--i:67"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(147.8 92.8) rotate(52) scale(0.73)"/></g></g>
+        <g class="bg-floret open" style="--i:68"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(154 90) rotate(17) scale(0.60)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:69"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(208.4 89.1) rotate(52) scale(0.75)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:70"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(206 88) rotate(30) scale(0.60)"/></g></g>
+        <g class="bg-floret open" style="--i:71"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(207.4 86.7) rotate(48) scale(0.64)"/></g></g>
+        <g class="bg-floret open" style="--i:72"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(146.7 86.4) rotate(57) scale(0.89)"/></g></g>
+        <g class="bg-floret open" style="--i:73"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(213.2 85.1) rotate(67) scale(0.92)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:74"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(180 82) rotate(6) scale(0.64)"/></g></g>
+        <g class="bg-floret open" style="--i:75"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(169.3 80.9) rotate(49) scale(0.67)"/></g></g>
+        <g class="bg-floret open" style="--i:76"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(193.8 79.3) rotate(68) scale(0.61)"/></g></g>
+        <g class="bg-floret open" style="--i:77"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(150 78) rotate(44) scale(1.04)"/></g></g>
+        <g class="bg-floret open" style="--i:78"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(171.7 75.4) rotate(33) scale(0.70)"/></g></g>
+        <g class="bg-floret open" style="--i:79"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(161 74.7) rotate(4) scale(0.67)"/></g></g>
+        <g class="bg-floret open" style="--i:80"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(210 74) rotate(11) scale(1.06)"/></g></g>
+        <g class="bg-floret open" style="--i:81"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(140 74) rotate(6) scale(0.70)"/></g></g>
+        <g class="bg-floret open" style="--i:82"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(174.9 72.7) rotate(71) scale(0.62)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:83"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(199.8 72.5) rotate(55) scale(0.65)"/></g></g>
+        <g class="bg-floret open" style="--i:84"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(222 72) rotate(45) scale(0.72)"/></g></g>
+        <g class="bg-floret open" style="--i:85"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(190.9 70.3) rotate(8) scale(0.69)"/></g></g>
+        <g class="bg-floret open" style="--i:86"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(191.2 66.1) rotate(58) scale(0.65)"/></g></g>
+        <g class="bg-floret open" style="--i:87"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(151.2 62.2) rotate(17) scale(0.87)"/></g></g>
+        <g class="bg-floret open" style="--i:88"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(170 62) rotate(63) scale(0.98)"/></g></g>
+        <g class="bg-floret open" style="--i:89"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(211.5 61.7) rotate(43) scale(0.96)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:90"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(190 58) rotate(24) scale(1.01)"/></g></g>
+        <g class="bg-floret open" style="--i:91"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(164 56) rotate(16) scale(0.74)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:92"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(196 54) rotate(66) scale(0.76)"/></g></g>
+        <g class="bg-floret open is-blush" style="--i:93"><g class="bg-floret-in"><use href="#bg-floret-shape" transform="translate(180 46) rotate(12) scale(0.98)"/></g></g>
+
+        <!-- woven gold heart, ringed by 24 dew drops for the first 24 hours -->
+        <g class="open bg-heart-wrap" style="--open-delay:1040ms;--open-step:0ms">
+          <circle cx="180" cy="266" r="42" fill="none" stroke="var(--bg-dew)" stroke-width="0.9" stroke-dasharray="1.2 5.2" opacity="0.42"/>
+            <g clip-path="url(#bg-heart-clip)">
+              <rect x="138" y="226" width="84" height="72" fill="url(#bg-heart-fill)"/>
+              <g class="bg-heart-thread" stroke="var(--bg-gold-3)" stroke-width="1.7" opacity="0.6">
+                <path d="M132 226 L206 300"/>
+                <path d="M138.4 226 L212.4 300"/>
+                <path d="M144.8 226 L218.8 300"/>
+                <path d="M151.2 226 L225.2 300"/>
+                <path d="M157.6 226 L231.6 300"/>
+                <path d="M164 226 L238 300"/>
+                <path d="M170.4 226 L244.4 300"/>
+                <path d="M176.8 226 L250.8 300"/>
+                <path d="M183.2 226 L257.2 300"/>
+                <path d="M189.6 226 L263.6 300"/>
+                <path d="M196 226 L270 300"/>
+                <path d="M202.4 226 L276.4 300"/>
+                <path d="M208.8 226 L282.8 300"/>
+                <path d="M215.2 226 L289.2 300"/>
+                <path d="M221.6 226 L295.6 300"/>
+              </g>
+              <g class="bg-heart-thread" stroke="var(--bg-gold-0)" stroke-width="1.5" opacity="0.86">
+                <path d="M132 300 L206 226"/>
+                <path d="M138.4 300 L212.4 226"/>
+                <path d="M144.8 300 L218.8 226"/>
+                <path d="M151.2 300 L225.2 226"/>
+                <path d="M157.6 300 L231.6 226"/>
+                <path d="M164 300 L238 226"/>
+                <path d="M170.4 300 L244.4 226"/>
+                <path d="M176.8 300 L250.8 226"/>
+                <path d="M183.2 300 L257.2 226"/>
+                <path d="M189.6 300 L263.6 226"/>
+                <path d="M196 300 L270 226"/>
+                <path d="M202.4 300 L276.4 226"/>
+                <path d="M208.8 300 L282.8 226"/>
+                <path d="M215.2 300 L289.2 226"/>
+                <path d="M221.6 300 L295.6 226"/>
+              </g>
+            </g>
+          <path class="bg-heart-outline" d="M180 292 C 150 272 142 252 156 242 C 168 234 178 242 180 254 C 182 242 192 234 204 242 C 218 252 210 272 180 292 Z"/>
+          <path class="bg-heart-outline" d="M180 292 C 150 272 142 252 156 242 C 168 234 178 242 180 254 C 182 242 192 234 204 242 C 218 252 210 272 180 292 Z" transform="translate(180 266) scale(0.82) translate(-180 -266)" stroke-width="1" opacity="0.55"/>
+            <circle class="bg-dew" style="--i:0" cx="180" cy="224" r="3.3"/>
+            <circle class="bg-dew" style="--i:1" cx="190.9" cy="225.4" r="2.2"/>
+            <circle class="bg-dew" style="--i:2" cx="201" cy="229.6" r="2.7"/>
+            <circle class="bg-dew" style="--i:3" cx="209.7" cy="236.3" r="2.2"/>
+            <circle class="bg-dew" style="--i:4" cx="216.4" cy="245" r="2.7"/>
+            <circle class="bg-dew" style="--i:5" cx="220.6" cy="255.1" r="2.2"/>
+            <circle class="bg-dew" style="--i:6" cx="222" cy="266" r="3.3"/>
+            <circle class="bg-dew" style="--i:7" cx="220.6" cy="276.9" r="2.2"/>
+            <circle class="bg-dew" style="--i:8" cx="216.4" cy="287" r="2.7"/>
+            <circle class="bg-dew" style="--i:9" cx="209.7" cy="295.7" r="2.2"/>
+            <circle class="bg-dew" style="--i:10" cx="201" cy="302.4" r="2.7"/>
+            <circle class="bg-dew" style="--i:11" cx="190.9" cy="306.6" r="2.2"/>
+            <circle class="bg-dew" style="--i:12" cx="180" cy="308" r="3.3"/>
+            <circle class="bg-dew" style="--i:13" cx="169.1" cy="306.6" r="2.2"/>
+            <circle class="bg-dew" style="--i:14" cx="159" cy="302.4" r="2.7"/>
+            <circle class="bg-dew" style="--i:15" cx="150.3" cy="295.7" r="2.2"/>
+            <circle class="bg-dew" style="--i:16" cx="143.6" cy="287" r="2.7"/>
+            <circle class="bg-dew" style="--i:17" cx="139.4" cy="276.9" r="2.2"/>
+            <circle class="bg-dew" style="--i:18" cx="138" cy="266" r="3.3"/>
+            <circle class="bg-dew" style="--i:19" cx="139.4" cy="255.1" r="2.2"/>
+            <circle class="bg-dew" style="--i:20" cx="143.6" cy="245" r="2.7"/>
+            <circle class="bg-dew" style="--i:21" cx="150.3" cy="236.3" r="2.2"/>
+            <circle class="bg-dew" style="--i:22" cx="159" cy="229.6" r="2.7"/>
+            <circle class="bg-dew" style="--i:23" cx="169.1" cy="225.4" r="2.2"/>
+        </g>
+        </g>
+      </svg>
+            </a>
+          </div>
+          <div class="specimen-body">
+            <div class="specimen-head">
+              <h2 class="specimen-name" id="bagangate-name"><a href="projects/bagangate/index.html">BaganGate</a></h2>
+              <span class="specimen-kind">Farm-gate fruit company</span>
+            </div>
+            <p class="field-note">Mango comes first, so the bloom is a mango panicle: dozens of small florets on branching stems. Two leaf posts hold the gate, one for each starting shed, and four colored rungs turn through mango, guava, dragon fruit and winter ber. The woven gold heart, ringed by 24 dew drops, is the first day after picking.</p>
+            <p class="specimen-desc">A year-round farm-gate fruit company in Bangladesh. It connects orchards directly with wholesale, supermarket and export buyers before harvest, cuts first-day post-harvest loss through cool-morning picking, crate packing, gentle washing and fast cooling, and starts with two packing sheds in Chapainawabganj and Jessore that stay busy across mango, guava, dragon fruit, winter ber and citrus.</p>
+            <div class="specimen-actions">
+              <a class="specimen-open" href="projects/bagangate/index.html" aria-label="Read the BaganGate ledger"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Read the ledger</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="specimen specimen--data" id="data" data-specimen="data" aria-labelledby="data-name">
+          <div class="bloom-stage">
+            <a class="bloom-link" href="projects/data/index.html" aria-label="data: open the archive page">
+      <svg class="flower-svg flower-svg--data" viewBox="0 0 360 420" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="dt-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="var(--dt-halo-0)"/>
+            <stop offset="48%" stop-color="var(--dt-halo-1)"/>
+            <stop offset="100%" stop-color="var(--dt-halo-2)"/>
+          </radialGradient>
+          <linearGradient id="dt-sheet" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--dt-sheet-0)"/>
+            <stop offset="100%" stop-color="var(--dt-sheet-1)"/>
+          </linearGradient>
+          <linearGradient id="dt-raw" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--dt-raw-0)"/>
+            <stop offset="52%" stop-color="var(--dt-raw-1)"/>
+            <stop offset="100%" stop-color="var(--dt-raw-2)"/>
+          </linearGradient>
+          <linearGradient id="dt-clean" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--dt-clean-0)"/>
+            <stop offset="56%" stop-color="var(--dt-clean-1)"/>
+            <stop offset="100%" stop-color="var(--dt-clean-2)"/>
+          </linearGradient>
+          <radialGradient id="dt-disc" cx="42%" cy="38%" r="66%">
+            <stop offset="0%" stop-color="var(--dt-disc-0)"/>
+            <stop offset="100%" stop-color="var(--dt-disc-1)"/>
+          </radialGradient>
+          <radialGradient id="dt-sheen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255, 255, 255, 0.42)"/>
+            <stop offset="100%" stop-color="rgba(255, 255, 255, 0)"/>
+          </radialGradient>
+          <linearGradient id="dt-leaf" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="var(--dt-leaf-1)"/>
+            <stop offset="100%" stop-color="var(--dt-leaf-0)"/>
+          </linearGradient>
+        </defs>
+
+        <circle class="flower-halo dt-halo" cx="180" cy="158" r="146" fill="url(#dt-halo)"/>
+
+        <!-- mounting sheet -->
+        <g class="dt-sheet-wrap">
+          <g class="dt-sheet">
+            <rect class="dt-sheet-bg" x="44" y="22" width="272" height="386" rx="7"/>
+            <rect class="dt-sheet-line" x="54" y="32" width="252" height="366" rx="4"/>
+            <path class="dt-corner" d="M46 40 V24 H62"/>
+            <path class="dt-corner" d="M314 40 V24 H298"/>
+            <path class="dt-corner" d="M46 390 V406 H62"/>
+            <path class="dt-corner" d="M314 390 V406 H298"/>
+          </g>
+        </g>
+
+        <!-- stem, roots and pressed leaves -->
+        <path class="dt-stem draw" pathLength="1" d="M180 258 C 176 300 184 346 166 386"/>
+        <g class="dt-leaves">
+          <g transform="translate(0 0)">
+            <g class="open dt-leaf dt-leaf--left" style="--i:0"><g class="petal-body">
+              <path class="dt-leaf-path" d="M178 322 C 158 300 130 282 102 278 C 108 302 134 324 178 322 Z"/>
+              <path class="dt-leaf-vein" d="M174 318 C 152 304 128 292 110 284"/>
+            </g></g>
+          </g>
+          <g transform="translate(0 0)">
+            <g class="open dt-leaf dt-leaf--right" style="--i:1"><g class="petal-body">
+              <path class="dt-leaf-path" d="M176 352 C 196 330 224 314 256 312 C 250 336 222 354 176 352 Z"/>
+              <path class="dt-leaf-vein" d="M180 348 C 204 334 228 322 248 316"/>
+            </g></g>
+          </g>
+        </g>
+        <path class="dt-root draw" style="--i:0" pathLength="1" d="M166 386 C 148 390 132 396 118 402"/>
+        <path class="dt-root draw" style="--i:1" pathLength="1" d="M166 386 C 162 393 158 398 150 403"/>
+        <path class="dt-root draw" style="--i:2" pathLength="1" d="M166 386 C 176 392 190 396 206 401"/>
+        <path class="dt-root draw" style="--i:3" pathLength="1" d="M166 386 C 186 388 210 390 234 398"/>
+
+        <!-- pressed daisy: raw outer rays, clean inner rays, phyllotaxis seeds -->
+        <g transform="translate(180 158)">
+          <g class="bloom-head">
+        <g transform="rotate(4)"><g class="dt-ray raw open petal-open" style="--i:0"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.92 -32.74612244937046 -9.3912 -78.5906938784891 -1.3104 -102.60451700802744 C -0.4368 -106.9706666679435 0.4368 -106.9706666679435 1.3104 -102.60451700802744 C 9.3912 -78.5906938784891 10.92 -32.74612244937046 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8736 -39.29534693924455 0.6552 -67.67531972869895 0 -93.87221768819532"/></g></g></g>
+        <g transform="rotate(21.1)"><g class="dt-ray raw open petal-open" style="--i:1"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.49765593718764 -31.302191463904105 -8.16798410598137 -75.12525951336985 -1.1397187124625168 -98.08019992023286 C -0.37990623748750557 -102.25382544875342 0.37990623748750557 -102.25382544875342 1.1397187124625168 -98.08019992023286 C 8.16798410598137 -75.12525951336985 9.49765593718764 -31.302191463904105 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7598124749750111 -37.56262975668493 0.5698593562312584 -64.69119569206849 0 -89.73294886319177"/></g></g></g>
+        <g transform="rotate(38.3)"><g class="dt-ray raw open petal-open" style="--i:2"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.44183427734988 -29.503304992574634 -7.259977478520897 -70.80793198217913 -1.0130201132819856 -92.44368897673385 C -0.3376733710939952 -96.37746297574381 0.3376733710939952 -96.37746297574381 1.0130201132819856 -92.44368897673385 C 7.259977478520897 -70.80793198217913 8.44183427734988 -29.503304992574634 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.6753467421879904 -35.403965991089564 0.5065100566409928 -60.97349698465425 0 -84.57614097871395"/></g></g></g>
+        <g transform="rotate(55.4)"><g class="dt-ray raw open petal-open" style="--i:3"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.136251955818356 -33.59777964666483 -8.717176682003785 -80.63467115199559 -1.2163502346982027 -105.27304289288314 C -0.4054500782327342 -109.75274684577178 0.4054500782327342 -109.75274684577178 1.2163502346982027 -105.27304289288314 C 8.717176682003785 -80.63467115199559 10.136251955818356 -33.59777964666483 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8109001564654684 -40.317335575997795 0.6081751173491013 -69.435411269774 0 -96.31363498710586"/></g></g></g>
+        <g transform="rotate(72.6)"><g class="dt-ray raw open petal-open" style="--i:4"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.755440837840782 -29.363720713319065 -9.249679120543073 -70.47292971196576 -1.2906529005408938 -92.00632490173307 C -0.4302176335136313 -95.92148766350894 0.4302176335136313 -95.92148766350894 1.2906529005408938 -92.00632490173307 C 9.249679120543073 -70.47292971196576 10.755440837840782 -29.363720713319065 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8604352670272626 -35.23646485598288 0.6453264502704469 -60.68502280752607 0 -84.17599937818132"/></g></g></g>
+        <g transform="rotate(89.7)"><g class="dt-ray raw open petal-open" style="--i:5"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.901465002617122 -31.507859933547355 -7.655259902250725 -75.61886384051365 -1.0681758003140547 -98.72462779178171 C -0.35605860010468493 -102.92567578292136 0.35605860010468493 -102.92567578292136 1.0681758003140547 -98.72462779178171 C 7.655259902250725 -75.61886384051365 8.901465002617122 -31.507859933547355 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7121172002093699 -37.80943192025683 0.5340879001570273 -65.11624386266453 0 -90.32253180950242"/></g></g></g>
+        <g transform="rotate(106.9)"><g class="dt-ray raw open petal-open" style="--i:6"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.76002527844573 -32.582667449195796 -7.533621739463327 -78.19840187806992 -1.0512030334134874 -102.09235800748017 C -0.3504010111378292 -106.43671366737294 0.3504010111378292 -106.43671366737294 1.0512030334134874 -102.09235800748017 C 7.533621739463327 -78.19840187806992 8.76002527844573 -32.582667449195796 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7008020222756584 -39.09920093903496 0.5256015167067437 -67.33751272833798 0 -93.40364668769463"/></g></g></g>
+        <g transform="rotate(124)"><g class="dt-ray raw open petal-open" style="--i:7"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.650448573137709 -28.854868392176428 -9.15938577289843 -69.25168414122344 -1.278053828776525 -90.4119209621528 C -0.4260179429255084 -94.25923674777634 0.4260179429255084 -94.25923674777634 1.278053828776525 -90.4119209621528 C 9.15938577289843 -69.25168414122344 10.650448573137709 -28.854868392176428 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8520358858510167 -34.62584207061172 0.6390269143882625 -59.633394677164624 0 -82.71728939090576"/></g></g></g>
+        <g transform="rotate(141.1)"><g class="dt-ray raw open petal-open" style="--i:8"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.304747030490969 -33.27273334139026 -8.862082446222233 -79.85456001933662 -1.2365696436589162 -104.25456446968947 C -0.41218988121963873 -108.69092891520818 0.41218988121963873 -108.69092891520818 1.2365696436589162 -104.25456446968947 C 8.862082446222233 -79.85456001933662 10.304747030490969 -33.27273334139026 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8243797624392775 -39.92728000966831 0.6182848218294581 -68.76364890553987 0 -95.38183557865207"/></g></g></g>
+        <g transform="rotate(158.3)"><g class="dt-ray raw open petal-open" style="--i:9"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.503407216677992 -30.491092166019747 -7.312930206343073 -73.17862119844739 -1.020408866001359 -95.53875545352854 C -0.3401362886671197 -99.60423440899784 0.3401362886671197 -99.60423440899784 1.020408866001359 -95.53875545352854 C 7.312930206343073 -73.17862119844739 8.503407216677992 -30.491092166019747 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.6802725773342394 -36.589310599223694 0.5102044330006795 -63.014923809774146 0 -87.40779754258995"/></g></g></g>
+        <g transform="rotate(175.4)"><g class="dt-ray raw open petal-open" style="--i:10"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.313294194054988 -30.17179681709469 -8.00943300688729 -72.41231236102726 -1.1175953032865986 -94.53829669356337 C -0.37253176776219954 -98.56120293584266 0.37253176776219954 -98.56120293584266 1.1175953032865986 -94.53829669356337 C 8.00943300688729 -72.41231236102726 9.313294194054988 -30.17179681709469 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7450635355243991 -36.20615618051363 0.5587976516432993 -62.355046755329035 0 -86.49248420900479"/></g></g></g>
+        <g transform="rotate(192.6)"><g class="dt-ray raw open petal-open" style="--i:11"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.905935051794625 -33.42389917998466 -9.379104144543378 -80.21735803196319 -1.308712206215355 -104.7282174306186 C -0.436237402071785 -109.18473732128322 0.436237402071785 -109.18473732128322 1.308712206215355 -104.7282174306186 C 9.379104144543378 -80.21735803196319 10.905935051794625 -33.42389917998466 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.87247480414357 -40.10867901598159 0.6543561031076774 -69.07605830530163 0 -95.81517764928935"/></g></g></g>
+        <g transform="rotate(209.7)"><g class="dt-ray raw open petal-open" style="--i:12"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.685642062597921 -28.95143058768437 -8.329652173834212 -69.48343341044249 -1.1622770475117505 -90.7144825080777 C -0.38742568250391685 -94.57467325310228 0.38742568250391685 -94.57467325310228 1.1622770475117505 -90.7144825080777 C 8.329652173834212 -69.48343341044249 9.685642062597921 -28.95143058768437 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7748513650078337 -34.74171670522124 0.5811385237558753 -59.83295654788103 0 -82.99410101802853"/></g></g></g>
+        <g transform="rotate(226.9)"><g class="dt-ray raw open petal-open" style="--i:13"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.40745727102913 -32.289223417946566 -7.230413253085052 -77.49413620307176 -1.0088948725234956 -101.17290004289924 C -0.33629829084116525 -105.47812983195878 0.33629829084116525 -105.47812983195878 1.0088948725234956 -101.17290004289924 C 7.230413253085052 -77.49413620307176 8.40745727102913 -32.289223417946566 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.6725965816823305 -38.74706810153588 0.5044474362617478 -66.73106173042291 0 -92.56244046478015"/></g></g></g>
+        <g transform="rotate(244)"><g class="dt-ray raw open petal-open" style="--i:14"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.957124406397659 -31.843668669456942 -8.563126989501987 -76.42480480669666 -1.194854928767719 -99.77682849763175 C -0.39828497625590636 -104.02265098689269 0.39828497625590636 -104.02265098689269 1.194854928767719 -99.77682849763175 C 8.563126989501987 -76.42480480669666 9.957124406397659 -31.843668669456942 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7965699525118127 -38.21240240334833 0.5974274643838595 -65.81024858354435 0 -91.2851835191099"/></g></g></g>
+        <g transform="rotate(261.1)"><g class="dt-ray raw open petal-open" style="--i:15"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.835977041200541 -29.16237214202239 -9.318940255432466 -69.98969314085373 -1.300317244944065 -91.37543271167016 C -0.43343908164802164 -95.26374899727314 0.43343908164802164 -95.26374899727314 1.300317244944065 -91.37543271167016 C 9.318940255432466 -69.98969314085373 10.835977041200541 -29.16237214202239 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8668781632960433 -34.994846570426866 0.6501586224720325 -60.268902426846275 0 -83.59880014046419"/></g></g></g>
+        <g transform="rotate(278.3)"><g class="dt-ray raw open petal-open" style="--i:16"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.059839259249081 -33.55864509744944 -7.79146176295421 -80.54074823387866 -1.0871807111098897 -105.15042130534158 C -0.3623935703699632 -109.62490731833485 0.3623935703699632 -109.62490731833485 1.0871807111098897 -105.15042130534158 C 7.79146176295421 -80.54074823387866 9.059839259249081 -33.55864509744944 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7247871407399264 -40.27037411693933 0.5435903555549448 -69.35453320139551 0 -96.20144927935506"/></g></g></g>
+        <g transform="rotate(295.4)"><g class="dt-ray raw open petal-open" style="--i:17"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.638677773075617 -29.762315808432323 -7.429262884845031 -71.42955794023757 -1.036641332769074 -93.25525619975461 C -0.3455471109230247 -97.22356497421225 0.3455471109230247 -97.22356497421225 1.036641332769074 -93.25525619975461 C 7.429262884845031 -71.42955794023757 8.638677773075617 -29.762315808432323 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.6910942218460494 -35.714778970118786 0.518320666384537 -61.508786004093466 0 -85.31863865083933"/></g></g></g>
+        <g transform="rotate(312.6)"><g class="dt-ray raw open petal-open" style="--i:18"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.52334423243262 -30.95969021285173 -9.050076039892053 -74.30325651084415 -1.2628013078919145 -97.00702933360208 C -0.4209337692973048 -101.13498802864898 0.4209337692973048 -101.13498802864898 1.2628013078919145 -97.00702933360208 C 9.050076039892053 -74.30325651084415 10.52334423243262 -30.95969021285173 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8418675385946096 -37.151628255422075 0.6314006539459572 -63.98335977322691 0 -88.75111194350829"/></g></g></g>
+        <g transform="rotate(329.7)"><g class="dt-ray raw open petal-open" style="--i:19"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.458847924862907 -32.991765227244954 -8.9946092153821 -79.1802365453879 -1.2550617509835487 -103.37419771203419 C -0.4183539169945163 -107.77309974233353 0.4183539169945163 -107.77309974233353 1.2550617509835487 -103.37419771203419 C 8.9946092153821 -79.1802365453879 10.458847924862907 -32.991765227244954 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8367078339890326 -39.59011827269395 0.6275308754917743 -68.18298146963957 0 -94.57639365143554"/></g></g></g>
+        <g transform="rotate(346.9)"><g class="dt-ray raw open petal-open" style="--i:20"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -8.590801453771398 -28.800258814268012 -7.388089250243402 -69.12062115424322 -1.0308961744525678 -90.2408109513731 C -0.34363205815085596 -94.08084545994218 0.34363205815085596 -94.08084545994218 1.0308961744525678 -90.2408109513731 C 7.388089250243402 -69.12062115424322 8.590801453771398 -28.800258814268012 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.6872641163017119 -34.56031057712161 0.5154480872262839 -59.52053488282056 0 -82.56074193423497"/></g></g></g>
+        <g transform="rotate(18)"><g class="dt-ray clean open petal-open" style="--i:0"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -11.96 -22.266326530856535 -10.2856 -53.439183674055684 -1.4352 -69.76782313001713 C -0.47840000000000005 -72.73666666746468 0.47840000000000005 -72.73666666746468 1.4352 -69.76782313001713 C 10.2856 -53.439183674055684 11.96 -22.266326530856535 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.9568000000000001 -26.719591837027842 0.7176 -46.01707483043684 0 -63.83013605512207"/><path class="dt-vein dt-vein--side" d="M0 -22.266326530856535 C -5.98 -31.17285714319915 -7.893600000000001 -41.56380952426554 -8.372 -50.47034013660815 M0 -28.204013605751612 C 5.98 -37.110544218094226 7.893600000000001 -46.01707483043684 8.372 -54.923605442779454"/></g></g></g>
+        <g transform="rotate(45.7)"><g class="dt-ray clean open petal-open" style="--i:1"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.402194597872176 -21.36386966494007 -8.945887354170072 -51.27328719585616 -1.248263351744661 -66.94012495014555 C -0.41608778391488704 -69.78864090547088 0.41608778391488704 -69.78864090547088 1.248263351744661 -66.94012495014555 C 8.945887354170072 -51.27328719585616 10.402194597872176 -21.36386966494007 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8321755678297741 -25.63664359792808 0.6241316758723305 -44.15199730754281 0 -61.24309303949486"/><path class="dt-vein dt-vein--side" d="M0 -21.36386966494007 C -5.201097298936088 -29.909417530916095 -6.865448434595637 -39.8792233745548 -7.281536218510523 -48.42477124053082 M0 -27.060901575590755 C 5.201097298936088 -35.60644944156678 6.865448434595637 -44.15199730754281 7.281536218510523 -52.69754517351883"/></g></g></g>
+        <g transform="rotate(73.4)"><g class="dt-ray clean open petal-open" style="--i:2"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.245818494240345 -20.239565620359148 -7.951403905046696 -48.574957488861955 -1.1094982193088414 -63.41730561045866 C -0.3698327397696138 -66.11591435983988 0.3698327397696138 -66.11591435983988 1.1094982193088414 -63.41730561045866 C 7.951403905046696 -48.574957488861955 9.245818494240345 -20.239565620359148 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7396654795392276 -24.287478744430977 0.5547491096544207 -41.82843561540891 0 -58.020088111696225"/><path class="dt-vein dt-vein--side" d="M0 -20.239565620359148 C -4.622909247120172 -28.335391868502807 -6.102240206198628 -37.78052249133708 -6.4720729459682405 -45.87634873948074 M0 -25.63678311912159 C 4.622909247120172 -33.73260936726525 6.102240206198628 -41.82843561540891 6.4720729459682405 -49.924261863552566"/></g></g></g>
+        <g transform="rotate(101.1)"><g class="dt-ray clean open petal-open" style="--i:3"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -11.101609284943914 -22.79861227916552 -9.547383985051766 -54.71666946999725 -1.3321931141932697 -71.43565180805196 C -0.44406437139775656 -74.47546677860737 0.44406437139775656 -74.47546677860737 1.3321931141932697 -71.43565180805196 C 9.547383985051766 -54.71666946999725 11.101609284943914 -22.79861227916552 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8881287427955131 -27.358334734998625 0.6660965570966348 -47.11713204360874 0 -65.35602186694116"/><path class="dt-vein dt-vein--side" d="M0 -22.79861227916552 C -5.550804642471957 -31.91805719083173 -7.327062128062983 -42.557409587775645 -7.771126499460739 -51.67685449944185 M0 -28.878242220276327 C 5.550804642471957 -37.997687131942534 7.327062128062983 -47.11713204360874 7.771126499460739 -56.23657695527495"/></g></g></g>
+        <g transform="rotate(128.8)"><g class="dt-ray clean open petal-open" style="--i:4"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -11.779768536682761 -20.152325445824417 -10.130600941547174 -48.3655810699786 -1.4135722244019313 -63.143953063583176 C -0.47119074146731044 -65.8309297896931 0.47119074146731044 -65.8309297896931 1.4135722244019313 -63.143953063583176 C 10.130600941547174 -48.3655810699786 11.779768536682761 -20.152325445824417 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.9423814829346209 -24.1827905349893 0.7067861122009657 -41.6481392547038 0 -57.76999961136333"/><path class="dt-vein dt-vein--side" d="M0 -20.152325445824417 C -5.889884268341381 -28.213255624154183 -7.774647234210622 -37.617674165538915 -8.245837975677933 -45.678604343868685 M0 -25.526278898044264 C 5.889884268341381 -33.58720907637403 7.774647234210622 -41.6481392547038 8.245837975677933 -49.70906943303356"/></g></g></g>
+        <g transform="rotate(156.5)"><g class="dt-ray clean open petal-open" style="--i:5"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.749223574294945 -21.492412458467097 -8.384332273893651 -51.581789900321034 -1.1699068289153933 -67.34289236986358 C -0.3899689429717978 -70.20854736432585 0.3899689429717978 -70.20854736432585 1.1699068289153933 -67.34289236986358 C 8.384332273893651 -51.581789900321034 9.749223574294945 -21.492412458467097 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7799378859435956 -25.790894950160517 0.5849534144576967 -44.41765241416534 0 -61.61158238093902"/><path class="dt-vein dt-vein--side" d="M0 -21.492412458467097 C -4.874611787147472 -30.089377441853937 -6.434487559034664 -40.11916992247192 -6.824456502006461 -48.71613490585876 M0 -27.22372244739166 C 4.874611787147472 -35.8206874307785 6.434487559034664 -44.41765241416534 6.824456502006461 -53.01461739755218"/></g></g></g>
+        <g transform="rotate(184.2)"><g class="dt-ray clean open petal-open" style="--i:6"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.594313400202465 -22.164167155747375 -8.251109524174119 -53.1940011737937 -1.1513176080242957 -69.44772375467511 C -0.3837725360080986 -72.4029460421081 0.3837725360080986 -72.4029460421081 1.1513176080242957 -69.44772375467511 C 8.251109524174119 -53.1940011737937 9.594313400202465 -22.164167155747375 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7675450720161971 -26.59700058689685 0.5756588040121479 -45.805945455211244 0 -63.53727917980914"/><path class="dt-vein dt-vein--side" d="M0 -22.164167155747375 C -4.797156700101232 -31.029834018046326 -6.332246844133627 -41.37311202406177 -6.7160193801417245 -50.23877888636072 M0 -28.07461173061334 C 4.797156700101232 -36.94027859291229 6.332246844133627 -45.805945455211244 6.7160193801417245 -54.671612317510196"/></g></g></g>
+        <g transform="rotate(211.8)"><g class="dt-ray clean open petal-open" style="--i:7"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -11.664777008674633 -19.834292745110268 -10.031708227460184 -47.60230258826464 -1.399773241040956 -62.147450601345504 C -0.4665910803469853 -64.79202296736021 0.4665910803469853 -64.79202296736021 1.399773241040956 -62.147450601345504 C 10.031708227460184 -47.60230258826464 11.664777008674633 -19.834292745110268 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.9331821606939706 -23.80115129413232 0.699886620520478 -40.990871673227886 0 -56.8583058693161"/><path class="dt-vein dt-vein--side" d="M0 -19.834292745110268 C -5.832388504337317 -27.768009843154374 -7.698752825725259 -37.02401312420584 -8.165343906072243 -44.95773022224994 M0 -25.123437477139674 C 5.832388504337317 -33.05715457518378 7.698752825725259 -40.990871673227886 8.165343906072243 -48.92458877127199"/></g></g></g>
+        <g transform="rotate(239.5)"><g class="dt-ray clean open petal-open" style="--i:8"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -11.286151509585345 -22.59545833836891 -9.706090298243396 -54.22910001208539 -1.3543381811502413 -70.79910279355592 C -0.4514460603834138 -73.8118305720051 0.4514460603834138 -73.8118305720051 1.3543381811502413 -70.79910279355592 C 9.706090298243396 -54.22910001208539 11.286151509585345 -22.59545833836891 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.9028921207668276 -27.114550006042695 0.6771690905751206 -46.697280565962416 0 -64.77364723665755"/><path class="dt-vein dt-vein--side" d="M0 -22.59545833836891 C -5.643075754792672 -31.633641673716475 -7.448859996326328 -42.17818889828864 -7.9003060567097405 -51.21637223363621 M0 -28.62091389526729 C 5.643075754792672 -37.659097230614854 7.448859996326328 -46.697280565962416 7.9003060567097405 -55.735463901309984"/></g></g></g>
+        <g transform="rotate(267.2)"><g class="dt-ray clean open petal-open" style="--i:9"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -9.313255523028277 -20.856932603762342 -8.009399749804318 -50.05663824902962 -1.1175906627633931 -65.35172215845533 C -0.3725302209211311 -68.13264650562365 0.3725302209211311 -68.13264650562365 1.1175906627633931 -65.35172215845533 C 8.009399749804318 -50.05663824902962 9.313255523028277 -20.856932603762342 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.7450604418422622 -25.02831912451481 0.5587953313816966 -43.10432738110884 0 -59.78987346411871"/><path class="dt-vein dt-vein--side" d="M0 -20.856932603762342 C -4.656627761514138 -29.19970564526728 -6.146748645198663 -38.932940860356375 -6.519278866119794 -47.275713901861316 M0 -26.418781298098967 C 4.656627761514138 -34.761554339603904 6.146748645198663 -43.10432738110884 6.519278866119794 -51.44710042261378"/></g></g></g>
+        <g transform="rotate(294.9)"><g class="dt-ray clean open petal-open" style="--i:10"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.200274593488796 -20.657373010684182 -8.772236150400365 -49.57769522564204 -1.2240329512186554 -64.7264354334771 C -0.40801098373955186 -67.48075183490167 0.40801098373955186 -67.48075183490167 1.2240329512186554 -64.7264354334771 C 8.772236150400365 -49.57769522564204 10.200274593488796 -20.657373010684182 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8160219674791037 -24.78884761282102 0.6120164756093277 -42.691904222080645 0 -59.217802630627986"/><path class="dt-vein dt-vein--side" d="M0 -20.657373010684182 C -5.100137296744398 -28.920322214957853 -6.732181231702606 -38.56042961994381 -7.140192215442156 -46.823378824217485 M0 -26.166005813533296 C 5.100137296744398 -34.42895501780697 6.732181231702606 -42.691904222080645 7.140192215442156 -50.95485342635432"/></g></g></g>
+        <g transform="rotate(322.6)"><g class="dt-ray clean open petal-open" style="--i:11"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -11.944595532917923 -22.689936987490416 -10.272352158309413 -54.455848769976996 -1.4333514639501508 -71.09513589413663 C -0.47778382131671693 -74.12046082580203 0.47778382131671693 -74.12046082580203 1.4333514639501508 -71.09513589413663 C 10.272352158309413 -54.455848769976996 11.944595532917923 -22.689936987490416 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.9555676426334339 -27.227924384988498 0.7166757319750754 -46.89253644081352 0 -65.04448603080586"/><path class="dt-vein dt-vein--side" d="M0 -22.689936987490416 C -5.972297766458961 -31.76591178248658 -7.883433051725829 -42.354549043315444 -8.361216873042546 -51.430523838311615 M0 -28.74058685082119 C 5.972297766458961 -37.81656164581736 7.883433051725829 -46.89253644081352 8.361216873042546 -55.96851123580969"/></g></g></g>
+        <g transform="rotate(350.3)"><g class="dt-ray clean open petal-open" style="--i:12"><g class="petal-body"><path class="dt-ray-path" d="M0 0 C -10.608084163797722 -19.89464411730273 -9.12295238086604 -47.74714588152655 -1.2729700996557265 -62.336551567548554 C -0.4243233665519089 -64.98917078318892 0.4243233665519089 -64.98917078318892 1.2729700996557265 -62.336551567548554 C 9.12295238086604 -47.74714588152655 10.608084163797722 -19.89464411730273 0 0 Z"/><path class="dt-vein" d="M0 -8 C -0.8486467331038178 -23.873572940763275 0.6364850498278632 -41.11559784242564 0 -57.031313136267826"/><path class="dt-vein dt-vein--side" d="M0 -19.89464411730273 C -5.304042081898861 -27.852501764223824 -7.001335548106497 -37.1366690189651 -7.425658914658404 -45.09452666588619 M0 -25.19988254858346 C 5.304042081898861 -33.15774019550455 7.001335548106497 -41.11559784242564 7.425658914658404 -49.073455489346735"/></g></g></g>
+          <g class="open dt-head" style="--open-delay:900ms;--open-step:0ms">
+            <g class="dt-ticks"><line x1="41.5" y1="0" x2="46.5" y2="0" class="major"/><line x1="41.1" y1="5.4" x2="43.8" y2="5.8"/><line x1="40.1" y1="10.7" x2="42.7" y2="11.4"/><line x1="38.3" y1="15.9" x2="40.8" y2="16.9"/><line x1="35.9" y1="20.7" x2="38.3" y2="22.1"/><line x1="32.9" y1="25.3" x2="35.1" y2="26.9"/><line x1="29.3" y1="29.3" x2="32.9" y2="32.9" class="major"/><line x1="25.3" y1="32.9" x2="26.9" y2="35.1"/><line x1="20.8" y1="35.9" x2="22.1" y2="38.3"/><line x1="15.9" y1="38.3" x2="16.9" y2="40.8"/><line x1="10.7" y1="40.1" x2="11.4" y2="42.7"/><line x1="5.4" y1="41.1" x2="5.8" y2="43.8"/><line x1="0" y1="41.5" x2="0" y2="46.5" class="major"/><line x1="-5.4" y1="41.1" x2="-5.8" y2="43.8"/><line x1="-10.7" y1="40.1" x2="-11.4" y2="42.7"/><line x1="-15.9" y1="38.3" x2="-16.9" y2="40.8"/><line x1="-20.7" y1="35.9" x2="-22.1" y2="38.3"/><line x1="-25.3" y1="32.9" x2="-26.9" y2="35.1"/><line x1="-29.3" y1="29.3" x2="-32.9" y2="32.9" class="major"/><line x1="-32.9" y1="25.3" x2="-35.1" y2="26.9"/><line x1="-35.9" y1="20.7" x2="-38.3" y2="22.1"/><line x1="-38.3" y1="15.9" x2="-40.8" y2="16.9"/><line x1="-40.1" y1="10.7" x2="-42.7" y2="11.4"/><line x1="-41.1" y1="5.4" x2="-43.8" y2="5.8"/><line x1="-41.5" y1="0" x2="-46.5" y2="0" class="major"/><line x1="-41.1" y1="-5.4" x2="-43.8" y2="-5.8"/><line x1="-40.1" y1="-10.7" x2="-42.7" y2="-11.4"/><line x1="-38.3" y1="-15.9" x2="-40.8" y2="-16.9"/><line x1="-35.9" y1="-20.8" x2="-38.3" y2="-22.1"/><line x1="-32.9" y1="-25.3" x2="-35.1" y2="-26.9"/><line x1="-29.3" y1="-29.3" x2="-32.9" y2="-32.9" class="major"/><line x1="-25.3" y1="-32.9" x2="-26.9" y2="-35.1"/><line x1="-20.8" y1="-35.9" x2="-22.1" y2="-38.3"/><line x1="-15.9" y1="-38.3" x2="-16.9" y2="-40.8"/><line x1="-10.7" y1="-40.1" x2="-11.4" y2="-42.7"/><line x1="-5.4" y1="-41.1" x2="-5.8" y2="-43.8"/><line x1="0" y1="-41.5" x2="0" y2="-46.5" class="major"/><line x1="5.4" y1="-41.1" x2="5.8" y2="-43.8"/><line x1="10.7" y1="-40.1" x2="11.4" y2="-42.7"/><line x1="15.9" y1="-38.3" x2="16.9" y2="-40.8"/><line x1="20.8" y1="-35.9" x2="22.1" y2="-38.3"/><line x1="25.3" y1="-32.9" x2="26.9" y2="-35.1"/><line x1="29.3" y1="-29.3" x2="32.9" y2="-32.9" class="major"/><line x1="32.9" y1="-25.3" x2="35.1" y2="-26.9"/><line x1="35.9" y1="-20.8" x2="38.3" y2="-22.1"/><line x1="38.3" y1="-15.9" x2="40.8" y2="-16.9"/><line x1="40.1" y1="-10.7" x2="42.7" y2="-11.4"/><line x1="41.1" y1="-5.4" x2="43.8" y2="-5.8"/></g>
+            <circle class="dt-disc" r="39" fill="url(#dt-disc)"/>
+            <circle r="39.5" fill="none" stroke="var(--dt-rim)" stroke-width="1.1"/>
+            <ellipse class="dt-disc-sheen" cx="-12" cy="-13" rx="22" ry="14" fill="url(#dt-sheen)"/>
+          <circle class="dt-seed seed-c" style="--i:0" cx="3.3" cy="0" r="2.15"/>
+          <circle class="dt-seed seed-b" style="--i:1" cx="-4" cy="3.6" r="2.31"/>
+          <circle class="dt-seed seed-a" style="--i:2" cx="0.6" cy="-6.8" r="2.47"/>
+          <circle class="dt-seed seed-b" style="--i:3" cx="4.9" cy="6.4" r="2.63"/>
+          <circle class="dt-seed seed-a" style="--i:4" cx="-9" cy="-1.6" r="2.78"/>
+          <circle class="dt-seed seed-b" style="--i:5" cx="8.5" cy="-5.4" r="2.94"/>
+          <circle class="dt-seed seed-a" style="--i:6" cx="-2.8" cy="10.5" r="3.10"/>
+          <circle class="dt-seed seed-b" style="--i:7" cx="-5.4" cy="-10.4" r="2.15"/>
+          <circle class="dt-seed seed-a" style="--i:8" cx="11.7" cy="4.3" r="2.31"/>
+          <circle class="dt-seed seed-b" style="--i:9" cx="-12.2" cy="5" r="2.47"/>
+          <circle class="dt-seed seed-a" style="--i:10" cx="5.9" cy="-12.5" r="2.63"/>
+          <circle class="dt-seed seed-c" style="--i:11" cx="4.3" cy="13.8" r="2.78"/>
+          <circle class="dt-seed seed-a" style="--i:12" cx="-13" cy="-7.6" r="2.94"/>
+          <circle class="dt-seed seed-b" style="--i:13" cx="15.3" cy="-3.4" r="3.10"/>
+          <circle class="dt-seed seed-a" style="--i:14" cx="-9.3" cy="13.3" r="2.15"/>
+          <circle class="dt-seed seed-b" style="--i:15" cx="-2.2" cy="-16.6" r="2.31"/>
+          <circle class="dt-seed seed-a" style="--i:16" cx="13.2" cy="11.2" r="2.47"/>
+          <circle class="dt-seed seed-b" style="--i:17" cx="-17.8" cy="0.7" r="2.63"/>
+          <circle class="dt-seed seed-a" style="--i:18" cx="13" cy="-12.9" r="2.78"/>
+          <circle class="dt-seed seed-b" style="--i:19" cx="-0.9" cy="18.8" r="2.94"/>
+          <circle class="dt-seed seed-a" style="--i:20" cx="-12.4" cy="-14.8" r="3.10"/>
+          <circle class="dt-seed seed-b" style="--i:21" cx="19.6" cy="2.6" r="2.15"/>
+          <circle class="dt-seed seed-c" style="--i:22" cx="-16.6" cy="11.5" r="2.31"/>
+          <circle class="dt-seed seed-b" style="--i:23" cx="4.5" cy="-20.1" r="2.47"/>
+          <circle class="dt-seed seed-a" style="--i:24" cx="10.5" cy="18.3" r="2.63"/>
+          <circle class="dt-seed seed-b" style="--i:25" cx="-20.5" cy="-6.5" r="2.78"/>
+          <circle class="dt-seed seed-a" style="--i:26" cx="19.9" cy="-9.2" r="2.94"/>
+          <circle class="dt-seed seed-b" style="--i:27" cx="-8.6" cy="20.6" r="3.10"/>
+          <circle class="dt-seed seed-a" style="--i:28" cx="-7.7" cy="-21.4" r="2.15"/>
+          <circle class="dt-seed seed-b" style="--i:29" cx="20.5" cy="10.8" r="2.31"/>
+          <circle class="dt-seed seed-a" style="--i:30" cx="-22.7" cy="6" r="2.47"/>
+          <circle class="dt-seed seed-b" style="--i:31" cx="12.9" cy="-20.1" r="2.63"/>
+          <circle class="dt-seed seed-a" style="--i:32" cx="4.1" cy="23.9" r="2.78"/>
+          <circle class="dt-seed seed-c" style="--i:33" cx="-19.5" cy="-15.1" r="2.94"/>
+          <circle class="dt-seed seed-a" style="--i:34" cx="24.9" cy="-2.1" r="3.10"/>
+          <circle class="dt-seed seed-b" style="--i:35" cx="-17.2" cy="18.6" r="2.15"/>
+          <circle class="dt-seed seed-a" style="--i:36" cx="0.1" cy="-25.7" r="2.31"/>
+          <circle class="dt-seed seed-b" style="--i:37" cx="17.5" cy="19.3" r="2.47"/>
+          <circle class="dt-seed seed-a" style="--i:38" cx="-26.3" cy="-2.4" r="2.63"/>
+          <circle class="dt-seed seed-b" style="--i:39" cx="21.3" cy="-16.2" r="2.78"/>
+          <circle class="dt-seed seed-a" style="--i:40" cx="-4.8" cy="26.6" r="2.94"/>
+          <circle class="dt-seed seed-b" style="--i:41" cx="-14.6" cy="-23.2" r="3.10"/>
+          <circle class="dt-seed seed-a" style="--i:42" cx="26.7" cy="7.3" r="2.15"/>
+          <circle class="dt-seed seed-b" style="--i:43" cx="-25" cy="12.8" r="2.31"/>
+          <circle class="dt-seed seed-c" style="--i:44" cx="9.9" cy="-26.6" r="2.47"/>
+          <circle class="dt-seed seed-b" style="--i:45" cx="10.8" cy="26.6" r="2.63"/>
+          <circle class="dt-seed seed-a" style="--i:46" cx="-26.2" cy="-12.4" r="2.78"/>
+          <circle class="dt-seed seed-b" style="--i:47" cx="28" cy="-8.6" r="2.94"/>
+          <circle class="dt-seed seed-a" style="--i:48" cx="-15" cy="25.5" r="3.10"/>
+          <circle class="dt-seed seed-b" style="--i:49" cx="-6.3" cy="-29.2" r="2.15"/>
+          <circle class="dt-seed seed-a" style="--i:50" cx="24.6" cy="17.5" r="2.31"/>
+          <circle class="dt-seed seed-b" style="--i:51" cx="-30.3" cy="3.8" r="2.47"/>
+          <circle class="dt-seed seed-a" style="--i:52" cx="20" cy="-23.5" r="2.63"/>
+          <circle class="dt-seed seed-b" style="--i:53" cx="1.1" cy="31.1" r="2.78"/>
+          <circle class="dt-seed seed-a" style="--i:54" cx="-22" cy="-22.4" r="2.94"/>
+          </g>
+          </g>
+        </g>
+
+        <!-- herbarium tag -->
+        <g transform="translate(200 340) rotate(-2.2)">
+          <g class="open dt-label" style="--open-delay:1320ms;--open-step:0ms">
+            <rect class="dt-label-card" width="100" height="48" rx="3" fill="var(--dt-label-bg)" stroke="var(--dt-label-edge)" stroke-width="1"/>
+            <circle cx="87" cy="12" r="3.3" fill="var(--dt-stamp)"/>
+            <text class="dt-label-title" x="10" y="25">data</text>
+            <line x1="10" y1="31" x2="78" y2="31" stroke="var(--dt-label-edge)" stroke-width="0.7"/>
+            <text class="dt-label-sub" x="10" y="39.5">ARCHIVE / NOTES</text>
+          </g>
+        </g>
+      </svg>
+            </a>
+          </div>
+          <div class="specimen-body">
+            <div class="specimen-head">
+              <h2 class="specimen-name" id="data-name"><a href="projects/data/index.html">data</a></h2>
+              <span class="specimen-kind">Companion archive</span>
+            </div>
+            <p class="field-note">A pressed herbarium daisy. The long, pale outer rays are raw extracts. The crisp inner rays are the cleaned tables and reports. Each seed in the spiral is one synthetic population, laid out in a measured pattern, and the tag and root lines keep provenance attached.</p>
+            <p class="specimen-desc">A companion archive for my active projects and simulation studies. It holds raw and cleaned reference tables, synthetic finite populations, provenance notes and analytical reports, so inputs stay separate from project code and every cleaned table can be traced back to its source.</p>
+            <div class="specimen-actions">
+              <a class="specimen-open" href="projects/data/index.html" aria-label="Open the data archive"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Open the archive</a>
+              <a class="specimen-action" href="https://github.com/someoww/data" target="_blank" rel="noopener noreferrer" aria-label="data on GitHub">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Muktadir Somio</span>
+      <span class="footer-meta">
+        <a class="u-link" href="index.html">Home</a>
+        <a class="u-link" href="https://github.com/someoww" target="_blank" rel="noopener noreferrer" aria-label="Muktadir Somio on GitHub">GitHub</a>
+        <a class="u-link" href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>
+      </span>
+      <p class="footer-affil">Institute of Applied Statistics and Data Science, University of Dhaka, Dhaka, Bangladesh</p>
+    </div>
+  </footer>
+</body>
+</html>

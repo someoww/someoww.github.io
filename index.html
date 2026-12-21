@@ -9,7 +9,8 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070c3a'/%3E%3Cg fill='%23a9bcff'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23eef1ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Spectral:ital,wght@0,200;0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"></noscript>
   <script>
   (function () {
     var root = document.documentElement;
@@ -30,20 +31,24 @@
   <canvas class="bloom" id="bloom" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="topbar" id="topbar">
+  <header class="topbar site-bar" id="topbar">
     <a class="wordmark" href="#top" aria-label="Muktadir Somio, back to top">
       <svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>
       Muktadir Somio
     </a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#projects">Projects</a>
+    <nav class="nav" id="primaryNav" aria-label="Sections">
+      <a href="#top">Home</a>
+      <a href="projects.html">Projects</a>
       <a href="#working-on">Working on</a>
       <a href="#notes">Notes</a>
       <a href="#reading">Reading</a>
     </nav>
-    <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to day mode" aria-pressed="true">
+    <button class="theme-btn" type="button" id="themeBtn" aria-label="Switch to day mode">
       <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13.4A8.4 8.4 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z"/></svg>
+    </button>
+    <button class="nav-toggle" type="button" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+      <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </header>
 
@@ -69,37 +74,6 @@
     </section>
 
     <div class="content">
-      <section class="row reveal" id="projects" aria-labelledby="projects-h">
-        <div class="rail">
-          <h2 id="projects-h"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Projects</h2>
-        </div>
-        <div class="body-col">
-          <ul class="project-list">
-            <li class="project">
-              <div class="project-head">
-                <a class="project-title" href="projects/dhruva/index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Dhruva</a>
-                <a class="project-repo" href="https://github.com/someoww/dhruva" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-              <p>Applied survey-methodology research in Python for measuring shifting populations in Bangladesh at lower cost. Pairs high-volume phone and web polls with small probability doorstep anchors, separates coverage skew from mode measurement error, and enforces a cost-aware stopping rule across adaptive waves. It opens on sexism at work and in social life, household power and phone control, and screen-versus-doorstep answer shifts, leading toward a calm, plugin-first local workspace.</p>
-              <a class="project-study" href="projects/dhruva/sexism-phone-control-survey-mode.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg><span>Point 11 evidence summary: sexism, phone control &amp; survey mode</span></a>
-            </li>
-            <li class="project">
-              <div class="project-head">
-                <a class="project-title" href="projects/bagangate/index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>BaganGate</a>
-              </div>
-              <p>An operational model for year-round farm-gate fruit handling and pre-harvest contracts in Bangladesh. Connects orchards directly with institutional buyers, cuts first-day post-harvest loss through cool-morning picking and crate grading, and rotates two starting sheds across mango, guava, dragon fruit, and winter ber.</p>
-            </li>
-            <li class="project">
-              <div class="project-head">
-                <a class="project-title" href="projects/data/index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>data</a>
-                <a class="project-repo" href="https://github.com/someoww/data" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-              <p>A companion archive of raw and cleaned reference tables, synthetic finite populations, data-provenance notes, and analytical reports supporting my active projects and simulation studies.</p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <section class="row reveal" id="working-on" aria-labelledby="working-on-h">
         <div class="rail">
           <h2 id="working-on-h"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Currently working on</h2>
@@ -150,6 +124,7 @@
     <div class="footer-inner">
       <span class="footer-brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg>Muktadir Somio</span>
       <span class="footer-meta">
+        <a class="u-link" href="projects.html">Projects</a>
         <a class="u-link" href="https://github.com/someoww" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a class="u-link" href="mailto:somiomuktadir@gmail.com">somiomuktadir@gmail.com</a>
       </span>
