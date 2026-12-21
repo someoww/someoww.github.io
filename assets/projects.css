@@ -936,17 +936,6 @@ html.is-ready .dt-sheet-wrap { animation: sheet-in 1.2s var(--ease) both; animat
   white-space: nowrap;
 }
 
-.field-note {
-  margin: 12px 0 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(0.98rem, 1.04vw, 1.05rem);
-  line-height: 1.58;
-  color: var(--flower-accent);
-  max-width: 42ch;
-  text-wrap: pretty;
-}
 .specimen-desc {
   margin: 13px 0 0;
   font-family: var(--serif);
@@ -1060,7 +1049,7 @@ html.is-ready .dt-sheet-wrap { animation: sheet-in 1.2s var(--ease) both; animat
   .bloom-stage::after { display: none; }
   .specimen-body { padding-top: 0; }
   .specimen-actions { padding-top: 22px; }
-  .specimen-desc, .field-note { max-width: 48ch; }
+  .specimen-desc { max-width: 48ch; }
 }
 
 @media (max-width: 720px) {
@@ -1105,7 +1094,6 @@ html.is-ready .dt-sheet-wrap { animation: sheet-in 1.2s var(--ease) both; animat
   .bloom-stage::after { display: block; }
   .specimen-body { padding-top: 18px; }
   .specimen-name { font-size: clamp(1.92rem, 8.6vw, 2.3rem); }
-  .field-note { font-size: 1rem; max-width: none; }
   .specimen-desc { max-width: none; }
   .specimen-actions { padding-top: 20px; }
 }
@@ -1164,5 +1152,5 @@ html.is-ready .dt-sheet-wrap { animation: sheet-in 1.2s var(--ease) both; animat
   .projects-hero { padding-top: 24px; }
   .flower-svg, .bloom-index { display: none !important; }
   .specimen { display: block; padding: 18px 0; border-top: 1px solid #bbb; }
-  .field-note, .specimen-desc, .specimen-kind { color: #000 !important; }
+  .specimen-desc, .specimen-kind { color: #000 !important; }
 }
