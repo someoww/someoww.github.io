@@ -63,19 +63,11 @@
     });
   });
 
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   function ready() {
-    if (calm) {
-      root.classList.add('is-ready');
-      return;
-    }
     requestAnimationFrame(function () { root.classList.add('is-ready'); });
   }
 
-  if (calm) {
-    ready();
-  } else if (document.fonts && document.fonts.ready) {
+  if (document.fonts && document.fonts.ready) {
     var settled = false;
     var go = function () {
       if (settled) return;
@@ -92,7 +84,7 @@
   /* ---------- reveal on scroll ---------- */
   var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (revealEls.length) {
-    if (calm || !('IntersectionObserver' in window)) {
+    if (!('IntersectionObserver' in window)) {
       revealEls.forEach(function (el) { el.classList.add('in'); });
     } else {
       var io = new IntersectionObserver(function (entries) {

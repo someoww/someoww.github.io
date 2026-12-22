@@ -2,9 +2,6 @@
 (function () {
   'use strict';
 
-  var reduceQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-  var calm = !!(reduceQuery && reduceQuery.matches);
-
   var specimens = Array.prototype.slice.call(document.querySelectorAll('.specimen[data-specimen]'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.bloom-chip[data-chip]'));
   if (!specimens.length) return;
@@ -116,7 +113,7 @@
 
   /* ---------- heliotropism: the bloom head leans toward the pointer ---------- */
 
-  if (!calm && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     specimens.forEach(function (specimen) {
       var stage = specimen.querySelector('.bloom-stage');
       if (!stage) return;
@@ -169,10 +166,5 @@
   else window.addEventListener('load', pulseFromHash, { once: true });
   window.addEventListener('hashchange', pulseFromHash);
 
-  if (calm) {
-    setCurrent(null, true);
-    pinnedName = null;
-  } else {
-    syncChips();
-  }
+  syncChips();
 })();

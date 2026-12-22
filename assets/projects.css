@@ -9,9 +9,9 @@
 
 .projects-hero {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(96px, 11.5vh, 126px) clamp(20px, 4.6vw, 60px) clamp(6px, 1.2vh, 12px);
+  padding: clamp(96px, 11.5vh, 126px) clamp(20px, 5vw, 64px) clamp(10px, 1.8vh, 18px);
 }
 
 .projects-hero-top {
@@ -48,6 +48,7 @@
   letter-spacing: -0.022em;
   padding-right: 0.1em;
 }
+html[data-theme="light"] .projects-title .sub { color: #364da8; }
 .projects-title .ch {
   display: inline-block;
   will-change: transform, opacity, filter;
@@ -79,14 +80,15 @@ html.is-ready .projects-title .ch {
 html.js .projects-lede { opacity: 0; transform: translateY(14px); }
 html.is-ready .projects-lede { opacity: 1; transform: none; animation: fade-up 1.1s var(--ease) 0.72s both; }
 
+.projects-hero .hero-rule { margin-top: clamp(18px, 2.8vh, 28px); }
+
 /* In-page bloom index */
 .bloom-index {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: clamp(20px, 3vh, 28px);
-  padding-top: 18px;
-  border-top: 1px solid var(--hair);
+  margin-top: clamp(16px, 2.2vh, 22px);
+  padding-top: 0;
 }
 html.js .bloom-index { opacity: 0; transform: translateY(12px); }
 html.is-ready .bloom-index { opacity: 1; transform: none; animation: fade-up 1.1s var(--ease) 0.9s both; }
@@ -97,11 +99,12 @@ html.is-ready .bloom-index { opacity: 1; transform: none; animation: fade-up 1.1
   align-items: center;
   gap: 8px;
   padding: 5px 12px 6px 7px;
-  border: 1px solid var(--hair);
+  border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: rgba(var(--scrim-rgb), 0.22);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--glass);
+  box-shadow: var(--topbar-sheen);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
   color: var(--text-soft);
   font-family: var(--sans);
   font-size: 0.77rem;
@@ -144,9 +147,9 @@ html[data-theme="light"] .bloom-chip--data { --chip-core: #9b4d70; }
 
 .garden {
   width: 100%;
-  max-width: 1320px;
+  max-width: 1240px;
   margin: 0 auto;
-  padding: 0 clamp(20px, 4.6vw, 60px);
+  padding: 0 clamp(20px, 5vw, 64px) clamp(44px, 6vh, 72px);
 }
 
 .garden-grid {
@@ -188,20 +191,35 @@ html[data-theme="light"] .bloom-chip--data { --chip-core: #9b4d70; }
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  border-bottom: 1px solid var(--hair);
   transition: opacity 520ms var(--ease);
+}
+.bloom-stage::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--hair) 16%, var(--hair-strong) 50%, var(--hair) 84%, transparent);
+  pointer-events: none;
 }
 .bloom-stage::after {
   content: "";
   position: absolute;
   left: 50%;
-  bottom: -1px;
-  width: 46px;
+  bottom: 0;
+  width: 48px;
   height: 1px;
   transform: translateX(-50%);
   background: linear-gradient(90deg, transparent, var(--flower-accent), transparent);
-  opacity: 0.75;
+  opacity: 0.72;
   pointer-events: none;
+  transition: width 520ms var(--ease), opacity 420ms var(--ease);
+}
+.specimen:hover .bloom-stage::after,
+.specimen:focus-within .bloom-stage::after {
+  width: 82px;
+  opacity: 1;
 }
 .bloom-link {
   position: relative;
@@ -225,7 +243,16 @@ html[data-theme="light"] .bloom-chip--data { --chip-core: #9b4d70; }
   width: 100%;
   height: 100%;
   overflow: visible;
+  transform-origin: 50% 98%;
   transition: filter 600ms var(--ease);
+}
+html.is-ready .bloom-stage .flower-svg {
+  animation: flower-sway 9s ease-in-out infinite;
+  animation-delay: calc(var(--plant-delay) + 0.4s);
+}
+@keyframes flower-sway {
+  0%, 100% { transform: translateY(0) rotate(-0.55deg); }
+  50% { transform: translateY(-4px) rotate(0.55deg); }
 }
 .specimen:hover .flower-svg,
 .specimen:focus-within .flower-svg,
@@ -481,20 +508,18 @@ html.is-ready .dh-drift { animation: dh-drift 10.5s ease-in-out infinite; animat
   100% { opacity: 0; transform: translate(-34px, 228px) rotate(210deg); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .dh-main-bloom .petal-body { animation: dh-breathe 6.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.62s); }
-  .dh-side-bloom .petal-body { animation: dh-breathe 7.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.74s); }
-  .dh-star { animation: dh-star-pulse 4.2s ease-in-out infinite; }
-  .dh-star-dot { animation: dh-star-pulse 4.2s ease-in-out infinite reverse; }
-  .dh-bud { animation: dh-bud-sway 6.5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.8s); }
-  .dh-pollen { animation: dh-pollen 5.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.9s); }
-  .dh-leaf { animation: dh-leaf-sway 8.5s ease-in-out infinite; }
-  .dh-leaf--right { animation-delay: -2.6s; }
-  .dh-halo { animation: halo-in 1.8s var(--ease) both, halo-breathe 9s ease-in-out infinite 1.8s; animation-delay: calc(var(--plant-delay) + 80ms), calc(var(--plant-delay) + 1.9s); }
-}
+.dh-main-bloom .petal-body { animation: dh-breathe 6.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.62s); }
+.dh-side-bloom .petal-body { animation: dh-breathe 7.0s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.74s); }
+.dh-star { animation: dh-star-pulse 4.2s ease-in-out infinite; }
+.dh-star-dot { animation: dh-star-pulse 4.2s ease-in-out infinite reverse; }
+.dh-bud { animation: dh-bud-sway 6.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -1.8s); }
+.dh-pollen { animation: dh-pollen 5.4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.9s); }
+.dh-leaf { animation: dh-leaf-sway 8.2s ease-in-out infinite; }
+.dh-leaf--right { animation-delay: -2.6s; }
+html.is-ready .dh-halo { opacity: 1; transform: none; animation: halo-in 1.8s var(--ease) both, halo-breathe 9s ease-in-out infinite 1.8s; animation-delay: calc(var(--plant-delay) + 80ms), calc(var(--plant-delay) + 1.9s); }
 @keyframes dh-breathe {
   0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.028) rotate(1.1deg); }
+  50% { transform: scale(1.036) rotate(1.6deg); }
 }
 @keyframes dh-star-pulse {
   0%, 100% { transform: scale(0.9); opacity: 0.86; }
@@ -502,7 +527,7 @@ html.is-ready .dh-drift { animation: dh-drift 10.5s ease-in-out infinite; animat
 }
 @keyframes dh-bud-sway {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(5deg); }
+  50% { transform: rotate(5.5deg); }
 }
 @keyframes dh-pollen {
   0%, 100% { opacity: 0.2; transform: translateY(0) scale(0.8); }
@@ -510,7 +535,7 @@ html.is-ready .dh-drift { animation: dh-drift 10.5s ease-in-out infinite; animat
 }
 @keyframes dh-leaf-sway {
   0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(1.8deg); }
+  50% { transform: rotate(2.6deg); }
 }
 @keyframes halo-breathe {
   0%, 100% { opacity: 0.88; transform: scale(1); }
@@ -662,25 +687,23 @@ html.is-ready .bg-dew { opacity: 0.85; transform: none; animation: dew-in 1s var
   to { opacity: 0.85; transform: scale(1); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .bg-floret-in { animation: bg-twinkle 5.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.43s); }
-  .bg-top-leaves .petal-body { animation: bg-leaf-breathe 7.6s ease-in-out infinite; }
-  .bg-base-leaves .petal-body { animation: bg-leaf-breathe 8.4s ease-in-out infinite reverse; }
-  .bg-rung { animation: bg-rung-glow 12s ease-in-out infinite; }
-  .bg-rung--mango { animation-delay: 0s; }
-  .bg-rung--guava { animation-delay: 3s; }
-  .bg-rung--dragon { animation-delay: 6s; }
-  .bg-rung--ber { animation-delay: 9s; }
-  .bg-dew { animation: dew-in 1s var(--ease) both, bg-dew-pulse 5.2s ease-in-out infinite; animation-delay: calc(var(--plant-delay) + 1400ms + var(--i, 0) * 120ms), calc(var(--plant-delay) + 2.6s + var(--i, 0) * 0.7s); }
-  .bg-halo { animation: halo-in 1.8s var(--ease) both, halo-breathe 10s ease-in-out infinite 1.8s; animation-delay: calc(var(--plant-delay) + 80ms), calc(var(--plant-delay) + 1.9s); }
-}
+.bg-floret-in { animation: bg-twinkle 5.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.43s); }
+.bg-top-leaves .petal-body { animation: bg-leaf-breathe 7.2s ease-in-out infinite; }
+.bg-base-leaves .petal-body { animation: bg-leaf-breathe 8.0s ease-in-out infinite reverse; }
+.bg-rung { animation: bg-rung-glow 12s ease-in-out infinite; }
+.bg-rung--mango { animation-delay: 0s; }
+.bg-rung--guava { animation-delay: 3s; }
+.bg-rung--dragon { animation-delay: 6s; }
+.bg-rung--ber { animation-delay: 9s; }
+html.is-ready .bg-dew { opacity: 0.85; transform: none; animation: dew-in 1s var(--ease) both, bg-dew-pulse 5.2s ease-in-out infinite; animation-delay: calc(var(--plant-delay) + 1400ms + var(--i, 0) * 120ms), calc(var(--plant-delay) + 2.6s + var(--i, 0) * 0.7s); }
+html.is-ready .bg-halo { opacity: 1; transform: none; animation: halo-in 1.8s var(--ease) both, halo-breathe 10s ease-in-out infinite 1.8s; animation-delay: calc(var(--plant-delay) + 80ms), calc(var(--plant-delay) + 1.9s); }
 @keyframes bg-twinkle {
   0%, 100% { opacity: 0.82; }
   50% { opacity: 1; }
 }
 @keyframes bg-leaf-breathe {
   0%, 100% { transform: rotate(0deg) scale(1); }
-  50% { transform: rotate(2deg) scale(1.03); }
+  50% { transform: rotate(2.8deg) scale(1.035); }
 }
 @keyframes bg-rung-glow {
   0%, 100% { opacity: 0.72; }
@@ -862,16 +885,14 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
 }
 .dt-label.open { --open-delay: 1320ms; --open-step: 0ms; transform-origin: 50% 50%; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .dt-ray.raw .petal-body { animation: dt-breathe 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.32s); }
-  .dt-ray.clean .petal-body { animation: dt-breathe 6.2s ease-in-out infinite reverse; animation-delay: calc(var(--i, 0) * -0.46s); }
-  .dt-seed { animation: dt-scan 7.4s linear infinite; animation-delay: calc(var(--i, 0) * -0.118s); }
-  .dt-disc-sheen { animation: dt-sheen 6.4s ease-in-out infinite; }
-  .dt-halo { animation: halo-in 1.8s var(--ease) both, halo-breathe 9.5s ease-in-out infinite 1.8s; animation-delay: calc(var(--plant-delay) + 80ms), calc(var(--plant-delay) + 1.9s); }
-}
+.dt-ray.raw .petal-body { animation: dt-breathe 6.8s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.32s); }
+.dt-ray.clean .petal-body { animation: dt-breathe 6.0s ease-in-out infinite reverse; animation-delay: calc(var(--i, 0) * -0.46s); }
+.dt-seed { animation: dt-scan 7.4s linear infinite; animation-delay: calc(var(--i, 0) * -0.118s); }
+.dt-disc-sheen { animation: dt-sheen 6.4s ease-in-out infinite; }
+html.is-ready .dt-halo { opacity: 1; transform: none; animation: halo-in 1.8s var(--ease) both, halo-breathe 9.5s ease-in-out infinite 1.8s; animation-delay: calc(var(--plant-delay) + 80ms), calc(var(--plant-delay) + 1.9s); }
 @keyframes dt-breathe {
   0%, 100% { transform: scale(1) rotate(0deg); }
-  50% { transform: scale(1.022) rotate(0.7deg); }
+  50% { transform: scale(1.03) rotate(1.2deg); }
 }
 @keyframes dt-scan {
   0%, 100% { opacity: 0.56; }
@@ -892,6 +913,13 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
   flex: 1;
   flex-direction: column;
   padding-top: clamp(16px, 2vw, 22px);
+}
+html.js .specimen-body { opacity: 0; transform: translateY(14px); }
+html.is-ready .specimen-body {
+  opacity: 1;
+  transform: none;
+  animation: fade-up 1.05s var(--ease) both;
+  animation-delay: calc(var(--plant-delay) + 0.56s);
 }
 .specimen-head {
   display: flex;
@@ -969,11 +997,12 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
   align-items: center;
   gap: 9px;
   padding: 8px 15px 8px 12px;
-  border: 1px solid var(--hair);
+  border: 1px solid var(--glass-edge);
   border-radius: 999px;
-  background: rgba(var(--scrim-rgb), 0.2);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: var(--glass);
+  box-shadow: var(--topbar-sheen);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  backdrop-filter: blur(14px) saturate(135%);
   color: var(--moon);
   font-family: var(--sans);
   font-size: 0.8rem;
@@ -1029,6 +1058,12 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
 .specimen-action:hover::after,
 .specimen-action:focus-visible::after { opacity: 0.95; animation: line-sweep 620ms var(--ease); }
 
+.specimen-action--rose { --rose-ink: #e5b3c6; }
+html[data-theme="light"] .specimen-action--rose { --rose-ink: #8e4461; }
+.specimen-action--rose::after { background: var(--rose-ink); opacity: 0.58; }
+.specimen-action--rose:hover,
+.specimen-action--rose:focus-visible { color: var(--rose-ink); }
+
 /* --------------------------------------------------------------------------
    Responsive
    -------------------------------------------------------------------------- */
@@ -1050,8 +1085,8 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
   .specimen:last-child { padding-bottom: 8px; }
   .bloom-stage {
     height: clamp(300px, 46vw, 390px);
-    border-bottom: 0;
   }
+  .bloom-stage::before,
   .bloom-stage::after { display: none; }
   .specimen-body { padding-top: 0; }
   .specimen-actions { padding-top: 22px; }
@@ -1095,8 +1130,8 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
   .specimen + .specimen { border-top: 1px solid var(--hair); }
   .bloom-stage {
     height: clamp(296px, min(82vw, 40vh), 360px);
-    border-bottom: 1px solid var(--hair);
   }
+  .bloom-stage::before,
   .bloom-stage::after { display: block; }
   .specimen-body { padding-top: 18px; }
   .specimen-name { font-size: clamp(1.92rem, 8.6vw, 2.3rem); }
@@ -1133,25 +1168,8 @@ html.is-ready .dt-sheet-wrap { opacity: 1; transform: none; animation: sheet-in 
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  html.js .flower-svg .open { opacity: 1; transform: none; }
-  html.js .flower-svg .draw { stroke-dashoffset: 0; }
-  html.js .flower-halo,
-  html.js .dh-leaf,
-  html.js .dh-leaf-vein,
-  html.js .dh-bud,
-  html.js .dh-fallen,
-  html.js .dh-drift,
-  html.js .bg-dew,
-  html.js .dt-sheet-wrap { opacity: 1; transform: none; }
-  html.js .dh-fallen--1,
-  html.js .dh-fallen--2 { opacity: 0.78; }
-  html.js .dh-drift { opacity: 0; }
-  .dh-wave, .dh-answer { display: none !important; }
-  .bloom-head { transform: none !important; }
-  .garden-grid:has(.specimen:hover) .specimen:not(:hover) { opacity: 1; }
-  html.js .projects-title .ch { transform: none; opacity: 1; filter: none; }
-  html.js .projects-lede,
-  html.js .bloom-index { opacity: 1; transform: none; }
+  /* Keep flowers serenely animated; avoid abrupt dimming shifts only. */
+  .garden-grid:has(.specimen:hover) .specimen:not(:hover) { opacity: 0.92; }
 }
 
 @media print {

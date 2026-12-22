@@ -641,17 +641,7 @@ body[data-density="rich"][data-mode="all"] .ev-fig { max-width: 50ch; }
   body[data-mode="focus"] .point.is-active:hover { opacity: 1; filter: blur(0); }
 }
 
-/* ---------- reduced motion & print ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .point { opacity: 0.45; filter: none; transform: none; transition: none; }
-  .point.is-active { opacity: 1; }
-  .point.is-active .point-index::after,
-  body[data-mode="focus"] .point.is-active .point-index::after { animation: none; }
-  .ev-fig { opacity: 1; transform: none; transition: none; }
-  .hi, .tick span, .tick::before, .meridian-fill, .dial-arc, .mode-btn { transition: none; }
-  body[data-mode="focus"] .point:hover { opacity: 0.45; filter: none; }
-}
+/* ---------- print ---------- */
 
 @media print {
   html, body { background: #fff !important; color: #000 !important; }

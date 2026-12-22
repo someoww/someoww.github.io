@@ -16,7 +16,6 @@
   var modeBtns = Array.prototype.slice.call(document.querySelectorAll('[data-set-mode]'));
   var prevPointBtn = document.getElementById('prevPointBtn');
   var nextPointBtn = document.getElementById('nextPointBtn');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var total = points.length;
   if (!total) return;
@@ -108,12 +107,11 @@
     setActive(clamped);
     var pt = points[clamped];
     var rect = pt.getBoundingClientRect();
-    var behavior = reduceMotion ? 'auto' : 'smooth';
     if (rect.height > window.innerHeight * 0.62) {
       var targetTop = Math.max(0, window.scrollY + rect.top - 112);
-      window.scrollTo({ top: targetTop, behavior: behavior });
+      window.scrollTo({ top: targetTop, behavior: 'smooth' });
     } else {
-      pt.scrollIntoView({ behavior: behavior, block: 'center' });
+      pt.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 

@@ -21,9 +21,9 @@
 
   var reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var reduce = reduceQuery.matches;
-  /* Keep flowers serenely motioned even when OS reduced-motion is set;
-     dial back intensity/parallax instead of freezing to a static image. */
-  var motionScale = reduce ? 0.68 : 1.0;
+  /* Keep flowers and water serenely motioned even when OS reduced-motion is set;
+     dial back pace slightly instead of freezing to a static image. */
+  var motionScale = reduce ? 0.78 : 1.0;
 
   var W = 0, H = 0, DPR = 1, S = 900;
   var theme = root.dataset.theme === 'light' ? 'light' : 'dark';
@@ -57,6 +57,7 @@
   /* Timing state */
   var t0 = performance.now();
   var lastFrame = t0;
+  var elapsed = 0;
   var pausedAt = 0;
   var rafId = 0;
   var running = false;
@@ -152,7 +153,7 @@
       gust: ['rgba(174,198,255,0.13)', 'rgba(98,132,248,0.045)', 'rgba(16,28,110,0)'],
       water: {
         caustic: [132, 166, 255],
-        causticAlpha: 0.15,
+        causticAlpha: 0.19,
         ripple: 'rgba(156,186,255,',
         rippleHi: 'rgba(226,238,255,',
         glint: 'rgba(196,216,255,',
@@ -201,7 +202,7 @@
       gust: ['rgba(255,255,255,0.22)', 'rgba(148,172,244,0.055)', 'rgba(148,172,244,0)'],
       water: {
         caustic: [255, 255, 255],
-        causticAlpha: 0.34,
+        causticAlpha: 0.40,
         ripple: 'rgba(84,110,206,',
         rippleHi: 'rgba(255,255,255,',
         glint: 'rgba(255,255,255,',
@@ -252,7 +253,7 @@
       gust: ['rgba(246,200,218,0.12)', 'rgba(186,108,144,0.042)', 'rgba(46,18,38,0)'],
       water: {
         caustic: [244, 188, 214],
-        causticAlpha: 0.14,
+        causticAlpha: 0.18,
         ripple: 'rgba(238,184,210,',
         rippleHi: 'rgba(255,238,246,',
         glint: 'rgba(252,222,236,',
@@ -301,7 +302,7 @@
       gust: ['rgba(255,250,252,0.22)', 'rgba(218,158,184,0.055)', 'rgba(218,158,184,0)'],
       water: {
         caustic: [255, 252, 253],
-        causticAlpha: 0.32,
+        causticAlpha: 0.38,
         ripple: 'rgba(158,88,120,',
         rippleHi: 'rgba(255,252,253,',
         glint: 'rgba(255,252,253,',
@@ -1030,13 +1031,16 @@
       [0.93, 0.62, 0.088, 0.088, 1.05, 0],
       [0.63, 0.63, 0.066, -0.096, 0.82, 1]
     ];
+    var fr = mulberry32(7247);
     var flowers = flowerDefs.map(function (d, idx) {
       return {
         x: d[0], y: d[1], size: d[2], speed: d[3], par: d[4],
         sprite: layeredSprites[d[5]],
         rot: idx * 1.15 + 0.4,
         phase: idx * 2.1,
-        delay: 0.16 + idx * 0.10
+        delay: 0.16 + idx * 0.10,
+        rippleTimer: 0.4 + fr() * 2.8,
+        rippleInterval: 3.1 + fr() * 1.5
       };
     });
 
@@ -1104,13 +1108,13 @@
         sp: 0.78 + gr() * 0.92,
         wavePh: gr() * TAU,
         waveAmp: 1.8 + gr() * 2.8,
-        alpha: 0.14 + gr() * 0.22
+        alpha: 0.18 + gr() * 0.26
       });
     }
 
-    /* Pre-allocated concentric ripple ring pool (32 slots, zero per-frame allocs) */
+    /* Pre-allocated concentric ripple ring pool (40 slots, zero per-frame allocs) */
     var ripples = [];
-    for (var rpi = 0; rpi < 32; rpi++) {
+    for (var rpi = 0; rpi < 40; rpi++) {
       ripples.push({
         active: false,
         x: 0,
@@ -1309,7 +1313,7 @@
       if (u >= 1) continue;
       var eased = easeOutCubic(u);
       var rad = r.r0 + (r.rMax - r.r0) * eased;
-      var fade = smoothstep(0, 0.10, u) * Math.pow(1 - u, 1.45);
+      var fade = smoothstep(0, 0.14, u) * Math.pow(1 - u, 1.25);
       var a = r.alpha * fade;
       if (a <= 0.004) continue;
 
@@ -1399,7 +1403,7 @@
     }
   }
 
-  function updatePhysics(dt, scrollP) {
+  function updatePhysics(dt, scrollP, t) {
     /* Smooth pointer & velocity */
     px += (tx - px) * 0.06;
     py += (ty - py) * 0.06;
@@ -1457,7 +1461,6 @@
     }
 
     /* Update continuous drifting petal stream */
-    var tSec = (lastFrame - t0) / 1000;
     for (var di = 0; di < scn.drifters.length; di++) {
       var dr = scn.drifters[di];
       var bInf = 0;
@@ -1470,8 +1473,8 @@
           bInf *= bInf;
         }
       }
-      dr.x += (dr.vx + gustBoost * dr.par + Math.sin(tSec * dr.swaySp + dr.swayPh) * dr.swayAmp + pvx * bInf * 0.00018) * dt;
-      dr.y += (dr.vy + gustBoost * 0.45 * dr.par + Math.cos(tSec * dr.swaySp * 0.78 + dr.swayPh) * dr.swayAmp * 0.72 + scrollVel * 0.04 * dr.par + pvy * bInf * 0.00018) * dt;
+      dr.x += (dr.vx + gustBoost * dr.par + Math.sin(t * dr.swaySp + dr.swayPh) * dr.swayAmp + pvx * bInf * 0.00018) * dt;
+      dr.y += (dr.vy + gustBoost * 0.45 * dr.par + Math.cos(t * dr.swaySp * 0.78 + dr.swayPh) * dr.swayAmp * 0.72 + scrollVel * 0.04 * dr.par + pvy * bInf * 0.00018) * dt;
       dr.rot += (dr.rotSp + bInf * clamp(pvx * 0.0012, -0.8, 0.8) + gustBoost * 4.0) * dt;
 
       /* Seamless offscreen wrap */
@@ -1494,8 +1497,8 @@
           mInf *= mInf;
         }
       }
-      mt.x += (mt.vx + gustBoost * 0.7 * mt.par + Math.sin(tSec * mt.wobSp + mt.wobPh) * 0.009 + pvx * mInf * 0.00014) * dt;
-      mt.y += (mt.vy - gustBoost * 0.35 + Math.cos(tSec * mt.wobSp * 0.8 + mt.wobPh) * 0.006 - scrollVel * 0.025 * mt.par + pvy * mInf * 0.00014) * dt;
+      mt.x += (mt.vx + gustBoost * 0.7 * mt.par + Math.sin(t * mt.wobSp + mt.wobPh) * 0.009 + pvx * mInf * 0.00014) * dt;
+      mt.y += (mt.vy - gustBoost * 0.35 + Math.cos(t * mt.wobSp * 0.8 + mt.wobPh) * 0.006 - scrollVel * 0.025 * mt.par + pvy * mInf * 0.00014) * dt;
 
       if (mt.x > 1.08) mt.x = -0.06;
       else if (mt.x < -0.08) mt.x = 1.06;
@@ -1540,21 +1543,36 @@
       }
     }
 
-    /* Continuous breathing lotus ripples radiating from main clusters */
+    /* Continuous breathing lotus ripples radiating visibly past petal tips */
     var isLight = scn.pal.isLight;
     for (var cli = 0; cli < scn.clusters.length; cli++) {
       var rcl = scn.clusters[cli];
       rcl.rippleTimer -= dt;
       if (rcl.rippleTimer <= 0) {
         rcl.rippleTimer = rcl.rippleInterval;
-        projectCluster(rcl.def, scrollYSmooth, tSec * motionScale, rcl.phase);
+        projectCluster(rcl.def, scrollYSmooth, t, rcl.phase);
         var rx = _x + rcl.leanX;
         var ry = _y + rcl.leanY;
-        var rBase = _R * 0.24;
-        var rOut = _R * 1.16;
-        var baseA = isLight ? 0.24 : 0.28;
-        spawnRipple(rx, ry, rBase, rOut, 4.4, baseA, 1.15, 0, rcl.phase, true);
-        spawnRipple(rx, ry, rBase * 0.88, rOut * 0.90, 4.1, baseA * 0.70, 0.92, 0.62, rcl.phase + 0.9, true);
+        var rBase = _R * 0.56;
+        var rOut = _R * 1.46;
+        var baseA = isLight ? 0.28 : 0.34;
+        spawnRipple(rx, ry, rBase, rOut, 4.6, baseA, 1.25, 0, rcl.phase, true);
+        spawnRipple(rx, ry, rBase * 0.90, rOut * 1.24, 4.3, baseA * 0.72, 0.98, 0.58, rcl.phase + 0.9, true);
+      }
+    }
+
+    /* Gentle ambient ripples around mid-ground silk blossoms in open water */
+    for (var fli = 0; fli < scn.flowers.length; fli++) {
+      var rf = scn.flowers[fli];
+      rf.rippleTimer -= dt;
+      if (rf.rippleTimer <= 0) {
+        rf.rippleTimer = rf.rippleInterval;
+        var rfx = rf.x * W + px * 34 * rf.par + Math.sin(t * 0.48 + rf.phase) * 14 * rf.par;
+        var rfy = rf.y * H + py * 20 * rf.par - scrollYSmooth * H * 0.068 * rf.par + Math.cos(t * 0.36 + rf.phase) * 9.5 * rf.par;
+        var rfl = rf.size * S;
+        var fBaseA = isLight ? 0.24 : 0.28;
+        spawnRipple(rfx, rfy, rfl * 0.52, rfl * 1.65, 3.8, fBaseA, 1.10, 0, rf.phase, true);
+        spawnRipple(rfx, rfy, rfl * 0.44, rfl * 1.38, 3.5, fBaseA * 0.68, 0.88, 0.48, rf.phase + 1.1, true);
       }
     }
   }
@@ -1564,10 +1582,11 @@
     var rawDt = clamp((now - lastFrame) / 1000, 0, 0.05);
     var dt = rawDt * motionScale;
     lastFrame = now;
-    var t = Math.max(0, (now - t0) / 1000) * motionScale;
+    elapsed += dt;
+    var t = elapsed;
     var scrollP = clamp((window.scrollY || 0) / Math.max(1, H), 0, 1.8);
 
-    updatePhysics(dt, scrollP);
+    updatePhysics(dt, scrollP, t);
 
     var scn = scene;
     var pal = scn.pal;
@@ -1594,15 +1613,15 @@
     drawCausticLayer(
       scn.causticA,
       Math.max(360, Math.min(540, S * 0.56)),
-      t * 14 + px * 10,
-      t * 9 + py * 7 - spScroll * H * 0.018,
+      t * 20 + px * 10,
+      t * 13 + py * 7 - spScroll * H * 0.018,
       cBreathA
     );
     drawCausticLayer(
       scn.causticB,
       Math.max(440, Math.min(680, S * 0.72)),
-      -t * 11 + px * 15,
-      t * 13 + py * 10 - spScroll * H * 0.024,
+      -t * 16 + px * 15,
+      t * 18 + py * 10 - spScroll * H * 0.024,
       cBreathB
     );
     ctx.globalCompositeOperation = 'source-over';
@@ -1617,7 +1636,7 @@
       var hc = scn.clusters[i];
       d = hc.def;
       projectCluster(d, spScroll, t, hc.phase);
-      uFade = reduce ? 1 : easeOutCubic((t - d.delay) / 2.2);
+      uFade = easeOutCubic((t - d.delay) / 2.2);
       gr = _R * 0.86 * (0.78 + 0.22 * uFade);
       ctx.globalAlpha = clamp((pal.isLight ? 0.62 : 0.72) * d.dim * (0.35 + 0.65 * uFade), 0, 1);
       ctx.drawImage(scn.contactSprite, _x + hc.leanX - gr, _y + hc.leanY - gr * 0.94, gr * 2, gr * 1.88);
@@ -1630,7 +1649,7 @@
       var gc = scn.clusters[i];
       d = gc.def;
       projectCluster(d, spScroll, t, gc.phase);
-      uFade = reduce ? 1 : easeOutCubic((t - d.delay) / 2.2);
+      uFade = easeOutCubic((t - d.delay) / 2.2);
       gr = _R * 1.55 * (0.76 + 0.24 * uFade) * (1 + pulseEnergy * 0.14);
       ctx.globalAlpha = clamp(d.glow * (0.35 + 0.65 * uFade) * (1 + pulseEnergy * 0.16), 0, 1);
       ctx.drawImage(scn.glowSprite, _x - gr, _y - gr, gr * 2, gr * 2);
@@ -1647,11 +1666,11 @@
     var lineU, bow, m1x, m1y, m2x, m2y, qx, qy;
     for (i = 0; i < scn.lines.length; i++) {
       var ln = scn.lines[i];
-      lineU = reduce ? 1 : easeOutQuint((t - ln.delay) / 1.55);
+      lineU = easeOutQuint((t - ln.delay) / 1.55);
       if (lineU <= 0.01) continue;
       projectStar(ln.a, spScroll); _ax = _x; _ay = _y;
       projectStar(ln.b, spScroll); _bx = _x; _by = _y;
-      bow = ln.bow * (1 + (reduce ? 0 : 0.22 * Math.sin(t * 0.26 + ln.ph)));
+      bow = ln.bow * (1 + 0.22 * Math.sin(t * 0.26 + ln.ph));
       _cx = (_ax + _bx) * 0.5 - (_by - _ay) * bow;
       _cy = (_ay + _by) * 0.5 + (_bx - _ax) * bow;
 
@@ -1676,7 +1695,7 @@
     /* Long faint sky arcs */
     for (i = 0; i < scn.arcs.length; i++) {
       var arc = scn.arcs[i];
-      lineU = reduce ? 1 : easeOutCubic((t - arc.delay) / 1.9);
+      lineU = easeOutCubic((t - arc.delay) / 1.9);
       if (lineU <= 0.01) continue;
       _ax = arc.x1 * W + px * 12; _ay = arc.y1 * H + py * 8;
       _bx = arc.x2 * W + px * 12; _by = arc.y2 * H + py * 8;
@@ -1806,7 +1825,7 @@
     ctx.globalAlpha = 1;
 
     /* 9. Subtle luminous ripple wash during ledger pulse */
-    if (!reduce && pulseEnergy > 0.005) {
+    if (pulseEnergy > 0.005) {
       ctx.globalCompositeOperation = pal.comp;
       var gRad = Math.max(W, H) * (0.24 + pulseAge * 0.52);
       ctx.globalAlpha = clamp(pulseEnergy * 0.72, 0, 0.65);
@@ -1824,7 +1843,7 @@
     ctx.restore();
 
     /* 10. Ultra-subtle moonlight / rose-light cursor aura */
-    if (!reduce && auraAlpha > 0.005) {
+    if (auraAlpha > 0.005) {
       ctx.globalCompositeOperation = pal.comp;
       var aRad = Math.min(W, H) * 0.34;
       ctx.globalAlpha = auraAlpha;
@@ -1858,23 +1877,10 @@
     rafId = requestAnimationFrame(frame);
   }
 
-  /* Reduced motion: paint one calm, fully settled frame and stop the loop. */
-  function renderStatic() {
-    if (!scene) return;
-    lastFrame = t0 + 3400;
-    render(t0 + 3400);
-  }
-
   function start() {
     if (document.hidden) {
       running = false;
       cancelAnimationFrame(rafId);
-      return;
-    }
-    if (reduce) {
-      running = false;
-      cancelAnimationFrame(rafId);
-      renderStatic();
       return;
     }
     if (running) return;
@@ -1893,16 +1899,13 @@
     isRose = root.dataset.tone === 'rose' || body.dataset.tone === 'rose';
     scene = buildScene();
     layout();
-    if (document.hidden) {
-      if (reduce) renderStatic();
-      else render(performance.now());
-    }
+    if (document.hidden) render(performance.now());
   }
 
   function pulse(progress) {
-    if (!scene || reduce) return;
+    if (!scene) return;
     var p = typeof progress === 'number' ? clamp(progress, 0, 1) : 0.5;
-    pulseEnergy = Math.max(pulseEnergy, reduce ? 0.45 : 0.78);
+    pulseEnergy = Math.max(pulseEnergy, 0.78);
     pulseAge = 0;
     pulseOriginX = 0.28 + p * 0.44;
     pulseOriginY = 0.24 + (1 - p) * 0.52;
@@ -1921,7 +1924,6 @@
 
   window.addEventListener('resize', function () {
     layout();
-    if (reduce) renderStatic();
   }, { passive: true });
 
   window.addEventListener('pointermove', function (e) {
@@ -1941,29 +1943,29 @@
       var now = performance.now();
       var wdx = e.clientX - lastWakeX;
       var wdy = e.clientY - lastWakeY;
-      if (!reduce && now - lastWakeTime > 175 && (wdx * wdx + wdy * wdy) > 2304) {
+      if (now - lastWakeTime > 175 && (wdx * wdx + wdy * wdy) > 2304) {
         lastWakeTime = now;
         lastWakeX = e.clientX;
         lastWakeY = e.clientY;
         var zoom = 1.045 + clamp(scrollYSmooth, 0, 1.5) * 0.036;
         var wx = screenToWorldX(e.clientX, zoom);
         var wy = screenToWorldY(e.clientY, zoom, scrollYSmooth);
-        var wakeA = scene.pal.isLight ? 0.22 : 0.26;
-        spawnRipple(wx, wy, 7, 78, 2.1, wakeA, 1.0, 0, Math.atan2(wdy, wdx), false);
+        var wakeA = scene.pal.isLight ? 0.24 : 0.28;
+        spawnRipple(wx, wy, 7, 84, 2.2, wakeA, 1.05, 0, Math.atan2(wdy, wdx), false);
       }
     }
   }, { passive: true });
 
   window.addEventListener('pointerdown', function (e) {
-    if (!scene || reduce) return;
+    if (!scene) return;
     var zoom = 1.045 + clamp(scrollYSmooth, 0, 1.5) * 0.036;
     var wx = screenToWorldX(e.clientX, zoom);
     var wy = screenToWorldY(e.clientY, zoom, scrollYSmooth);
     var isLight = scene.pal.isLight;
     var baseA = isLight ? 0.34 : 0.38;
-    spawnRipple(wx, wy, 8, 128, 2.5, baseA, 1.35, 0.00, 0.35, false);
-    spawnRipple(wx, wy, 6, 174, 2.9, baseA * 0.72, 1.12, 0.22, 1.9, false);
-    spawnRipple(wx, wy, 4, 222, 3.3, baseA * 0.50, 0.92, 0.46, 3.6, false);
+    spawnRipple(wx, wy, 8, 132, 2.6, baseA, 1.35, 0.00, 0.35, false);
+    spawnRipple(wx, wy, 6, 180, 3.0, baseA * 0.72, 1.12, 0.22, 1.9, false);
+    spawnRipple(wx, wy, 4, 232, 3.4, baseA * 0.50, 0.92, 0.46, 3.6, false);
   }, { passive: true });
 
   document.documentElement.addEventListener('pointerleave', function () {
@@ -1993,7 +1995,7 @@
 
   var onReduceChange = function () {
     reduce = reduceQuery.matches;
-    motionScale = reduce ? 0.68 : 1.0;
+    motionScale = reduce ? 0.78 : 1.0;
     start();
   };
   if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', onReduceChange);
