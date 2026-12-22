@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05071f">
   <title>Dhruva</title>
-  <meta name="description" content="Dhruva in twelve lines: what it is, what it solves, how it improves survey accuracy, how it works, where it starts, and the planned plugin-first workspace.">
+  <meta name="description" content="Notes on Dhruva: what it is, the survey problems I am trying to solve, how the method works, and where it starts.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23070c3a'/%3E%3Cg fill='%23a9bcff'%3E%3Cpath d='M16 3.4c2.6 3.5 2.6 7.2 0 10.4-2.6-3.2-2.6-6.9 0-10.4Z'/%3E%3Cpath d='M16 28.6c2.6-3.5 2.6-7.2 0-10.4-2.6 3.2-2.6 6.9 0 10.4Z'/%3E%3Cpath d='M3.4 16c3.5-2.6 7.2-2.6 10.4 0-3.2 2.6-6.9 2.6-10.4 0Z'/%3E%3Cpath d='M28.6 16c-3.5 2.6-7.2 2.6-10.4 0 3.2-2.6 6.9-2.6 10.4 0Z'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.3' fill='%23eef1ff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,54 +72,54 @@
       <ol class="ledger" id="ledger">
       <li class="point is-active" id="p1" data-index="1">
         <span class="point-index" aria-hidden="true">01</span>
-        <p class="point-text">Dhruva is an <mark class="hi">applied survey-statistics project in Python</mark> designed to measure fast-changing populations in Bangladesh accurately at a fraction of traditional field cost.</p>
+        <p class="point-text">Dhruva is my <mark class="hi">applied survey-statistics project in Python</mark>. I started it to see if we can measure fast-changing populations in Bangladesh without paying full traditional field costs.</p>
       </li>
       <li class="point" id="p2" data-index="2">
         <span class="point-index" aria-hidden="true">02</span>
-        <p class="point-text">Today, <mark class="hi">doorstep probability surveys are slow and expensive</mark>, and the household lists they depend on go stale quickly between census cycles.</p>
+        <p class="point-text"><mark class="hi">Doorstep probability surveys are slow and expensive</mark>, and the household lists they rely on go out of date fast between censuses.</p>
       </li>
       <li class="point" id="p3" data-index="3">
         <span class="point-index" aria-hidden="true">03</span>
-        <p class="point-text">Meanwhile, <mark class="hi">low-cost phone and web polls gather thousands of answers in hours</mark>, but leave out large offline groups and produce slanted estimates.</p>
+        <p class="point-text">On the other hand, <mark class="hi">phone and web polls pull in thousands of answers in hours</mark>, but they leave out huge offline groups and tilt the numbers.</p>
       </li>
       <li class="point" id="p4" data-index="4">
         <span class="point-index" aria-hidden="true">04</span>
-        <p class="point-text">Static sampling schedules break down across Bangladesh because of <mark class="hi">tall city blocks, shifting river chars, shared family phones, and blocked urban doorways</mark>.</p>
+        <p class="point-text">Fixed sampling schedules fall apart pretty quickly here because of <mark class="hi">dense city blocks, shifting river chars, shared family phones, and locked urban doorways</mark>.</p>
       </li>
       <li class="point" id="p5" data-index="5">
         <span class="point-index" aria-hidden="true">05</span>
-        <p class="point-text">Dhruva pairs <mark class="hi">high-volume digital polling with small doorstep probability checks</mark> inside one self-correcting collection loop.</p>
+        <p class="point-text">Dhruva puts <mark class="hi">high-volume digital polling together with small doorstep probability checks</mark> so each round helps correct the next.</p>
       </li>
       <li class="point" id="p6" data-index="6">
         <span class="point-index" aria-hidden="true">06</span>
-        <p class="point-text">Using a small overlap sample, it separates <mark class="hi">who was missed from how people answer differently on a screen versus in person</mark> at the doorstep.</p>
+        <p class="point-text">With a small overlap sample of people reached both ways, it tries to separate <mark class="hi">who was missed from how people answer differently on a screen versus in person</mark> at the door.</p>
       </li>
       <li class="point" id="p7" data-index="7">
         <span class="point-index" aria-hidden="true">07</span>
-        <p class="point-text">As responses and refusals arrive, it <mark class="hi">steers field budget toward under-covered groups and stops spending</mark> once extra interviews no longer improve accuracy.</p>
+        <p class="point-text">As answers and refusals come in, it <mark class="hi">pushes field budget toward groups that are under-covered and stops</mark> once extra interviews don't noticeably improve accuracy.</p>
       </li>
       <li class="point" id="p8" data-index="8">
         <span class="point-index" aria-hidden="true">08</span>
-        <p class="point-text">Survey teams, researchers, and public-interest analysts get <mark class="hi">timely, auditable population estimates</mark> without waiting months or burning scarce field funds.</p>
+        <p class="point-text">The goal is for survey teams and researchers to get <mark class="hi">faster population estimates they can actually check</mark>, without waiting months or burning through limited field budgets.</p>
       </li>
       <li class="point" id="p9" data-index="9">
         <span class="point-index" aria-hidden="true">09</span>
-        <p class="point-text">Built in open-source Python on tested packages like <span class="mono">svy</span> and <span class="mono">inps</span>. Dhruva's own overlap, donor-imputation, and doubly robust variance estimators are being written in Python and checked against published simulation benchmarks, so <mark class="hi">every weight, error bound, and stopping threshold can be inspected and reproduced</mark>.</p>
+        <p class="point-text">I'm building it in open-source Python on top of packages like <span class="mono">svy</span> and <span class="mono">inps</span>. The overlap, donor-imputation, and doubly robust variance estimators are being written from scratch and checked against published simulation benchmarks, so <mark class="hi">every weight, error bound, and stopping rule can be inspected and rerun</mark>.</p>
       </li>
       <li class="point" id="p10" data-index="10">
         <span class="point-index" aria-hidden="true">10</span>
-        <p class="point-text">Each method is <mark class="hi">tested first in small Bangladesh-calibrated simulations</mark> before moving to field trials or software packaging, letting verified math guide every next step.</p>
+        <p class="point-text">Every piece gets <mark class="hi">tested first in small simulations calibrated to Bangladesh</mark> before I try any field trials or package it into software.</p>
       </li>
       <li class="point" id="p11" data-index="11">
         <span class="point-index" aria-hidden="true">11</span>
-        <p class="point-text">Its opening empirical ground pairs household demography with <mark class="hi">sexism at work and in social life, in household power and phone control, and in how men and women answer differently on private screens versus face to face</mark>, where shared-phone coverage skew and screen-versus-doorstep mode shift meet at once.</p>
+        <p class="point-text">The first empirical study pairs household demography with <mark class="hi">sexism at work and in daily life, household power and phone control, and how men and women answer differently on a private screen versus face to face</mark>. Both shared-phone coverage skew and mode shifts show up together there.</p>
         <div class="ledger-links">
-          <a class="ledger-link" href="sexism-phone-control-survey-mode.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg><span>Sexism, phone control &amp; survey mode evidence summary</span></a>
+          <a class="ledger-link" href="sexism-phone-control-survey-mode.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6c2.6 3.5 2.6 7.1 0 10.4-2.6-3.3-2.6-6.9 0-10.4Z"/><path d="M12 22.4c2.6-3.5 2.6-7.1 0-10.4-2.6 3.3-2.6 6.9 0 10.4Z"/><path d="M1.6 12c3.5-2.6 7.1-2.6 10.4 0-3.3 2.6-6.9 2.6-10.4 0Z"/><path d="M22.4 12c-3.5 2.6-7.1 2.6-10.4 0 3.3-2.6 6.9-2.6 10.4 0Z"/></svg><span>Sexism, phone control &amp; survey mode notes</span></a>
         </div>
       </li>
       <li class="point" id="p12" data-index="12">
         <span class="point-index" aria-hidden="true">12</span>
-        <p class="point-text">Once those checks pass, the planned Dhruva workspace turns the method into <mark class="hi">one calm local tool with eight linked screens</mark>, built plugin-first: a small core always stays at hand, and seven optional plugins in the Settings Plugin Bay add depth one at a time (Weight Lab, Mixed-Method Adjustment, Adaptive Stop Check, Report Packages, Self-Design Builder, Calculation Pull, Command Palette), each showing exactly where it acts and folding away cleanly when switched off. Any survey CSV attaches as it is, columns are picked on the fly inside each function, and only confirmed calculations reach reports.</p>
+        <p class="point-text">Once the math checks out, I want to wrap it into <mark class="hi">a simple local app with eight linked screens</mark> and optional plugins. The core stays light, and seven toggles in the Settings Plugin Bay add extra tools only when you need them (Weight Lab, Mixed-Method Adjustment, Adaptive Stop Check, Report Packages, Self-Design Builder, Calculation Pull, Command Palette). Each plugin shows where it acts and hides away when turned off. You can drop in any survey CSV as it is, pick columns inside each function, and only confirmed runs make it into reports.</p>
       </li>
       </ol>
     </div>
